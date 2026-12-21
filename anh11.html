@@ -1,0 +1,1585 @@
+html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập HK I Tiếng Anh 11 (2026 - 2027)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+    .header {
+      background: linear-gradient(135deg, #0f172a, #1e40af);
+      color: #fff;
+      padding: 18px 16px;
+    }
+    .header-inner { max-width: 1220px; margin: 0 auto; }
+    .header h1 { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+    .header p { font-size: 0.88rem; opacity: 0.9; }
+    .container { max-width: 1220px; margin: 16px auto 0; padding: 0 16px; }
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+    .checkbox-label input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+    select.part-select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fff;
+      max-width: 100%;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-indigo { background: var(--indigo); color: #fff; }
+    .btn-indigo:hover { background: #4338ca; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger-outline { background: #fff; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-danger-outline:hover { background: var(--danger-soft); }
+    .btn-translate {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid #c7d2fe;
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-translate.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+      .sidebar { order: -1; position: static !important; }
+    }
+    .sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 16px;
+    }
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .timer-badge {
+      font-variant-numeric: tabular-nums;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .progress-info {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .progress-bar-bg {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .progress-bar-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.2s; }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 350px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+    .nav-item {
+      height: 34px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-item.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .nav-item.correct { background: var(--success); color: #fff; border-color: var(--success); }
+    .nav-item.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .nav-item.unanswered-after { background: var(--warning-soft); color: var(--warning); border-color: #fcd34d; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+    .dot-empty { border: 1px solid var(--border); background: #fff; }
+    .dot-done { background: var(--primary); }
+    .dot-correct { background: var(--success); }
+    .dot-wrong { background: var(--danger); }
+    .sidebar-actions { display: flex; flex-direction: column; gap: 8px; }
+    .result-card {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+    .result-card.show { display: block; }
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .score-big { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .stats-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stat-pill { padding: 5px 11px; border-radius: 8px; font-size: 0.86rem; font-weight: 600; }
+    .stat-correct { background: var(--success-soft); color: var(--success); }
+    .stat-wrong { background: var(--danger-soft); color: var(--danger); }
+    .stat-skip { background: var(--warning-soft); color: var(--warning); }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+    .questions-list { display: flex; flex-direction: column; gap: 16px; }
+    .section-divider {
+      background: #e0e7ff;
+      color: #1e3a8a;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      border-left: 5px solid var(--primary);
+    }
+    .passage-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .passage-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 15px;
+    }
+    .passage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .passage-title { font-weight: 700; color: #1e3a8a; }
+    .passage-text { font-size: 0.95rem; white-space: pre-line; }
+    .passage-note {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--warning);
+      background: var(--warning-soft);
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #fde68a;
+    }
+    .translation-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--indigo-soft);
+      border: 1px solid #c7d2fe;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      color: #1e1b4b;
+    }
+    .translation-box.show { display: block; }
+    .translation-box strong { color: var(--indigo); }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 18px;
+    }
+    .passage-block .q-card { box-shadow: none; }
+    .q-card.state-correct { border-left: 5px solid var(--success); }
+    .q-card.state-wrong { border-left: 5px solid var(--danger); }
+    .q-card.state-skip { border-left: 5px solid var(--warning); }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .q-meta-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .q-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .q-status { font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+    .status-correct { background: var(--success-soft); color: var(--success); }
+    .status-wrong { background: var(--danger-soft); color: var(--danger); }
+    .status-skip { background: var(--warning-soft); color: var(--warning); }
+    .q-title { font-size: 0.98rem; font-weight: 600; margin-bottom: 12px; }
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .option-item:hover:not(.disabled) { border-color: var(--primary); background: #f8fafc; }
+    .option-item.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .option-item.opt-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+    .option-item.opt-wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .option-item input { margin-top: 4px; accent-color: var(--primary); }
+    .option-item.disabled { cursor: default; }
+    .option-letter { font-weight: 700; min-width: 20px; }
+    .option-tag { margin-left: auto; font-size: 0.78rem; font-weight: 700; white-space: nowrap; padding-left: 8px; }
+    .trans-opts-list { margin-top: 6px; padding-left: 16px; font-size: 0.87rem; }
+    .trans-opts-list li { margin-bottom: 3px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1>ÔN TẬP CUỐI HỌC KÌ I — TIẾNG ANH KHỐI 11 (2026 - 2027)</h1>
+      <p>100 Câu trắc nghiệm: Use of Language (40) • Cloze Test (24) • Reading (36) — Có dịch từng câu được chọn sau khi nộp bài</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <select id="partSelect" class="part-select">
+          <option value="all">Tất cả 100 câu (Section B + Section C)</option>
+          <option value="B1">Section B.1: Trắc nghiệm Ngữ pháp &amp; Từ vựng (40 câu)</option>
+          <option value="B2">Section B.2: Đục lỗ Quảng cáo / Tờ rơi (6 bài - 24 câu)</option>
+          <option value="C">Section C: Đọc hiểu (6 bài - 36 câu)</option>
+        </select>
+        <label class="checkbox-label">
+          <input type="checkbox" id="shuffleQuestions" checked /> Đảo câu hỏi / thứ tự bài đọc
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="shuffleOptions" checked /> Đảo đáp án A, B, C, D
+        </label>
+      </div>
+      <div class="toolbar-group">
+        <button class="btn btn-primary" id="btnApplyRestart" type="button">↻ Tạo đề mới / Làm lại</button>
+      </div>
+    </div>
+
+    <div id="resultCard" class="result-card">
+      <div class="result-top">
+        <div>
+          <div style="font-size: 0.82rem; color: var(--muted); font-weight: 700;">KẾT QUẢ BÀI LÀM</div>
+          <div class="score-big" id="scoreText">0.00 / 10 điểm</div>
+        </div>
+        <div class="stats-row">
+          <span class="stat-pill stat-correct" id="statCorrect">Đúng: 0</span>
+          <span class="stat-pill stat-wrong" id="statWrong">Sai: 0</span>
+          <span class="stat-pill stat-skip" id="statSkip">Chưa làm: 0</span>
+        </div>
+      </div>
+      <div class="filter-row">
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all" type="button">Tất cả</button>
+          <button class="filter-btn" data-filter="wrong" type="button">Chỉ xem câu sai</button>
+          <button class="filter-btn" data-filter="correct" type="button">Chỉ xem câu đúng</button>
+          <button class="filter-btn" data-filter="skip" type="button">Câu bỏ trống</button>
+        </div>
+        <div class="filter-group">
+          <button class="btn btn-indigo" id="btnTranslateWrong" type="button">🌐 Dịch các câu làm sai</button>
+          <button class="btn btn-outline" id="btnHideAllTrans" type="button">Ẩn tất cả bản dịch</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-layout">
+      <div id="questionsContainer" class="questions-list"></div>
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <strong>Danh sách câu hỏi</strong>
+          <span class="timer-badge" id="timerDisplay">00:00</span>
+        </div>
+        <div class="progress-info">
+          <span id="answeredCountText">Đã làm: 0 / 100</span>
+          <span id="percentText">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="nav-grid" id="navGrid"></div>
+        <div class="legend" id="legendBox">
+          <span><i class="dot dot-empty"></i> Chưa làm</span>
+          <span><i class="dot dot-done"></i> Đã làm</span>
+        </div>
+        <div class="sidebar-actions">
+          <button class="btn btn-success" id="btnSubmit" type="button">✔ Nộp bài &amp; Chấm điểm</button>
+          <button class="btn btn-outline" id="btnScrollUnanswered" type="button">↓ Đến câu chưa làm</button>
+          <button class="btn btn-danger-outline" id="btnRestartSide" type="button">↻ Làm lại bài</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var B1_RAW = [
+        ["B1-Q1", "_____ part in cultural exchange programs is a great way to learn about different traditions and customs.", "Việc tham gia các chương trình giao lưu văn hóa là cách tuyệt vời để tìm hiểu các truyền thống và phong tục khác nhau.", 1, [
+          ["Take", "Take (nguyên thể)"],
+          ["Taking", "Taking (danh động từ làm chủ ngữ - Đúng)"],
+          ["To take", "To take (nguyên thể có to)"],
+          ["Taken", "Taken (quá khứ phân từ)"]
+        ]],
+        ["B1-Q2", "The proposed plan aims to _______ the current issues which the region is encountering.", "Kế hoạch được đề xuất nhằm mục đích giải quyết các vấn đề hiện tại mà khu vực đang gặp phải.", 3, [
+          ["addressing", "addressing (V-ing)"],
+          ["addressed", "addressed (quá khứ/phân từ)"],
+          ["be addressed", "be addressed (bị động)"],
+          ["address", "address (giải quyết; sau aim to + V - Đúng)"]
+        ]],
+        ["B1-Q3", "The ASEAN Youth Volunteer Program involves _______ in community service projects throughout the region.", "Chương trình Tình nguyện Thanh niên ASEAN bao gồm việc tham gia các dự án phục vụ cộng đồng khắp khu vực.", 2, [
+          ["participation", "participation (danh từ)"],
+          ["participate", "participate (nguyên thể)"],
+          ["participating", "participating (sau involve + V-ing - Đúng)"],
+          ["participates", "participates (chia thì hiện tại)"]
+        ]],
+        ["B1-Q4", "Young people should take part in community service projects in order to ______ their leadership skills.", "Giới trẻ nên tham gia các dự án cộng đồng để phát triển kĩ năng lãnh đạo của mình.", 0, [
+          ["develop", "develop (phát triển; sau in order to + V - Đúng)"],
+          ["developing", "developing (V-ing)"],
+          ["development", "development (danh từ)"],
+          ["developed", "developed (quá khứ/tính từ)"]
+        ]],
+        ["B1-Q5", "The ASEAN Summit, _______ place annually, is a forum for leaders from member countries to discuss current issues and propose solutions.", "Hội nghị Thượng đỉnh ASEAN, được tổ chức hằng năm, là diễn đàn để lãnh đạo các nước thành viên thảo luận và đề xuất giải pháp.", 3, [
+          ["takes", "takes (thiếu đại từ quan hệ)"],
+          ["take", "take (nguyên thể)"],
+          ["taken", "taken (phân từ bị động)"],
+          ["taking", "taking (rút gọn MĐQH chủ động - Đúng)"]
+        ]],
+        ["B1-Q6", "The parade during the celebration is an exciting event that ______ bad things and welcomes a fresh start.", "Cuộc diễu hành trong lễ kỉ niệm là sự kiện thú vị giúp gột rửa điều xấu và chào đón khởi đầu mới.", 1, [
+          ["gets off", "gets off (xuống xe / khởi hành)"],
+          ["washes away", "washes away (rửa trôi, gột rửa - Đúng)"],
+          ["takes place", "takes place (diễn ra)"],
+          ["catches on", "catches on (trở nên phổ biến)"]
+        ]],
+        ["B1-Q7", "To be ______ for youth volunteering programs, individuals must meet certain criteria and possess the necessary skills.", "Để đủ điều kiện tham gia các chương trình tình nguyện thanh niên, cá nhân phải đáp ứng tiêu chí và kĩ năng cần thiết.", 2, [
+          ["available", "available (có sẵn)"],
+          ["eager", "eager (háo hức)"],
+          ["qualified", "qualified (đủ tiêu chuẩn, đủ điều kiện - Đúng)"],
+          ["grateful", "grateful (biết ơn)"]
+        ]],
+        ["B1-Q8", "I propose organising a series of workshops and events related ______ leadership skills for the youth in Viet Nam.", "Tôi đề xuất tổ chức chuỗi hội thảo và sự kiện liên quan đến kĩ năng lãnh đạo cho thanh niên Việt Nam.", 0, [
+          ["to", "to (related to: liên quan đến - Đúng)"],
+          ["with", "with (với)"],
+          ["for", "for (cho)"],
+          ["in", "in (trong)"]
+        ]],
+        ["B1-Q9", "The ______ of the region depends on collaborative efforts and mutual support.", "Sự thịnh vượng của khu vực phụ thuộc vào nỗ lực hợp tác và hỗ trợ lẫn nhau.", 3, [
+          ["contribution", "contribution (sự đóng góp)"],
+          ["relation", "relation (mối quan hệ)"],
+          ["promotion", "promotion (sự thúc đẩy)"],
+          ["prosperity", "prosperity (sự thịnh vượng - Đúng)"]
+        ]],
+        ["B1-Q10", "The aim of the campaign about sustainable development is ____ environmental challenges.", "Mục tiêu của chiến dịch phát triển bền vững là giải quyết các thách thức môi trường.", 1, [
+          ["tackle", "tackle (nguyên thể)"],
+          ["tackling", "tackling (danh động từ làm bổ ngữ - Đúng)"],
+          ["to tackling", "to tackling (sai cấu trúc)"],
+          ["tackled", "tackled (quá khứ phân từ)"]
+        ]],
+        ["B1-Q11", "I __________ that shared electric vehicles will become more common.", "Tôi tin rằng các phương tiện điện dùng chung sẽ trở nên phổ biến hơn.", 2, [
+          ["believes", "believes (sai ngôi với I)"],
+          ["believing", "believing (V-ing)"],
+          ["believe", "believe (động từ nhận thức chia hiện tại đơn - Đúng)"],
+          ["am believing", "am believing (không chia tiếp diễn)"]
+        ]],
+        ["B1-Q12", "All member countries are trying to achieve sustainable development goals ______ there may be challenges.", "Tất cả nước thành viên đều nỗ lực đạt mục tiêu phát triển bền vững mặc dù có thể có thách thức.", 0, [
+          ["although", "although (mặc dù + mệnh đề - Đúng)"],
+          ["because", "because (bởi vì)"],
+          ["therefore", "therefore (vì vậy)"],
+          ["despite", "despite (mặc dù + cụm danh từ)"]
+        ]],
+        ["B1-Q13", "ASEAN member countries share a common goal of ______ regional stability, economic integration, and cultural exchange.", "Các nước thành viên ASEAN có chung mục tiêu thúc đẩy ổn định khu vực, hội nhập kinh tế và giao lưu văn hóa.", 1, [
+          ["foster", "foster (nguyên thể)"],
+          ["fostering", "fostering (sau giới từ of + V-ing - Đúng)"],
+          ["being fostered", "being fostered (bị động)"],
+          ["fostered", "fostered (phân từ)"]
+        ]],
+        ["B1-Q14", "Engaging in cultural activities help participants break the ______ and build relationships with others.", "Tham gia hoạt động văn hóa giúp mọi người phá vỡ sự ngại ngùng và xây dựng mối quan hệ.", 0, [
+          ["ice", "ice (break the ice: phá vỡ sự ngượng ngùng - Đúng)"],
+          ["rock", "rock (đá)"],
+          ["stone", "stone (hòn đá)"],
+          ["rule", "rule (quy tắc)"]
+        ]],
+        ["B1-Q15", "______ bonds with people from different backgrounds is essential for developing a sense of community.", "Việc tạo dựng gắn kết với những người khác xuất thân là thiết yếu để phát triển tinh thần cộng đồng.", 3, [
+          ["Being created", "Being created (bị động)"],
+          ["To create", "To create (to V)"],
+          ["To have created", "To have created (to have V3)"],
+          ["Creating", "Creating (danh động từ làm chủ ngữ - Đúng)"]
+        ]],
+        ["B1-Q16", "This community garden __________ to the residents' association.", "Khu vườn cộng đồng này thuộc về hiệp hội cư dân.", 0, [
+          ["belongs", "belongs (belong chia hiện tại đơn, số ít - Đúng)"],
+          ["is belonging", "is belonging (không chia tiếp diễn)"],
+          ["belong", "belong (sai số ít)"],
+          ["belonging", "belonging (thiếu động từ chính)"]
+        ]],
+        ["B1-Q17", "The ______ event allowed people worldwide to experience the celebration in real-time.", "Sự kiện phát trực tiếp cho phép mọi người toàn cầu trải nghiệm lễ kỉ niệm theo thời gian thực.", 2, [
+          ["cultural", "cultural (thuộc văn hóa)"],
+          ["eye-opening", "eye-opening (mở mang tầm mắt)"],
+          ["live-streamed", "live-streamed (được phát trực tiếp - Đúng)"],
+          ["current", "current (hiện tại)"]
+        ]],
+        ["B1-Q18", "______ ancestors is an important tradition that reflects respect and gratitude for one’s roots.", "Tôn vinh/thờ cúng tổ tiên là truyền thống quan trọng thể hiện lòng kính trọng và biết ơn cội nguồn.", 0, [
+          ["Honouring", "Honouring (danh động từ làm chủ ngữ - Đúng)"],
+          ["To honour", "To honour (to V)"],
+          ["To honouring", "To honouring (sai cấu trúc)"],
+          ["Honoured", "Honoured (phân từ)"]
+        ]],
+        ["B1-Q19", "_______ by human activities, global warming has become a major concern for scientists and policymakers.", "Bị gây ra bởi hoạt động con người, nóng lên toàn cầu trở thành mối lo ngại lớn của các nhà khoa học.", 1, [
+          ["Causing", "Causing (chủ động)"],
+          ["Caused", "Caused (quá khứ phân từ bị động - Đúng)"],
+          ["Cause", "Cause (nguyên thể)"],
+          ["Causes", "Causes (số ít)"]
+        ]],
+        ["B1-Q20", "__________ in large quantities, carbon dioxide increases the greenhouse effect.", "Khi được thải ra với số lượng lớn, khí CO2 làm tăng hiệu ứng nhà kính.", 0, [
+          ["Released", "Released (phân từ bị động: được thải ra - Đúng)"],
+          ["Releasing", "Releasing (chủ động)"],
+          ["To release", "To release (để thải ra)"],
+          ["Having released", "Having released (chủ động hoàn thành)"]
+        ]],
+        ["B1-Q21", "_______ crops in the changing climate conditions, farmers are often faced with many challenges.", "Khi trồng trọt trong điều kiện khí hậu biến đổi, nông dân thường đối mặt với nhiều thách thức.", 0, [
+          ["Growing", "Growing (phân từ hiện tại chủ động - Đúng)"],
+          ["Growth", "Growth (danh từ)"],
+          ["Grown", "Grown (bị động)"],
+          ["Grow", "Grow (nguyên thể)"]
+        ]],
+        ["B1-Q22", "__________ enough information, residents can make better environmental choices.", "Khi được cung cấp đủ thông tin, cư dân có thể đưa ra lựa chọn tốt hơn cho môi trường.", 2, [
+          ["To give", "To give (để đưa)"],
+          ["Giving", "Giving (chủ động)"],
+          ["Given", "Given (bị động: được cung cấp - Đúng)"],
+          ["Having given", "Having given (chủ động)"]
+        ]],
+        ["B1-Q23", "__________ in an energy-efficient building, the cooling system requires less electricity.", "Được lắp đặt trong tòa nhà tiết kiệm năng lượng, hệ thống làm mát cần ít điện hơn.", 2, [
+          ["To install", "To install (để lắp đặt)"],
+          ["Installing", "Installing (chủ động)"],
+          ["Installed", "Installed (bị động: được lắp đặt - Đúng)"],
+          ["Having installed", "Having installed (chủ động)"]
+        ]],
+        ["B1-Q24", "__________ along the beach, the students collected plastic waste.", "Khi đi bộ dọc bãi biển, các học sinh đã thu gom rác thải nhựa.", 1, [
+          ["To walking", "To walking (sai cấu trúc)"],
+          ["Walking", "Walking (phân từ hiện tại chủ động - Đúng)"],
+          ["Being walked", "Being walked (bị động)"],
+          ["Walked", "Walked (bị động)"]
+        ]],
+        ["B1-Q25", "Greenhouse gases like carbon dioxide, methane, and nitrous oxide ______ heat from leaving the atmosphere.", "Các khí nhà kính như CO2, mê-tan và ni-tơ ô-xít ngăn nhiệt thoát ra khỏi khí quyển.", 0, [
+          ["prevent", "prevent (prevent sth from doing sth - Đúng)"],
+          ["take", "take (lấy)"],
+          ["hinder", "hinder (cản trở)"],
+          ["block", "block (chặn)"]
+        ]],
+        ["B1-Q26", "We are responsible ______ reducing the amount of waste and carbon dioxide released into the environment.", "Chúng ta chịu trách nhiệm giảm lượng rác thải và khí CO2 thải ra môi trường.", 3, [
+          ["in", "in (trong)"],
+          ["of", "of (của)"],
+          ["in", "in (trong - trùng đáp án đề gốc)"],
+          ["for", "for (responsible for: chịu trách nhiệm về - Đúng)"]
+        ]],
+        ["B1-Q27", "Poor waste management has a negative ______ on the environment.", "Quản lí rác thải kém có tác động tiêu cực đến môi trường.", 0, [
+          ["impact", "impact (have an impact on: tác động lên - Đúng)"],
+          ["cause", "cause (nguyên nhân)"],
+          ["reason", "reason (lí do)"],
+          ["balance", "balance (cân bằng)"]
+        ]],
+        ["B1-Q28", "Renewable energy sources offer a ______ alternative to fossil fuels.", "Các nguồn năng lượng tái tạo mang lại giải pháp thay thế bền vững cho nhiên liệu hóa thạch.", 2, [
+          ["sustainedly", "sustainedly (trạng từ)"],
+          ["sustainability", "sustainability (danh từ)"],
+          ["sustainable", "sustainable (tính từ: bền vững - Đúng)"],
+          ["sustain", "sustain (động từ)"]
+        ]],
+        ["B1-Q29", "A large number of trees are being ______, reducing the planet’s ability to absorb carbon dioxide.", "Một số lượng lớn cây xanh đang bị chặt hạ, làm giảm khả năng hấp thụ CO2 của Trái Đất.", 3, [
+          ["fallen off", "fallen off (rơi ra / giảm)"],
+          ["gone up", "gone up (tăng lên)"],
+          ["take over", "take over (tiếp quản)"],
+          ["cut down", "cut down (chặt hạ - Đúng)"]
+        ]],
+        ["B1-Q30", "Many climate change conferences focus on the importance of ______ renewable energy sources.", "Nhiều hội nghị khí hậu tập trung vào tầm quan trọng của việc phát triển các nguồn năng lượng tái tạo.", 2, [
+          ["develop", "develop (nguyên thể)"],
+          ["developed", "developed (phân từ)"],
+          ["developing", "developing (V-ing sau giới từ of + tân ngữ - Đúng)"],
+          ["development", "development (danh từ)"]
+        ]],
+        ["B1-Q31", "Open fires produce soot and black carbon, contributing ______ the air.", "Đám cháy ngoài trời tạo ra bồ hóng và các-bon đen, góp phần gây ô nhiễm không khí.", 2, [
+          ["pollute", "pollute (nguyên thể)"],
+          ["to pollute", "to pollute (sai: contribute to + V-ing)"],
+          ["to polluting", "to polluting (contribute to + V-ing - Đúng)"],
+          ["polluting", "polluting (thiếu giới từ to)"]
+        ]],
+        ["B1-Q32", "__________ fossil fuels, power stations release large amounts of carbon dioxide.", "Khi đốt nhiên liệu hóa thạch, các nhà máy điện thải ra lượng lớn khí CO2.", 3, [
+          ["Burnt", "Burnt (bị động)"],
+          ["To burning", "To burning (sai cấu trúc)"],
+          ["Having burn", "Having burn (sai ngữ pháp)"],
+          ["Burning", "Burning (phân từ hiện tại chủ động - Đúng)"]
+        ]],
+        ["B1-Q33", "______ environmental impacts, sustainable farming practices help to preserve the ecosystem.", "Làm giảm các tác động môi trường, canh tác bền vững giúp bảo tồn hệ sinh thái.", 2, [
+          ["Decline", "Decline (nguyên thể)"],
+          ["To decline", "To decline (để giảm - một số tài liệu chọn B)"],
+          ["Declining", "Declining (phân từ hiện tại - Đúng)"],
+          ["Declined", "Declined (bị động)"]
+        ]],
+        ["B1-Q34", "I __________ that shared electric vehicles will become more common.", "Tôi tin rằng các phương tiện điện dùng chung sẽ trở nên phổ biến hơn. (Câu lặp lại Q11)", 2, [
+          ["believes", "believes (sai ngôi)"],
+          ["believing", "believing (V-ing)"],
+          ["believe", "believe (động từ nhận thức chia hiện tại đơn - Đúng)"],
+          ["am believing", "am believing (không chia tiếp diễn)"]
+        ]],
+        ["B1-Q35", "The goal of community development projects is to create a prosperous region ______ everyone can develop.", "Mục tiêu của các dự án phát triển cộng đồng là tạo ra khu vực thịnh vượng nơi mọi người đều có thể phát triển.", 1, [
+          ["which", "which (thiếu giới từ in)"],
+          ["where", "where (trạng từ quan hệ chỉ nơi chốn - Đúng)"],
+          ["who", "who (chỉ người)"],
+          ["when", "when (chỉ thời gian)"]
+        ]],
+        ["B1-Q36", "The control room became __________ when the main screen failed.", "Phòng điều khiển trở nên yên tĩnh khi màn hình chính gặp sự cố.", 0, [
+          ["quiet", "quiet (tính từ sau động từ nối became - Đúng)"],
+          ["quietly", "quietly (trạng từ)"],
+          ["quietness", "quietness (danh từ)"],
+          ["quieterly", "quieterly (từ sai)"]
+        ]],
+        ["B1-Q37", "The recycled-water system appears __________ enough for garden irrigation.", "Hệ thống nước tái chế có vẻ đủ đáng tin cậy để tưới vườn.", 2, [
+          ["reliability", "reliability (danh từ)"],
+          ["rely", "rely (động từ)"],
+          ["reliable", "reliable (tính từ sau appears - Đúng)"],
+          ["reliably", "reliably (trạng từ)"]
+        ]],
+        ["B1-Q38", "The new station looks __________ and easy to navigate.", "Nhà ga mới trông rộng rãi và dễ di chuyển.", 0, [
+          ["spacious", "spacious (tính từ sau looks - Đúng)"],
+          ["spaciously", "spaciously (trạng từ)"],
+          ["space", "space (danh từ)"],
+          ["spaciousness", "spaciousness (danh từ)"]
+        ]],
+        ["B1-Q39", "The council __________ a meeting with local shop owners this afternoon.", "Hội đồng sẽ họp với các chủ cửa hàng địa phương vào chiều nay.", 1, [
+          ["having", "having (thiếu trợ động từ)"],
+          ["is having", "is having (have chỉ hành động/lịch hẹn chiều nay dùng tiếp diễn - Đúng)"],
+          ["has having", "has having (sai ngữ pháp)"],
+          ["have", "have (sai số ít)"]
+        ]],
+        ["B1-Q40", "The chef __________ vegetables from the rooftop farm to check their flavour.", "Đầu bếp đang nếm thử rau từ vườn sân thượng để kiểm tra hương vị.", 0, [
+          ["is tasting", "is tasting (hành động 'đang nếm thử' dùng tiếp diễn - Đúng)"],
+          ["tastes", "tastes (hiện tại đơn - thường nghĩa 'có vị')"],
+          ["taste", "taste (sai số ít)"],
+          ["has taste", "has taste (sai nghĩa)"]
+        ]]
+      ];
+
+      var B2_RAW = [
+        {
+          sectionLabel: "Section B.2 • Bài 1 (Quảng cáo)",
+          title: "Our Home, Our Choice: Breaking the Climate Deadlock",
+          en: "Climate change threatens our shared planet and requires immediate action. The future of our Earth, (1)_________ we all share and must protect diligently, depends on the urgent actions we take today. Climate scientists (2)_________ tirelessly around the world have provided undeniable evidence of alarming global warming trends.\n\nRapidly, effectively, and collaboratively, we must address this unprecedented global environmental crisis with (3)_________. Many of our elected political leaders have been (4)_________ extremely important climate decisions for far too long.\n\nWe must reach a broad consensus on immediate climate action strategies before it's catastrophically too late. Most of the harmful pollution trapped in our atmosphere comes directly from unsustainable human activities. Each small change you make contributes to a greener future. Together, we can protect our home by making sustainable choices every day.\n\nYour voice matters in breaking the climate deadlock. Join our movement today and help create a better world for future generations.",
+          vi: "Ngôi nhà của chúng ta, Lựa chọn của chúng ta: Phá vỡ thế bế tắc khí hậu\nBiến đổi khí hậu đe dọa hành tinh chung và đòi hỏi hành động ngay. Tương lai Trái Đất, (1) điều mà tất cả chúng ta cùng chia sẻ và phải bảo vệ, phụ thuộc vào hành động khẩn cấp hôm nay. Các nhà khoa học khí hậu (2) đang làm việc không mệt mỏi khắp thế giới đã cung cấp bằng chứng về xu hướng nóng lên toàn cầu.\n\nChúng ta phải giải quyết cuộc khủng hoảng môi trường này với (3) sự quyết tâm. Nhiều lãnh đạo chính trị đã (4) trì hoãn những quyết định khí hậu cực kì quan trọng quá lâu. Mỗi thay đổi nhỏ bạn tạo ra đều góp phần xây dựng tương lai xanh hơn.",
+          note: "",
+          qs: [
+            ["B2.1-Q1", "Question 1 (Blank 1):", "Chỗ trống (1): Đại từ quan hệ thay cho danh từ chỉ vật/sự việc làm tân ngữ.", 0, [
+              ["which", "which (thay cho vật - Đúng)"], ["whose", "whose (sở hữu)"], ["whom", "whom (chỉ người)"], ["who", "who (chỉ người)"]
+            ]],
+            ["B2.1-Q2", "Question 2 (Blank 2):", "Chỗ trống (2): Rút gọn mệnh đề quan hệ chủ động sau 'Climate scientists'.", 1, [
+              ["which worked", "which worked (sai which cho người)"], ["working", "working (rút gọn chủ động - Đúng)"], ["have been worked", "have been worked (sai bị động)"], ["was working", "was working (thiếu đại từ)"]
+            ]],
+            ["B2.1-Q3", "Question 3 (Blank 3):", "Chỗ trống (3): Sau giới từ 'with' cần một danh từ.", 3, [
+              ["determine", "determine (động từ)"], ["determinable", "determinable (tính từ)"], ["determinedly", "determinedly (trạng từ)"], ["determination", "determination (danh từ: sự quyết tâm - Đúng)"]
+            ]],
+            ["B2.1-Q4", "Question 4 (Blank 4):", "Chỗ trống (4): Cụm động từ phù hợp với nghĩa 'trì hoãn quyết định'.", 2, [
+              ["holding up", "holding up (làm tắc nghẽn)"], ["looking into", "looking into (điều tra)"], ["putting off", "putting off (trì hoãn - Đúng)"], ["turning down", "turning down (từ chối)"]
+            ]]
+          ]
+        },
+        {
+          sectionLabel: "Section B.2 • Bài 2 (Tờ rơi)",
+          title: "The Warming Warning: Facts That Change Everything",
+          en: "Climate Crisis Alert\nScientists have recently compiled alarming global temperature data from extensive worldwide research that indicates our planet is at a critical tipping point. The innovative (1)_________ solutions in developed countries can help us address climate change before it's too late. Many coastal and island communities are already suffering the severe consequences of rising sea levels, (2)_________ others remain relatively unaffected for now. We need to tackle this growing environmental problem (3)_________ leaps and bounds with immediate action if we want to secure a future for the coming generations.\n\nFacing unprecedented environmental degradation on a global scale, governments across continents must urgently establish robust legislative frameworks to safeguard our collective future. Some industrialized countries have already adopted carbon-neutral practices with impressive results, but another promising approach involves investing directly in carbon capture technologies.\n\nAct Now\n• The Earth's average temperature has increased by 1.1°C since pre-industrial times\n• Arctic sea ice is declining at a rate of 13% per decade\n• Sea levels are rising at their fastest rate in 3,000 years\n• Extreme weather events are becoming more frequent and severe\nJoin our community campaign to make a difference. Every action counts!\n• Contact: climateaction@example.org | www.warmingwarning.org",
+          vi: "Cảnh báo Nóng lên: Những sự thật thay đổi mọi thứ\nCác nhà khoa học tổng hợp dữ liệu cho thấy Trái Đất đang ở điểm tới hạn. Các giải pháp (1) công nghệ năng lượng tái tạo tiên tiến có thể giúp ứng phó biến đổi khí hậu. Nhiều vùng ven biển đã chịu hậu quả nước biển dâng, (2) trong khi nơi khác chưa bị ảnh hưởng nhiều. Chúng ta cần giải quyết vấn đề này (3) nhanh chóng vượt bậc bằng hành động tức thì.\n\nChính phủ các châu lục phải khẩn trương (4) thiết lập khuôn khổ pháp lí vững chắc để bảo vệ tương lai chung. Nhiệt độ trung bình Trái Đất đã tăng 1,1°C, băng Bắc Cực giảm 13%/thập kỉ, mực nước biển dâng nhanh nhất trong 3.000 năm.",
+          note: "Lưu ý đề gốc: Câu 4 bị thiếu dấu chỗ trống (4) trong đoạn văn, ứng với từ ‘establish’ trong cụm ‘must urgently establish’.",
+          qs: [
+            ["B2.2-Q1", "Question 1 (Blank 1):", "Chỗ trống (1): Trật tự cụm danh từ đúng 'công nghệ năng lượng tái tạo'.", 0, [
+              ["renewable energy technology", "renewable energy technology (đúng trật tự - Đúng)"], ["renewable technology energy", "sai trật tự"], ["energy renewable technology", "sai trật tự"], ["technology energy renewable", "sai trật tự"]
+            ]],
+            ["B2.2-Q2", "Question 2 (Blank 2):", "Chỗ trống (2): Liên từ đối chiếu hai vế tương phản.", 0, [
+              ["while", "while (trong khi đó - Đúng)"], ["as", "as (bởi vì / khi)"], ["but", "but (nhưng)"], ["unless", "unless (trừ khi)"]
+            ]],
+            ["B2.2-Q3", "Question 3 (Blank 3):", "Chỗ trống (3): Thành ngữ ‘in leaps and bounds’ (nhanh chóng vượt bậc).", 2, [
+              ["about", "about"], ["forward", "forward"], ["in", "in (in leaps and bounds - Đúng)"], ["at", "at"]
+            ]],
+            ["B2.2-Q4", "Question 4 (vị trí từ ‘establish’):", "Chỗ trống (4): Sau ‘must urgently’ cần động từ nguyên thể.", 3, [
+              ["establishing", "establishing (V-ing)"], ["to establish", "to establish (to V)"], ["to establishing", "to establishing (sai)"], ["establish", "establish (động từ nguyên thể - Đúng)"]
+            ]]
+          ]
+        },
+        {
+          sectionLabel: "Section B.2 • Bài 3 (Quảng cáo)",
+          title: "The Last Generation That Can Save Everything",
+          en: "Are you ready to be part of the generation that (1)______ a difference? Our planet is facing serious challenges, and your actions today will determine our future. (2)______ comprehensive scientific data, whose dedicated researchers have meticulously collected over many decades, show alarming trends in global temperatures. Dedicated students working tirelessly together for long-term environmental protection (3)______ remarkable results in their local communities worldwide. A large amount of scientific evidence clearly points to unchecked human activity as the main cause of accelerating climate change. We must act quickly and think creatively together as we systematically address these increasingly growing environmental challenges worldwide.\n\nIt's truly time to rise to the historic challenge (4)_____ and become the remarkable generation that ultimately saved our precious planet. Let's not carelessly put off until uncertain tomorrow what we can effectively do today - it's definitely time to boldly step up and make a meaningful difference! Join our global movement for a sustainable future. Because you are the last generation that can save everything.",
+          vi: "Thế hệ cuối cùng có thể cứu vãn mọi thứ\nBạn đã sẵn sàng thuộc về thế hệ (1) tạo nên sự khác biệt chưa? (2) Những dữ liệu khoa học toàn diện, được thu thập tỉ mỉ nhiều thập kỉ, cho thấy xu hướng nóng lên đáng báo động. Những học sinh tận tụy làm việc không mệt mỏi (3) đã đạt được kết quả đáng kể tại địa phương. Đã đến lúc đón nhận thử thách lịch sử (4) một cách quyết đoán và đừng trì hoãn đến ngày mai!",
+          note: "Lưu ý đề gốc: Câu 4 có hai đáp án C và D trùng nhau là ‘decisively’ (đáp án thầy cô chọn D — hệ thống chấp nhận cả hai nút này khi đảo).",
+          qs: [
+            ["B2.3-Q1", "Question 1 (Blank 1):", "Chỗ trống (1): Cụm cố định ‘make a difference’.", 1, [
+              ["takes", "takes"], ["makes", "makes (make a difference - Đúng)"], ["checks", "checks"], ["neglects", "neglects"]
+            ]],
+            ["B2.3-Q2", "Question 2 (Blank 2):", "Chỗ trống (2): Mạo từ xác định ‘the’ trước danh từ đã xác định.", 0, [
+              ["the", "the (xác định bởi MĐQH phía sau - Đúng)"], ["a", "a"], ["an", "an"], ["Ø", "Ø (không mạo từ)"]
+            ]],
+            ["B2.3-Q3", "Question 3 (Blank 3):", "Chỗ trống (3): Chủ ngữ số nhiều + kết quả đạt được tới hiện tại.", 2, [
+              ["are achieving", "are achieving"], ["achieved", "achieved (quá khứ)"], ["have achieved", "have achieved (hiện tại hoàn thành số nhiều - Đúng)"], ["has achieved", "has achieved (sai số ít)"]
+            ]],
+            ["B2.3-Q4", "Question 4 (Blank 4):", "Chỗ trống (4): Cần trạng từ bổ nghĩa cho động từ ‘rise’ (đáp án D: decisively).", [2, 3], [
+              ["decide", "decide (động từ)"], ["decision", "decision (danh từ)"], ["decisively", "decisively (trạng từ - trùng với D)"], ["decisively", "decisively (trạng từ: một cách quyết đoán - Đúng)"]
+            ]]
+          ]
+        },
+        {
+          sectionLabel: "Section B.2 • Bài 4 (Quảng cáo)",
+          title: "Cultural Treasures: Vietnam's Contribution to ASEAN's Rich Tapestry",
+          en: "Vietnam's cultural beauty and traditional artistic heritage magnificently enrich the diverse ASEAN community today. The ancient temples meticulously (1)_________ during the golden Ly Dynasty stand as testimony to Vietnam's architectural brilliance. Vietnam, which has a rich history spanning thousands of fascinating years, offers unique cultural experiences to visitors from across Southeast Asia. Vietnam has consistently made (2)_________ contributions to the impressive cultural heritage of Southeast Asia.\n\nEnthusiastic tourists from neighboring ASEAN countries often eagerly (3)_________ trying Vietnam's renowned cuisine during cultural festivals. A significant majority of ASEAN members openly acknowledge that Vietnamese traditions have inspired regional artistic expressions. From the serene landscapes of Ha Long Bay to the vibrant streets of Hoi An Ancient Town, Vietnam invites you to explore its timeless treasures. Our folk music, traditional dances, and colorful festivals showcase the spirit of a nation proud of its heritage (4)______ embracing the future alongside our ASEAN neighbors.\n\nVisit Vietnam – where tradition meets innovation and where every cultural experience tells a story of our shared regional identity!",
+          vi: "Kho báu văn hóa: Đóng góp của Việt Nam cho bức tranh ASEAN\nNhững ngôi đền cổ được (1) xây dựng tỉ mỉ dưới thời nhà Lí là minh chứng cho tài hoa kiến trúc Việt Nam. Việt Nam liên tục có những đóng góp (2) quan trọng/to lớn vào di sản văn hóa Đông Nam Á. Du khách ASEAN thường háo hức (3) mong chờ thưởng thức ẩm thực Việt Nam. Âm nhạc dân gian, điệu múa và lễ hội thể hiện tinh thần của dân tộc tự hào về di sản (4) nhưng vẫn đón nhận tương lai cùng các nước láng giềng.",
+          note: "",
+          qs: [
+            ["B2.4-Q1", "Question 1 (Blank 1):", "Chỗ trống (1): Rút gọn mệnh đề quan hệ bị động.", 3, [
+              ["have built", "have built (chủ động)"], ["was built", "was built (sai số ít)"], ["which built", "which built (chủ động)"], ["built", "built (rút gọn bị động - Đúng)"]
+            ]],
+            ["B2.4-Q2", "Question 2 (Blank 2):", "Chỗ trống (2): Collocation ‘make significant contributions’ (có những đóng góp quan trọng).", 1, [
+              ["substantial", "substantial (lớn lao, đáng kể)"], ["significant", "significant (quan trọng, đáng kể - Đúng)"], ["notable", "notable (đáng chú ý)"], ["considerable", "considerable (đáng kể)"]
+            ]],
+            ["B2.4-Q3", "Question 3 (Blank 3):", "Chỗ trống (3): ‘eagerly look forward to + V-ing’ (háo hức mong đợi).", 2, [
+              ["take part in", "take part in (tham gia)"], ["get excited about", "get excited about (hào hứng về)"], ["look forward to", "look forward to (mong đợi - Đúng)"], ["sign up for", "sign up for (đăng kí)"]
+            ]],
+            ["B2.4-Q4", "Question 4 (Blank 4):", "Chỗ trống (4): Liên từ đối chiếu ‘tự hào di sản nhưng vẫn hướng tới tương lai’.", 0, [
+              ["yet", "yet (nhưng vẫn - Đúng)"], ["and", "and (và)"], ["or", "or (hoặc)"], ["so", "so (vì vậy)"]
+            ]]
+          ]
+        },
+        {
+          sectionLabel: "Section B.2 • Bài 5 (Đoạn văn đục lỗ)",
+          title: "Leadership Skills",
+          en: "Leadership skills play a vital role in personal and professional development. Whether in the workplace or in personal endeavours, possessing strong leadership skills can lead to success and positive outcomes. To develop these skills, individuals must be (1) ______ for opportunities that allow them to practise and enhance their abilities.\n\nOne way to foster leadership skills is to participate in leadership development programs. These programs offer a structured and supportive environment where individuals can learn and apply leadership principles. (2) ______ way to strengthen leadership skills could involve creating workshops or seminars related to effective communication, decision-making, and teamwork. These initiatives aim to provide individuals with the knowledge and tools necessary to lead with confidence. By taking part in such programs, participants have the opportunity to present their ideas, (3) ______ with others, and receive valuable feedback. (4)_______, applying for leadership positions or roles within organisations is a way to use and improve these skills. Individuals can seek out opportunities to lead projects, teams, or committees, which allows them to make a meaningful contribution and gain practical experience.",
+          vi: "Kĩ năng lãnh đạo đóng vai trò thiết yếu trong phát triển cá nhân và nghề nghiệp. Để phát triển kĩ năng này, cá nhân phải (1) đủ điều kiện cho các cơ hội rèn luyện. Một cách là tham gia chương trình phát triển lãnh đạo. (2) Một cách khác là tổ chức hội thảo giao tiếp, ra quyết định và làm việc nhóm. Người tham gia có cơ hội trình bày ý tưởng, (3) hợp tác với người khác và nhận phản hồi. (4) Hơn nữa, ứng tuyển các vị trí lãnh đạo trong tổ chức là cách để vận dụng và cải thiện kĩ năng.",
+          note: "",
+          qs: [
+            ["B2.5-Q1", "Question 1 (Blank 1):", "Chỗ trống (1): ‘be qualified for’ (đủ điều kiện/tiêu chuẩn cho).", 1, [
+              ["responsible", "responsible (chịu trách nhiệm)"], ["qualified", "qualified (đủ điều kiện - Đúng)"], ["talented", "talented (tài năng)"], ["confident", "confident (tự tin)"]
+            ]],
+            ["B2.5-Q2", "Question 2 (Blank 2):", "Chỗ trống (2): Sau ‘One way...’ là ‘Another way...’.", 1, [
+              ["One", "One"], ["Another", "Another (một cách khác - Đúng)"], ["Every", "Every"], ["The", "The"]
+            ]],
+            ["B2.5-Q3", "Question 3 (Blank 3):", "Chỗ trống (3): ‘collaborate with others’ (hợp tác với người khác).", 0, [
+              ["collaborate", "collaborate (hợp tác - Đúng)"], ["argue", "argue (tranh cãi)"], ["cope", "cope (đối phó)"], ["disagree", "disagree (bất đồng)"]
+            ]],
+            ["B2.5-Q4", "Question 4 (Blank 4):", "Chỗ trống (4): Từ nối bổ sung ý mới (‘Hơn nữa’).", 2, [
+              ["However", "However (tuy nhiên)"], ["As a result", "As a result (kết quả là)"], ["Moreover", "Moreover (hơn nữa - Đúng)"], ["Therefore", "Therefore (do đó)"]
+            ]]
+          ]
+        },
+        {
+          sectionLabel: "Section B.2 • Bài 6 (Đoạn văn đục lỗ)",
+          title: "Sustainable Agriculture",
+          en: "Practitioners of sustainable agriculture seek to integrate three main objectives into their work: a healthy environment, economic profitability, and social and economic equity. (1)________ person involved in the food system - growers, food processors, distributors, retailers, consumers, and waste managers - can (2) ______ a role in ensuring a sustainable agricultural system.\n\nThere are many practices commonly used by people working in sustainable agriculture and sustainable food systems. Growers may use methods to promote soil health, minimise water use, and lower pollution levels on the farm. Consumers and retailers concerned with sustainability can look for “values-based” foods that (3)____ using methods promoting farm worker wellbeing, are environmentally friendly, or strengthen the local economy. And researchers in sustainable agriculture often cross disciplinary lines with their work: combining biology, economics, engineering, chemistry, community development, and many (4)_____. However, sustainable agriculture is more than a collection of practices. It is also a process of negotiation: a push and pull between the sometimes competing interests of an individual farmer or of people in a community as they work to solve complex problems about how we grow our food and fibre.",
+          vi: "Nông nghiệp bền vững kết hợp môi trường lành mạnh, hiệu quả kinh tế và công bằng xã hội. (1) Mọi người tham gia hệ thống thực phẩm đều có thể (2) đóng vai trò đảm bảo nông nghiệp bền vững. Người tiêu dùng có thể tìm thực phẩm được (3) trồng bằng phương pháp thân thiện môi trường. Các nhà nghiên cứu thường kết hợp sinh học, kinh tế, kĩ thuật, hóa học, phát triển cộng đồng và nhiều (4) lĩnh vực khác nữa.",
+          note: "",
+          qs: [
+            ["B2.6-Q1", "Question 1 (Blank 1):", "Chỗ trống (1): Trước danh từ số ít ‘person’ dùng ‘Every’.", 0, [
+              ["Every", "Every (mọi + N số ít - Đúng)"], ["All", "All (+ số nhiều)"], ["Many", "Many (+ số nhiều)"], ["A few", "A few (+ số nhiều)"]
+            ]],
+            ["B2.6-Q2", "Question 2 (Blank 2):", "Chỗ trống (2): Cụm cố định ‘play a role in’ (đóng vai trò).", 2, [
+              ["have", "have"], ["take", "take"], ["play", "play (play a role in - Đúng)"], ["make", "make"]
+            ]],
+            ["B2.6-Q3", "Question 3 (Blank 3):", "Chỗ trống (3): Chủ ngữ ‘foods’ số nhiều + bị động (‘được trồng’).", 1, [
+              ["grow", "grow (chủ động)"], ["are grown", "are grown (bị động số nhiều - Đúng)"], ["grew", "grew (quá khứ)"], ["is grown", "is grown (số ít)"]
+            ]],
+            ["B2.6-Q4", "Question 4 (Blank 4):", "Chỗ trống (4): ‘many others’ (nhiều lĩnh vực khác nữa).", 2, [
+              ["other", "other (cần N sau)"], ["the other", "the other"], ["others", "others (sau many - Đúng)"], ["the others", "the others (xác định)"]
+            ]]
+          ]
+        }
+      ];
+
+      var C_RAW = [
+        {
+          sectionLabel: "Section C • Bài đọc 1 (5 câu)",
+          title: "Viet Nam’s Cultural Integration in ASEAN",
+          en: "Viet Nam, a lively and culturally rich nation, has been an active participant in the cultural integration within the ASEAN community, with its diverse traditions, ethnic groups, and historical heritage, Viet Nam has made significant contributions to the collective culture of the region.\n\nViet Nam’s cultural integration in ASEAN can be seen through various aspects. One significant area is the promotion of cultural exchanges and collaboration. Vietnamese artists, musicians, and performers have taken part in regional festivals, exhibitions, and cultural events, showing the beauty and depth of Vietnamese arts and traditions. Viet Nam’s cuisine, with its distinctive flavours and culinary traditions, has also played a role in cultural integration. Vietnamese dishes such as pho, banh mi, and spring rolls have become well-loved and recognized in the region. Furthermore, Viet Nam’s cultural integration in ASEAN has been strengthened through educational and youth exchange programs. Vietnamese students and young professionals have participated in academic and cultural exchange programs, fostering friendships and connections with peers from other ASEAN countries.\n\nThrough cultural integration, Viet Nam has gained a better understanding and appreciation of the cultures of other ASEAN countries. Vietnamese people have also had the opportunity to showcase their cultural heritage and connect with others in the region. It has fostered friendship and cooperation among ASEAN member countries. By sharing their cultural practices and learning from others, Vietnam has played an active role in promoting unity and harmony within ASEAN.",
+          vi: "Việt Nam là quốc gia giàu bản sắc văn hóa và tích cực tham gia hội nhập văn hóa trong ASEAN. Sự hội nhập thể hiện qua giao lưu hợp tác nghệ thuật, ẩm thực đặc sắc (phở, bánh mì, nem cuốn) và các chương trình trao đổi giáo dục – thanh niên giúp kết nối bạn bè các nước ASEAN. Qua đó, Việt Nam hiểu hơn văn hóa nước bạn, giới thiệu di sản của mình, thúc đẩy tình hữu nghị, đoàn kết và hòa hợp trong ASEAN.",
+          note: "",
+          qs: [
+            ["C1-Q1", "Question 1. Which best serves as the title for the passage?", "Câu 1. Đâu là tiêu đề phù hợp nhất cho đoạn văn?", 0, [
+              ["Viet Nam’s Cultural Contributions to ASEAN", "Những đóng góp văn hóa của Việt Nam cho ASEAN - Đúng"],
+              ["Viet Nam’s Rich Cultural Heritage in ASEAN", "Di sản văn hóa phong phú của Việt Nam ở ASEAN"],
+              ["Cultural Exchanges and Collaborations in ASEAN", "Giao lưu và hợp tác văn hóa ở ASEAN"],
+              ["Viet Nam’s Cuisine and Cultural Integration in ASEAN", "Ẩm thực Việt Nam và hội nhập văn hóa"]
+            ]],
+            ["C1-Q2", "Question 2. The word “collaboration” in paragraph 2 is closest in meaning to ______.", "Câu 2. Từ “collaboration” (hợp tác) ở đoạn 2 gần nghĩa nhất với ______.", 1, [
+              ["competition", "competition (cạnh tranh)"], ["cooperation", "cooperation (hợp tác - Đúng)"], ["conflict", "conflict (xung đột)"], ["isolation", "isolation (cô lập)"]
+            ]],
+            ["C1-Q3", "Question 3. According to paragraph 2, Viet Nam strengthened its cultural integration in ASEAN through youth exchange programs by ______.", "Câu 3. Theo đoạn 2, Việt Nam củng cố hội nhập văn hóa qua trao đổi thanh niên bằng cách ______.", 1, [
+              ["promoting tourism activities among ASEAN member countries", "thúc đẩy du lịch"],
+              ["promoting connections with other ASEAN member countries", "thúc đẩy kết nối với các nước ASEAN khác - Đúng"],
+              ["organizing sports competitions among ASEAN member countries", "tổ chức thi đấu thể thao"],
+              ["establishing economic partnerships with other ASEAN member countries", "thiết lập đối tác kinh tế"]
+            ]],
+            ["C1-Q4", "Question 4. The word “their” in paragraph 3 refers to ______.", "Câu 4. Từ “their” ở đoạn 3 đề cập đến ______.", 1, [
+              ["cultures’", "của các nền văn hóa"], ["Vietnamese people’s", "của người dân Việt Nam - Đúng"], ["ASEAN member countries’", "của các nước ASEAN"], ["cultural practices’", "của các tập quán văn hóa"]
+            ]],
+            ["C1-Q5", "Question 5. Which of the following is TRUE about Viet Nam’s participation in cultural integration within ASEAN?", "Câu 5. Điều nào ĐÚNG về sự tham gia hội nhập văn hóa của Việt Nam trong ASEAN?", 2, [
+              ["Viet Nam has maintained a limited role in cultural activities and exchanges among ASEAN member countries.", "Giữ vai trò hạn chế (Sai)"],
+              ["Viet Nam has mainly concentrated on introducing its traditional cultural values to other ASEAN countries.", "Chỉ tập trung giới thiệu văn hóa mình (Sai)"],
+              ["Viet Nam has actively promoted unity and harmony within ASEAN through cultural integration.", "Tích cực thúc đẩy đoàn kết và hòa hợp trong ASEAN - Đúng"],
+              ["Viet Nam’s participation in cultural activities has led to divisions among ASEAN member countries.", "Gây chia rẽ (Sai)"]
+            ]]
+          ]
+        },
+        {
+          sectionLabel: "Section C • Bài đọc 2 (5 câu)",
+          title: "Solar Power Technologies",
+          en: "Solar power is energy from the sun that is converted into thermal or electrical energy. Solar energy is the cleanest and most abundant renewable energy source available, and the U.S. has some of the richest solar resources in the world. Solar technologies can capture this energy for a variety of uses, including generating electricity, providing light or a comfortable interior environment, and heating water for domestic, commercial, or industrial use.\n\nThere are three main ways to capture solar energy: photovoltaics, solar heating & cooling, and concentrating solar power. Photovoltaics generate electricity directly from sunlight via an electronic process and can be used to power anything from small electronics such as calculators and road signs up to homes and large commercial businesses. Solar heating & cooling (SHC) and concentrating solar power (CSP) applications both use the heat generated by the sun to provide space or water heating in the case of SHC systems, or to run traditional electricity-generating turbines in the case of CSP power plants.\n\nSolar energy is a very flexible energy technology: it can be built as distributed generation (located at or near the point of use) or as a central-station, utility-scale solar power plant (similar to traditional power plants). Both of these method scan also store the energy they produce for distribution after the sun sets, using cutting edge solar storage technologies. Solar exists within a complex and interrelated electricity system in the U.S, working alongside other technologies like wind power to transition the U.S. to a clean energy economy. All of these applications depend on supportive policy frameworks at the local, state and federal level to ensure consumers and businesses have fair access to clean energy technologies like solar.",
+          vi: "Năng lượng mặt trời là nguồn năng lượng tái tạo sạch và dồi dào nhất, được chuyển thành nhiệt năng hoặc điện năng để phát điện, chiếu sáng, sưởi ấm và đun nước. Có 3 cách khai thác chính: quang điện (tạo điện trực tiếp), SHC (sưởi ấm/làm mát không gian và đun nước) và CSP (chạy tua-bin phát điện). Tại Hoa Kỳ, điện mặt trời rất linh hoạt, lưu trữ được điện sau khi mặt trời lặn và hoạt động song song cùng điện gió.",
+          note: "",
+          qs: [
+            ["C2-Q1", "Question 1. Which best serves as the title for the passage?", "Câu 1. Đâu là tiêu đề phù hợp nhất cho đoạn văn?", 3, [
+              ["The Benefits of Solar Energy", "Lợi ích của năng lượng mặt trời"],
+              ["Solar Power in the United States", "Năng lượng mặt trời tại Hoa Kỳ"],
+              ["Capturing the Sun’s Energy", "Khai thác năng lượng Mặt Trời"],
+              ["Solar Technologies and Their Uses", "Các công nghệ năng lượng mặt trời và công dụng - Đúng"]
+            ]],
+            ["C2-Q2", "Question 2. The word “abundant” in paragraph 1 is closest in meaning to ______.", "Câu 2. Từ “abundant” (dồi dào) ở đoạn 1 gần nghĩa nhất với ______.", 2, [
+              ["scarce", "scarce (khan hiếm)"], ["limited", "limited (hạn chế)"], ["plentiful", "plentiful (dồi dào, phong phú - Đúng)"], ["insufficient", "insufficient (không đủ)"]
+            ]],
+            ["C2-Q3", "Question 3. According to paragraph 2, what is the main purpose of SHC systems?", "Câu 3. Theo đoạn 2, mục đích chính của hệ thống SHC là gì?", 2, [
+              ["Generating electricity", "Phát điện"], ["Running turbines", "Chạy tua-bin"], ["Providing water heating", "Cung cấp đun nước nóng - Đúng"], ["Cooling large commercial businesses", "Làm mát doanh nghiệp lớn"]
+            ]],
+            ["C2-Q4", "Question 4. Which of the following is NOT a way to capture solar energy?", "Câu 4. Cách nào KHÔNG phải là phương thức thu năng lượng mặt trời?", 3, [
+              ["Photovoltaics", "Quang điện"], ["Solar heating & cooling", "SHC"], ["Concentrating solar power", "CSP"], ["wind turbines", "Tua-bin gió - Đúng"]
+            ]],
+            ["C2-Q5", "Question 5. According to paragraph 3, what is the relationship between solar energy and wind power?", "Câu 5. Theo đoạn 3, mối quan hệ giữa điện mặt trời và điện gió là gì?", 2, [
+              ["They are two incompatible energy sources that cannot operate together effectively.", "Không tương thích (Sai)"],
+              ["Solar energy is a more efficient renewable source than wind power in electricity production.", "Hiệu quả hơn (Không nêu)"],
+              ["Solar energy and wind power work together in the U.S. electricity system.", "Cùng hoạt động song song trong hệ thống điện Hoa Kỳ - Đúng"],
+              ["Solar energy relies entirely on wind power to maintain its operation and energy production.", "Phụ thuộc hoàn toàn vào gió (Sai)"]
+            ]]
+          ]
+        },
+        {
+          sectionLabel: "Section C • Bài đọc 3 (5 câu)",
+          title: "The Association of Southeast Asian Nations (ASEAN)",
+          en: "The Association of Southeast Asian Nations, or ASEAN, was founded on 8th August, 1967, in Bangkok, Thailand by the five original member countries, namely, Indonesia, Malaysia, the Philippines, Singapore and Thailand. Brunei joined ASEAN in 1984. Vietnam became its seventh member in 1995. Laos and Myanmar were admitted to this association in 1997, and Cambodia in 1999. The main goals of the Association are to accelerate economic growth, social progress and cultural development; and to promote peace and stability through respect for justice, and the rule of law, in the relationship between countries in the region.\n\nASEAN has a population of 575.5 million, accounting for about 8.7% of the world’s population. Its total area is 4,464,322 square kilometres. It is a region of diverse cultures, and people in some countries such as the Philippines, Brunei, Malaysia and Singapore speak English besides their own languages. According to the statistics recorded in 2007, ASEAN had a combined gross domestic product of about US 1282 billion This combined GDP grew at an average rate of a round 1405 billion. It has been estimated that a free trade area would be established in the region by 2020. The ASEAN leaders have also adopted the ASEAN Vision 2020, which is aimed at forging closer economic integration within the region. The Hanoi Plan of Action, adopted in 1998, serves as the first in a series of planned actions leading up to the realization of the ASEAN Vision.\n\nToday, ASEAN economic cooperation covers many areas: trade, investment, industry, services, finance, agriculture, rural development, forestry, energy, transportation and communication, science and technology, small and medium enterprises, and tourism. ASEAN has actively worked to improve the socio-economic situation and solve problems among its member countries.",
+          vi: "ASEAN thành lập ngày 8/8/1967 tại Bangkok bởi 5 nước sáng lập: Indonesia, Malaysia, Philippines, Singapore, Thái Lan (Việt Nam gia nhập năm 1995). Mục tiêu chính là thúc đẩy tăng trưởng kinh tế, tiến bộ xã hội, phát triển văn hóa và thúc đẩy hòa bình, ổn định khu vực. ASEAN thông qua Tầm nhìn 2020 nhằm xây dựng hội nhập kinh tế chặt chẽ hơn, bao phủ hợp tác nhiều lĩnh vực kinh tế – xã hội.",
+          note: "",
+          qs: [
+            ["C3-Q1", "Question 1. Which of the following statements serves as the best title of the passage?", "Câu 1. Tiêu đề nào phù hợp nhất cho đoạn văn?", 2, [
+              ["The environmental challenges caused by climate change across Southeast Asian nations", "Thách thức môi trường (Sai)"],
+              ["The economic impacts of increasing global temperatures on Southeast Asian nations", "Tác động kinh tế của tăng nhiệt độ (Sai)"],
+              ["The establishment and goals of the Association of Southeast Asian Nations (ASEAN)", "Sự thành lập và các mục tiêu của ASEAN - Đúng"],
+              ["The academic research into traditional cultural diversity among Southeast Asian nations", "Nghiên cứu đa dạng văn hóa (Sai)"]
+            ]],
+            ["C3-Q2", "Question 2. What is the main goal of ASEAN?", "Câu 2. Mục tiêu chính của ASEAN là gì? (Cả B và A đều có trong bài, B là ý đầu tiên).", 1, [
+              ["Promote peace and stability through respect for justice and the rule of law.", "Thúc đẩy hòa bình và ổn định (ý thứ 2 trong bài)"],
+              ["Accelerate economic growth, social progress, and cultural development.", "Thúc đẩy tăng trưởng kinh tế, tiến bộ xã hội và phát triển văn hóa - Đúng"],
+              ["Increase military cooperation among member countries.", "Tăng hợp tác quân sự (Không nêu)"],
+              ["Focus solely on economic growth without considering social and cultural aspects.", "Chỉ tập trung kinh tế (Sai)"]
+            ]],
+            ["C3-Q3", "Question 3. The word “Its” in paragraph 2 refers to _______.", "Câu 3. Từ “Its” ở đoạn 2 chỉ _______.", 3, [
+              ["relationship", "mối quan hệ"], ["region", "khu vực"], ["population", "dân số"], ["ASEAN", "ASEAN (Tổng diện tích của ASEAN) - Đúng"]
+            ]],
+            ["C3-Q4", "Question 4. The word “forging” in paragraph 2 can be best replaced by _______.", "Câu 4. Từ “forging” (tạo dựng) ở đoạn 2 có thể thay thế tốt nhất bằng _______.", 1, [
+              ["immitate", "bắt chước"], ["build", "build (xây dựng, tạo dựng - Đúng)"], ["replace", "replace (thay thế)"], ["make", "make (làm)"]
+            ]],
+            ["C3-Q5", "Question 5. Which of the following countries was NOT one of the original five member countries when ASEAN was founded?", "Câu 5. Quốc gia nào KHÔNG thuộc 5 nước sáng lập ban đầu?", 3, [
+              ["Indonesia", "Indonesia"], ["Malaysia", "Malaysia"], ["Philippines", "Philippines"], ["Vietnam", "Vietnam (gia nhập 1995) - Đúng"]
+            ]]
+          ]
+        },
+        {
+          sectionLabel: "Section C • Bài đọc 4 (7 câu)",
+          title: "ASEAN Identity & Cultural Diversity",
+          en: "Identity and the ways we define it are constantly shaped by history. Socio-cultural exchanges in the region have helped establish a sense of a Southeast Asian identity.\n\nIn shaping ASEAN Identity, arts and culture have a significant role to play. Artistic and cultural exchanges between Southeast Asian nations expose people to different worldviews and ways of life. They allow ASEAN people to become aware of cultural similarities as well as differences. Discussions alone cannot promote cultural understanding. What we need is to continuously take part in artistic and cultural activities and exchanges to become appreciative of each other’s society and culture. The art community has been leading such exchanges for many decades. In visual arts, the countless festivals, biennales, and other collaborative activities have brought together artists from different parts of Southeast Asian countries. These efforts have taken artistic practices into a whole new level and resulted in an array of artistic works that stretches from one corner of Southeast Asia to the other. Governments should play a facilitating role in this bottom-up process of regional identity-making.\n\nWe begin with an awareness that each culture has been influenced by and have similarities with other cultures. Hybridisation, resulting from borrowing and adoption of cultural elements of other societies, is a historical fact. Having said these, ASEAN Member States are still very much culturally diverse. We should pay serious attention to each other’s cultural differences and specific cultural contexts to preserve national identities while building regional harmony. We believe that such cultural diversity is not an obstacle to development. In fact, we believe that cultural diversity is the foundation of sustainable development. ASEAN Member States’ distinct cultural practices allow each state to respond to complex sustainable development challenges such as climate change, migration, rapid population growth, food insecurity, land degradation, war and conflict in different ways. But our efforts can be complementary and can have spaces for collaboration. Our diverse cultural expressions can be channelled to create cultural and creative industries. Everywhere in the world today, cultural economy is on the rise. We need to invest in culture not only to improve people’s economic welfare, but also to create a more tolerant and diverse society.\n\nTo foster ASEAN identity, we need to make an effort to strengthen our regional cultural ecosystem. Our regional identity depends on the preservation of the cultural identities of each ASEAN Member state. Hence, each state must work to nurture its unique cultural expressions while collaborating with other nations to expand cultural exchanges and link our cultural and creative industries.",
+          vi: "Giao lưu văn hóa – xã hội giúp hình thành bản sắc Đông Nam Á. Nghệ thuật và giao lưu văn hóa giúp người dân tiếp cận nhiều thế giới quan, nhận thức điểm chung và khác biệt. Sự đa dạng văn hóa là nền tảng phát triển bền vững, tạo ra các ngành công nghiệp sáng tạo và một xã hội cởi mở, khoan dung hơn. Bản sắc khu vực phụ thuộc vào việc bảo tồn bản sắc văn hóa của từng quốc gia thành viên.",
+          note: "",
+          qs: [
+            ["C4-Q1", "Question 1. Which of the following can be the best title for the passage?", "Câu 1. Đâu là tiêu đề phù hợp nhất cho đoạn văn?", 3, [
+              ["Cultural Diversity and Regional Identity in ASEAN", "Đa dạng văn hóa và bản sắc khu vực"],
+              ["The Role of Cultural Diversity in Shaping ASEAN Identity", "Vai trò đa dạng văn hóa trong định hình bản sắc"],
+              ["Cultural Exchanges and Sustainable Development in ASEAN", "Giao lưu văn hóa và phát triển bền vững"],
+              ["Promoting ASEAN Identity through Arts and Culture", "Thúc đẩy bản sắc ASEAN qua Nghệ thuật và Văn hóa - Đúng"]
+            ]],
+            ["C4-Q2", "Question 2. According to paragraph 2, what is the purpose of artistic and cultural exchanges between Southeast Asian nations?", "Câu 2. Theo đoạn 2, mục đích của giao lưu văn hóa nghệ thuật là gì?", 2, [
+              ["To maintain cultural barriers and reduce cooperation among people in ASEAN countries", "Duy trì rào cản (Sai)"],
+              ["To prevent local communities from joining cultural discussions and international academic events", "Ngăn cản cộng đồng (Sai)"],
+              ["To expose people to different worldviews and enhance their cultural understanding", "Giúp tiếp cận nhiều thế giới quan và tăng hiểu biết văn hóa - Đúng"],
+              ["To preserve traditional art forms and limit cultural exchanges between Southeast Asian nations", "Hạn chế giao lưu (Sai)"]
+            ]],
+            ["C4-Q3", "Question 3. The word “tolerant” in paragraph 3 mostly means ______.", "Câu 3. Từ “tolerant” (khoan dung, cởi mở) ở đoạn 3 gần nghĩa nhất với ______.", 1, [
+              ["developing", "developing (đang phát triển)"], ["accepting", "accepting (cởi mở chấp nhận - Đúng)"], ["resistant", "resistant (chống đối)"], ["biassed", "biassed (thiên vị)"]
+            ]],
+            ["C4-Q4", "Question 4. The word “preservation” in paragraph 4 is closest in meaning to ______.", "Câu 4. Từ “preservation” (bảo tồn) ở đoạn 4 gần nghĩa nhất với ______.", 0, [
+              ["protection", "protection (bảo vệ - Đúng)"], ["eradication", "eradication (xóa bỏ)"], ["transformation", "transformation (chuyển đổi)"], ["neglect", "neglect (bỏ bê)"]
+            ]],
+            ["C4-Q5", "Question 5. What does the phrase “they” in paragraph 2 refer to?", "Câu 5. Từ “They” ở đoạn 2 chỉ gì?", 2, [
+              ["Southeast Asian nations", "các nước Đông Nam Á"], ["worldviews", "thế giới quan"], ["artistic and cultural exchanges", "các hoạt động giao lưu nghệ thuật và văn hóa - Đúng"], ["ways of life", "lối sống"]
+            ]],
+            ["C4-Q6", "Question 6. According to paragraphs, how can cultural diversity contribute to addressing sustainable development challenges?", "Câu 6. Đa dạng văn hóa góp phần giải quyết thách thức phát triển bền vững thế nào?", 0, [
+              ["Cultural diversity allows for different approaches to development challenges.", "Cho phép nhiều cách tiếp cận khác nhau - Đúng"],
+              ["Cultural diversity is an obstacle to addressing sustainable development challenges.", "Là trở ngại (Sai)"],
+              ["Sustainable development challenges can only be solved through diverse cultural practices.", "Chỉ giải quyết được bằng văn hóa (Sai)"],
+              ["Cultural diversity has no impact on sustainable development challenges.", "Không tác động (Sai)"]
+            ]],
+            ["C4-Q7", "Question 7. Which of the following can be inferred from the passage?", "Câu 7. Điều nào có thể suy ra từ đoạn văn?", 2, [
+              ["The artistic community has played a limited role in supporting cultural exchanges across ASEAN countries.", "Vai trò hạn chế (Sai)"],
+              ["Governments should introduce measures to protect traditional artistic practices and national identities.", "Chính phủ nên áp đặt biện pháp (Bài nói chính phủ hỗ trợ)"],
+              ["Cultural exchanges and activities are crucial in developing a sense of regional identity in ASEAN.", "Giao lưu văn hóa rất thiết yếu để phát triển bản sắc khu vực ASEAN - Đúng"],
+              ["Greater investment in cultural activities may lead to a less tolerant and more culturally uniform society.", "Ít khoan dung hơn (Sai)"]
+            ]]
+          ]
+        },
+        {
+          sectionLabel: "Section C • Bài đọc 5 (7 câu)",
+          title: "Reforestation Strategy",
+          en: "Reforestation, whether by planning for natural regeneration or tree planting, allows for the accelerated development of forested ecosystems following natural disturbance events such as wildfire, wind events, and insect and disease infestations, or planned timber harvest. This forest management practice helps to develop forest structure and species composition to provide for wildlife habitat, clean and abundant water, forest wood products, recreation opportunities, soil stabilisation, and so much more. Reforestation presents unique opportunities to address emerging issues associated with climate change by conserving and managing tree genetic diversity and capturing carbon to counter greenhouse gas emissions.\n\nIn some situations, relying on natural regeneration from existing tree seed and genetic sources may best meet management objectives. While on other sites where the seed source has been lost due to a natural disturbance, such as a stand-replacing wildfire or insects or diseases, tree planting may be needed to restore trees to the site. Forest Service nurseries and seed extractories are a critical component of the reforestation program, collecting seed ahead of reforestation needs, and assuring that healthy seedlings are available for restoring native ecosystems.\n\n“Growing and Nurturing Resilient Forests: A Reforestation strategy for the National Forest System” is a focused effort to address current and future forest needs. Reforesting in the right place, at the right time, with the right species, and at appropriate scales can change the current direction of ecosystem development. To be successful, the agency must make complex land management decisions that include the best available science and collaborations with a wide variety of partners, including nongovernmental organisations and other government agencies. The Reforestation strategy provides the framework for fully addressing current and future reforestation needs. The Forest Service will develop national and regional 10-year implementation plans that will include the finer scale steps the agency will take to successfully increase the pace and scale of reforestation, address existing needs, and anticipate future events.\n\nThe work also will help the agency meet provisions of the Repairing Existing Public Land by Adding Necessary Trees Act, also called the REPLANT Act, which provided the agency with additional funding to address the backlog of needed reforestation and a mandate to address post-disturbance needs.",
+          vi: "Tái trồng rừng (qua tái sinh tự nhiên hoặc trồng cây) giúp phục hồi hệ sinh thái rừng sau cháy rừng, bão hoặc khai thác gỗ, tạo môi trường sống hoang dã, nước sạch, gỗ, giải trí, ổn định đất, đồng thời bảo tồn đa dạng di truyền và hấp thụ các-bon chống biến đổi khí hậu. Chiến lược tái trồng rừng đòi hỏi quyết định quản lí đất dựa trên khoa học tốt nhất và sự hợp tác nhiều đối tác, cùng nguồn kinh phí bổ sung từ đạo luật REPLANT.",
+          note: "",
+          qs: [
+            ["C5-Q1", "Question 1. Which of the following can be the best title for the passage?", "Câu 1. Tiêu đề nào phù hợp nhất cho bài đọc?", 1, [
+              ["Challenges and Limitations of Forest Management Practices", "Thách thức quản lí rừng"],
+              ["Strategies for Effective Reforestation Programs", "Các chiến lược cho chương trình tái trồng rừng hiệu quả - Đúng"],
+              ["The Impact of Natural Disturbances on Forest Regeneration", "Tác động biến cố tự nhiên"],
+              ["The Role of Collaboration in Reforestation Efforts", "Vai trò hợp tác (quá hẹp)"]
+            ]],
+            ["C5-Q2", "Question 2. According to paragraph 1, which of the following is NOT mentioned as a benefit of reforestation?", "Câu 2. Theo đoạn 1, điều nào KHÔNG được nêu là lợi ích của tái trồng rừng?", 2, [
+              ["Recreation opportunities", "Cơ hội giải trí (có nêu)"],
+              ["Soil stabilisation", "Ổn định đất (có nêu)"],
+              ["Reduction of timber harvest", "Giảm khai thác gỗ (KHÔNG nêu) - Đúng"],
+              ["Development of forest structure and species", "Phát triển cấu trúc và loài (có nêu)"]
+            ]],
+            ["C5-Q3", "Question 3. The word “conserving” in paragraph 1 mostly means ______.", "Câu 3. Từ “conserving” ở đoạn 1 gần nghĩa nhất với ______.", 0, [
+              ["preserving", "preserving (bảo tồn - Đúng)"], ["reducing", "reducing (làm giảm)"], ["eliminating", "eliminating (loại bỏ)"], ["exploiting", "exploiting (khai thác)"]
+            ]],
+            ["C5-Q4", "Question 4. The word “regeneration” in paragraph 2 is closest in meaning to ______.", "Câu 4. Từ “regeneration” (tái sinh) ở đoạn 2 gần nghĩa nhất với ______.", 1, [
+              ["destruction", "destruction (phá hủy)"], ["rebuilding", "rebuilding (tái thiết, phục hồi - Đúng)"], ["deterioration", "deterioration (xuống cấp)"], ["extraction", "extraction (trích xuất)"]
+            ]],
+            ["C5-Q5", "Question 5. What does the phrase “that” in paragraph 3 refer to?", "Câu 5. Đại từ “that” ở đoạn 3 thay thế cho cụm nào?", 1, [
+              ["forest needs", "nhu cầu rừng"], ["land management decisions", "các quyết định quản lí đất đai - Đúng"], ["species", "các loài"], ["scales", "quy mô"]
+            ]],
+            ["C5-Q6", "Question 6. According to paragraph 3, which of the following best describes the approach advocated for reforestation?", "Câu 6. Theo đoạn 3, cách tiếp cận tái trồng rừng được đề xuất là gì?", 2, [
+              ["Random selection of species and locations for reforestation.", "Chọn ngẫu nhiên (Sai)"],
+              ["Ignoring the current trajectory of forest management.", "Phớt lờ xu hướng (Sai)"],
+              ["Collaborative decision-making based on scientific evidence.", "Ra quyết định hợp tác dựa trên bằng chứng khoa học - Đúng"],
+              ["Reforestation efforts restricted to government agencies only.", "Chỉ cơ quan chính phủ (Sai)"]
+            ]],
+            ["C5-Q7", "Question 7. Which of the following can be inferred from the passage?", "Câu 7. Điều nào có thể suy ra từ đoạn văn?", 3, [
+              ["Reforestation efforts are mainly focused on timber harvest and wood product development.", "Chỉ tập trung khai thác gỗ (Sai)"],
+              ["Reforestation programs primarily rely on natural regeneration rather than tree planting.", "Chủ yếu tái sinh tự nhiên (Sai)"],
+              ["The Forest Service lacks the necessary resources to implement the reforestation strategy effectively.", "Thiếu nguồn lực (Sai)"],
+              ["Reforestation helps mitigate climate change by sequestering carbon and conserving genetic diversity.", "Giúp giảm nhẹ biến đổi khí hậu nhờ hấp thụ các-bon và bảo tồn đa dạng di truyền - Đúng"]
+            ]]
+          ]
+        },
+        {
+          sectionLabel: "Section C • Bài đọc 6 (7 câu)",
+          title: "The 22nd Southeast Asian Games in Vietnam",
+          en: "The 22nd Southeast Asian Games were held in Vietnam from the 5th to 13th December, 2003. Although it was the first time Vietnam hosted such a big sports event, the Games were a great success. The Games really became a festival that impressed sports enthusiasts with its spirit: solidarity, co-operation for peace and development.\n\nAthletes from 11 participating countries competed in 32 sports, and 444 gold medals were won. Some teams such as table tennis, badminton, karate, volleyball, basketball and wrestling were composed of top competitors in the region. Many Games records were close to international levels. Vietnam won 158 gold medals to finish at the top of the Southeast Asian Games medal standings. Thailand ranked second with 90 golds, and Indonesia was third with only 55 golds. Singapore and Vietnam were the two nations which had participants who were presented with the Most Outstanding Athlete titles in the Swimming and Shooting events. The Vietnamese Women's Football team successfully defended the SEA Games title. Vietnam and Thailand played in the Men's Football Final. The Thai Team won the gold medal. In other sports such as karate, athletics, bodybuilding and wushu, the young and energetic Vietnamese athletes performed excellently and won a lot of gold medals.\n\nVietnam's first place finish was not surprising. Firstly, to prepare for the 22nd SEA Games, Vietnam carried out an intensive programme for its athletes, which included training in facilities, both home and abroad. Secondly, with the strong support of their countrymen, the Vietnamese athletes competed in high spirits. The country's success has proved that Vietnam can organise sporting events on an international level. A plan has been proposed for Vietnam to host the Asia Sports Games at some point in the future.",
+          vi: "SEA Games 22 tổ chức tại Việt Nam (5–13/12/2003) với tinh thần: đoàn kết, hợp tác vì hòa bình và phát triển. Có 11 quốc gia tham dự 32 môn thi đấu. Việt Nam giành 158 HCV đứng nhất toàn đoàn (Thái Lan thứ 2, Indonesia thứ 3). Đội bóng đá nữ Việt Nam bảo vệ thành công ngôi vô địch. Thành công này đến từ chương trình tập huấn cường độ cao trong và ngoài nước cùng sự cổ vũ của người hâm mộ.",
+          note: "Lưu ý đề gốc: Câu 5 hỏi từ ‘it’ ở đoạn 3 (thực tế trong bài là ‘its’ chỉ Vietnam). Câu 7 ghi ‘paragraph 4’ ứng với đoạn cuối.",
+          qs: [
+            ["C6-Q1", "Question 1. Which best serves as the title for the passage?", "Câu 1. Tiêu đề nào phù hợp nhất cho bài đọc?", 1, [
+              ["Triumph of the 22nd Southeast Asian Games in Vietnam", "Chiến thắng của SEA Games 22 tại Việt Nam"],
+              ["Vietnam's Success in Hosting the 22nd Southeast Asian Games", "Thành công của Việt Nam trong việc đăng cai SEA Games 22 - Đúng"],
+              ["The Spirit of Solidarity and Cooperation at the 22nd Southeast Asian Games", "Tinh thần đoàn kết và hợp tác"],
+              ["Vietnam's Future Plans in Sports Hosting", "Kế hoạch đăng cai tương lai"]
+            ]],
+            ["C6-Q2", "Question 2. The word “title” in paragraph 2 is closest in meaning to _______.", "Câu 2. Từ “title” (danh hiệu vô địch) ở đoạn 2 gần nghĩa nhất với _______.", 3, [
+              ["power", "power (quyền lực)"], ["label", "label (nhãn)"], ["headline", "headline (tiêu đề)"], ["trophy", "trophy (cúp, danh hiệu vô địch - Đúng)"]
+            ]],
+            ["C6-Q3", "Question 3. The word “intensive” in paragraph 3 has OPPOSITE meaning to ______.", "Câu 3. Từ “intensive” (tập trung cao độ, quyết liệt) ở đoạn 3 TRÁI NGHĨA với ______.", 0, [
+              ["delicate", "delicate (nhẹ nhàng, mỏng manh - Đúng theo đáp án thầy cô)"], ["flexible", "flexible (linh hoạt)"], ["sensitive", "sensitive (nhạy cảm)"], ["vigorous", "vigorous (mạnh mẽ, quyết liệt)"]
+            ]],
+            ["C6-Q4", "Question 4. According to the passage, what is NOT true about the 22nd Southeast Asian Games?", "Câu 4. Điều nào KHÔNG ĐÚNG về SEA Games 22?", 1, [
+              ["There were 11 countries participating in.", "11 nước tham dự (Đúng theo bài)"],
+              ["Many athletes had broken the world records.", "Phá nhiều kỉ lục thế giới (SAI vì bài chỉ nói tiệm cận trình độ quốc tế) - Đúng"],
+              ["Indonesia ranked higher than Singapore.", "Indonesia xếp trên Singapore (Đúng)"],
+              ["Vietnamese Women's Football team won gold medal.", "Bóng đá nữ VN giành HCV (Đúng)"]
+            ]],
+            ["C6-Q5", "Question 5. The word “it” in paragraph 3 refers to _________.", "Câu 5. Từ “it/its” ở đoạn 3 đề cập đến _________.", 1, [
+              ["programme", "chương trình"], ["Vietnam", "Việt Nam (cho các VĐV của Việt Nam) - Đúng"], ["first place", "vị trí nhất"], ["Sea Games", "SEA Games"]
+            ]],
+            ["C6-Q6", "Question 6. According to the passage, what was the theme of the 22nd SEA Games?", "Câu 6. Chủ đề/tinh thần của SEA Games 22 là gì?", 1, [
+              ["Unity and development", "Đoàn kết và phát triển"],
+              ["Solidarity, co-operation for peace and development", "Đoàn kết, hợp tác vì hòa bình và phát triển - Đúng"],
+              ["Excellence in sports", "Xuất sắc trong thể thao"],
+              ["Healthy competition and fair play?", "Cạnh tranh lành mạnh"]
+            ]],
+            ["C6-Q7", "Question 7. Which of the following can be inferred from paragraph 4?", "Câu 7. Điều nào suy ra từ đoạn cuối?", 2, [
+              ["Vietnam can organise sporting events better than other countries", "Tốt hơn mọi nước (Không nêu)"],
+              ["Vietnam had already planned for the next Sea Games in the future", "Đã lên kế hoạch SEA Games sau (Sai)"],
+              ["Vietnam prepared its athletes well for the 22nd SEA Games", "Việt Nam đã chuẩn bị tốt cho các VĐV tham dự SEA Games 22 - Đúng"],
+              ["Vietnam protected its first place in SEA Games competition", "Bảo vệ vị trí thứ nhất (Không nêu)"]
+            ]]
+          ]
+        }
+      ];
+
+      var LETTERS = ["A", "B", "C", "D"];
+      var activeBlocks = [];
+      var flatQuestions = [];
+      var isSubmitted = false;
+      var currentFilter = "all";
+      var timerSeconds = 0;
+      var timerInterval = null;
+
+      var partSelect = document.getElementById("partSelect");
+      var shuffleQuestionsChk = document.getElementById("shuffleQuestions");
+      var shuffleOptionsChk = document.getElementById("shuffleOptions");
+      var btnApplyRestart = document.getElementById("btnApplyRestart");
+      var btnRestartSide = document.getElementById("btnRestartSide");
+      var btnSubmit = document.getElementById("btnSubmit");
+      var btnScrollUnanswered = document.getElementById("btnScrollUnanswered");
+      var questionsContainer = document.getElementById("questionsContainer");
+      var navGrid = document.getElementById("navGrid");
+      var legendBox = document.getElementById("legendBox");
+      var answeredCountText = document.getElementById("answeredCountText");
+      var percentText = document.getElementById("percentText");
+      var progressBar = document.getElementById("progressBar");
+      var timerDisplay = document.getElementById("timerDisplay");
+      var resultCard = document.getElementById("resultCard");
+      var scoreText = document.getElementById("scoreText");
+      var statCorrect = document.getElementById("statCorrect");
+      var statWrong = document.getElementById("statWrong");
+      var statSkip = document.getElementById("statSkip");
+      var btnTranslateWrong = document.getElementById("btnTranslateWrong");
+      var btnHideAllTrans = document.getElementById("btnHideAllTrans");
+
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function startTimer() {
+        if (timerInterval !== null) clearInterval(timerInterval);
+        timerSeconds = 0;
+        updateTimerUI();
+        timerInterval = setInterval(function () {
+          timerSeconds++;
+          updateTimerUI();
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval !== null) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function updateTimerUI() {
+        var m = Math.floor(timerSeconds / 60);
+        var s = timerSeconds % 60;
+        timerDisplay.textContent = (m < 10 ? "0" + m : "" + m) + ":" + (s < 10 ? "0" + s : "" + s);
+      }
+
+      function hydrateQuestion(raw) {
+        var corr = raw[3];
+        var okList = Array.isArray(corr) ? corr : [corr];
+        var opts = raw[4].map(function (pair, idx) {
+          return { en: pair[0], vi: pair[1], ok: okList.indexOf(idx) !== -1 };
+        });
+        if (shuffleOptionsChk.checked) {
+          opts = shuffleArray(opts);
+        }
+        return {
+          globalIdx: 0,
+          displayNum: 0,
+          origLabel: raw[0],
+          q: raw[1],
+          qVi: raw[2],
+          options: opts,
+          userChoice: null,
+          showTrans: false
+        };
+      }
+
+      function initQuiz() {
+        isSubmitted = false;
+        currentFilter = "all";
+        resultCard.classList.remove("show");
+        btnSubmit.classList.remove("hidden");
+        btnScrollUnanswered.classList.remove("hidden");
+
+        var fBtns = document.querySelectorAll(".filter-btn");
+        for (var i = 0; i < fBtns.length; i++) {
+          fBtns[i].classList.toggle("active", fBtns[i].getAttribute("data-filter") === "all");
+        }
+
+        var part = partSelect.value;
+        var doShuffleQ = shuffleQuestionsChk.checked;
+        activeBlocks = [];
+        flatQuestions = [];
+
+        if (part === "all" || part === "B1") {
+          var b1 = B1_RAW.slice();
+          if (doShuffleQ) b1 = shuffleArray(b1);
+          activeBlocks.push({ type: "header", title: "SECTION B.1 — USE OF LANGUAGE (40 câu)" });
+          b1.forEach(function (item) {
+            activeBlocks.push({ type: "standalone", question: hydrateQuestion(item) });
+          });
+        }
+
+        if (part === "all" || part === "B2") {
+          var b2 = B2_RAW.slice();
+          if (doShuffleQ) b2 = shuffleArray(b2);
+          activeBlocks.push({ type: "header", title: "SECTION B.2 — ANNOUNCEMENT / ADVERTISEMENT (6 bài - 24 câu)" });
+          b2.forEach(function (p) {
+            activeBlocks.push({
+              type: "passage",
+              sectionLabel: p.sectionLabel,
+              title: p.title,
+              passageEn: p.en,
+              passageVi: p.vi,
+              note: p.note,
+              showPassageTrans: false,
+              questions: p.qs.map(hydrateQuestion)
+            });
+          });
+        }
+
+        if (part === "all" || part === "C") {
+          var cList = C_RAW.slice();
+          if (doShuffleQ) cList = shuffleArray(cList);
+          activeBlocks.push({ type: "header", title: "SECTION C — READING COMPREHENSION (6 bài - 36 câu)" });
+          cList.forEach(function (p) {
+            activeBlocks.push({
+              type: "passage",
+              sectionLabel: p.sectionLabel,
+              title: p.title,
+              passageEn: p.en,
+              passageVi: p.vi,
+              note: p.note,
+              showPassageTrans: false,
+              questions: p.qs.map(hydrateQuestion)
+            });
+          });
+        }
+
+        var counter = 0;
+        activeBlocks.forEach(function (blk) {
+          if (blk.type === "standalone") {
+            blk.question.globalIdx = counter;
+            blk.question.displayNum = counter + 1;
+            flatQuestions.push(blk.question);
+            counter++;
+          } else if (blk.type === "passage") {
+            blk.questions.forEach(function (qObj) {
+              qObj.globalIdx = counter;
+              qObj.displayNum = counter + 1;
+              flatQuestions.push(qObj);
+              counter++;
+            });
+          }
+        });
+
+        renderAll();
+        renderNavGrid();
+        updateProgress();
+        updateLegend();
+        startTimer();
+      }
+
+      function getQuestionState(qObj) {
+        if (qObj.userChoice === null) return "skip";
+        return qObj.options[qObj.userChoice].ok ? "correct" : "wrong";
+      }
+
+      function buildQuestionCard(qObj) {
+        var card = document.createElement("div");
+        card.className = "q-card";
+        card.id = "q-card-" + qObj.globalIdx;
+
+        var statusHtml = "";
+        var visible = true;
+        if (isSubmitted) {
+          var st = getQuestionState(qObj);
+          if (st === "skip") {
+            card.classList.add("state-skip");
+            statusHtml = '<span class="q-status status-skip">Chưa trả lời</span>';
+            if (currentFilter !== "all" && currentFilter !== "skip") visible = false;
+          } else if (st === "correct") {
+            card.classList.add("state-correct");
+            statusHtml = '<span class="q-status status-correct">✓ Đúng</span>';
+            if (currentFilter !== "all" && currentFilter !== "correct") visible = false;
+          } else {
+            card.classList.add("state-wrong");
+            statusHtml = '<span class="q-status status-wrong">✗ Sai</span>';
+            if (currentFilter !== "all" && currentFilter !== "wrong") visible = false;
+          }
+        }
+        if (!visible) card.classList.add("hidden");
+
+        var metaDiv = document.createElement("div");
+        metaDiv.className = "q-meta";
+        var badgeSpan = document.createElement("span");
+        badgeSpan.className = "q-badge";
+        badgeSpan.textContent = "Câu " + qObj.displayNum + " (Gốc: " + qObj.origLabel + ")";
+        metaDiv.appendChild(badgeSpan);
+
+        var rightDiv = document.createElement("div");
+        rightDiv.className = "q-meta-right";
+        if (statusHtml) rightDiv.innerHTML = statusHtml;
+
+        var transBox = document.createElement("div");
+        if (isSubmitted) {
+          var transBtn = document.createElement("button");
+          transBtn.type = "button";
+          transBtn.className = "btn-translate" + (qObj.showTrans ? " active" : "");
+          transBtn.textContent = qObj.showTrans ? "🌐 Ẩn dịch" : "🌐 Dịch câu này";
+          transBtn.addEventListener("click", function () {
+            qObj.showTrans = !qObj.showTrans;
+            transBox.classList.toggle("show", qObj.showTrans);
+            transBtn.classList.toggle("active", qObj.showTrans);
+            transBtn.textContent = qObj.showTrans ? "🌐 Ẩn dịch" : "🌐 Dịch câu này";
+          });
+          rightDiv.appendChild(transBtn);
+        }
+        metaDiv.appendChild(rightDiv);
+        card.appendChild(metaDiv);
+
+        var titleDiv = document.createElement("div");
+        titleDiv.className = "q-title";
+        titleDiv.textContent = qObj.q;
+        card.appendChild(titleDiv);
+
+        var optsList = document.createElement("div");
+        optsList.className = "options-list";
+
+        qObj.options.forEach(function (opt, oIdx) {
+          var label = document.createElement("label");
+          label.className = "option-item";
+          if (isSubmitted) label.classList.add("disabled");
+
+          var isPicked = qObj.userChoice === oIdx;
+          if (!isSubmitted && isPicked) label.classList.add("selected");
+
+          var tagText = "";
+          if (isSubmitted) {
+            if (opt.ok) {
+              label.classList.add("opt-correct");
+              tagText = isPicked ? "✓ Bạn chọn đúng" : "✓ Đáp án đúng";
+            } else if (isPicked && !opt.ok) {
+              label.classList.add("opt-wrong");
+              tagText = "✗ Bạn chọn";
+            }
+          }
+
+          var radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "q_" + qObj.globalIdx;
+          radio.value = oIdx;
+          radio.checked = isPicked;
+          radio.disabled = isSubmitted;
+          radio.addEventListener("change", function () {
+            if (isSubmitted) return;
+            qObj.userChoice = oIdx;
+            var sibs = optsList.querySelectorAll(".option-item");
+            for (var s = 0; s < sibs.length; s++) sibs[s].classList.remove("selected");
+            label.classList.add("selected");
+            updateNavButton(qObj.globalIdx);
+            updateProgress();
+          });
+
+          var letterSpan = document.createElement("span");
+          letterSpan.className = "option-letter";
+          letterSpan.textContent = LETTERS[oIdx] + ".";
+
+          var textSpan = document.createElement("span");
+          textSpan.textContent = opt.en;
+
+          label.appendChild(radio);
+          label.appendChild(letterSpan);
+          label.appendChild(textSpan);
+          if (tagText) {
+            var tagSpan = document.createElement("span");
+            tagSpan.className = "option-tag";
+            tagSpan.textContent = tagText;
+            label.appendChild(tagSpan);
+          }
+          optsList.appendChild(label);
+        });
+        card.appendChild(optsList);
+
+        if (isSubmitted) {
+          transBox.className = "translation-box" + (qObj.showTrans ? " show" : "");
+          var html = "<div><strong>Dịch câu hỏi:</strong> " + escapeHtml(qObj.qVi) + "</div><ul class=\"trans-opts-list\">";
+          qObj.options.forEach(function (opt, idx) {
+            html += "<li><strong>" + LETTERS[idx] + ":</strong> " + escapeHtml(opt.vi) + "</li>";
+          });
+          html += "</ul>";
+          transBox.innerHTML = html;
+          card.appendChild(transBox);
+        }
+        return card;
+      }
+
+      function renderAll() {
+        questionsContainer.innerHTML = "";
+        var visibleTotal = 0;
+
+        activeBlocks.forEach(function (blk) {
+          if (blk.type === "header") {
+            if (currentFilter === "all") {
+              var h = document.createElement("div");
+              h.className = "section-divider";
+              h.textContent = blk.title;
+              questionsContainer.appendChild(h);
+            }
+          } else if (blk.type === "standalone") {
+            var card = buildQuestionCard(blk.question);
+            if (!card.classList.contains("hidden")) visibleTotal++;
+            questionsContainer.appendChild(card);
+          } else if (blk.type === "passage") {
+            var pWrap = document.createElement("div");
+            pWrap.className = "passage-block";
+
+            var pBox = document.createElement("div");
+            pBox.className = "passage-box";
+
+            var pHeader = document.createElement("div");
+            pHeader.className = "passage-header";
+            var pTitle = document.createElement("div");
+            pTitle.className = "passage-title";
+            pTitle.textContent = blk.sectionLabel + " — " + blk.title;
+            pHeader.appendChild(pTitle);
+
+            var pTransBox = document.createElement("div");
+            if (isSubmitted) {
+              var pTransBtn = document.createElement("button");
+              pTransBtn.type = "button";
+              pTransBtn.className = "btn-translate" + (blk.showPassageTrans ? " active" : "");
+              pTransBtn.textContent = blk.showPassageTrans ? "🌐 Ẩn dịch đoạn văn" : "🌐 Dịch đoạn văn này";
+              pTransBtn.addEventListener("click", function () {
+                blk.showPassageTrans = !blk.showPassageTrans;
+                pTransBox.classList.toggle("show", blk.showPassageTrans);
+                pTransBtn.classList.toggle("active", blk.showPassageTrans);
+                pTransBtn.textContent = blk.showPassageTrans ? "🌐 Ẩn dịch đoạn văn" : "🌐 Dịch đoạn văn này";
+              });
+              pHeader.appendChild(pTransBtn);
+            }
+            pBox.appendChild(pHeader);
+
+            var pText = document.createElement("div");
+            pText.className = "passage-text";
+            pText.textContent = blk.passageEn;
+            pBox.appendChild(pText);
+
+            if (blk.note) {
+              var noteDiv = document.createElement("div");
+              noteDiv.className = "passage-note";
+              noteDiv.textContent = blk.note;
+              pBox.appendChild(noteDiv);
+            }
+
+            if (isSubmitted) {
+              pTransBox.className = "translation-box" + (blk.showPassageTrans ? " show" : "");
+              pTransBox.innerHTML = "<strong>Bản dịch đoạn văn:</strong><br/>" + escapeHtml(blk.passageVi).replace(/\n/g, "<br/>");
+              pBox.appendChild(pTransBox);
+            }
+            pWrap.appendChild(pBox);
+
+            var subVisible = 0;
+            blk.questions.forEach(function (subQ) {
+              var subCard = buildQuestionCard(subQ);
+              if (!subCard.classList.contains("hidden")) {
+                subVisible++;
+                visibleTotal++;
+              }
+              pWrap.appendChild(subCard);
+            });
+            if (subVisible === 0) pWrap.classList.add("hidden");
+            questionsContainer.appendChild(pWrap);
+          }
+        });
+
+        if (visibleTotal === 0) {
+          var emptyMsg = document.createElement("div");
+          emptyMsg.className = "q-card";
+          emptyMsg.style.textAlign = "center";
+          emptyMsg.style.color = "var(--muted)";
+          emptyMsg.textContent = "Không có câu hỏi nào thuộc mục đang lọc.";
+          questionsContainer.appendChild(emptyMsg);
+        }
+      }
+
+      function renderNavGrid() {
+        navGrid.innerHTML = "";
+        flatQuestions.forEach(function (qObj) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "nav-item";
+          btn.id = "nav-btn-" + qObj.globalIdx;
+          btn.textContent = qObj.displayNum;
+          btn.addEventListener("click", function () {
+            var card = document.getElementById("q-card-" + qObj.globalIdx);
+            if (card && card.classList.contains("hidden")) {
+              setFilter("all");
+              card = document.getElementById("q-card-" + qObj.globalIdx);
+            }
+            if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          navGrid.appendChild(btn);
+          updateNavButton(qObj.globalIdx);
+        });
+      }
+
+      function updateNavButton(idx) {
+        var btn = document.getElementById("nav-btn-" + idx);
+        if (!btn) return;
+        var qObj = flatQuestions[idx];
+        btn.className = "nav-item";
+        if (!isSubmitted) {
+          if (qObj.userChoice !== null) btn.classList.add("answered");
+        } else {
+          var st = getQuestionState(qObj);
+          if (st === "skip") btn.classList.add("unanswered-after");
+          else if (st === "correct") btn.classList.add("correct");
+          else btn.classList.add("wrong");
+        }
+      }
+
+      function updateProgress() {
+        var total = flatQuestions.length;
+        var answered = 0;
+        for (var i = 0; i < total; i++) {
+          if (flatQuestions[i].userChoice !== null) answered++;
+        }
+        var pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+        answeredCountText.textContent = "Đã làm: " + answered + " / " + total;
+        percentText.textContent = pct + "%";
+        progressBar.style.width = pct + "%";
+      }
+
+      function updateLegend() {
+        legendBox.innerHTML = !isSubmitted
+          ? '<span><i class="dot dot-empty"></i> Chưa làm</span><span><i class="dot dot-done"></i> Đã làm</span>'
+          : '<span><i class="dot dot-correct"></i> Đúng</span><span><i class="dot dot-wrong"></i> Sai</span><span><i class="dot" style="background:#fcd34d;"></i> Bỏ trống</span>';
+      }
+
+      function setFilter(type) {
+        currentFilter = type;
+        var btns = document.querySelectorAll(".filter-btn");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("active", btns[i].getAttribute("data-filter") === type);
+        }
+        renderAll();
+      }
+
+      btnSubmit.addEventListener("click", function () {
+        var unanswered = 0;
+        for (var i = 0; i < flatQuestions.length; i++) {
+          if (flatQuestions[i].userChoice === null) unanswered++;
+        }
+        if (unanswered > 0) {
+          if (!window.confirm("Bạn còn " + unanswered + " câu chưa làm. Bạn vẫn muốn nộp bài chứ?")) return;
+        }
+        isSubmitted = true;
+        stopTimer();
+        var correctCount = 0, wrongCount = 0, skipCount = 0;
+        flatQuestions.forEach(function (qObj) {
+          var st = getQuestionState(qObj);
+          if (st === "correct") correctCount++;
+          else if (st === "wrong") wrongCount++;
+          else skipCount++;
+        });
+        var total = flatQuestions.length;
+        var score10 = total > 0 ? ((correctCount / total) * 10).toFixed(2) : "0.00";
+        scoreText.textContent = score10 + " / 10 điểm (" + correctCount + "/" + total + " câu)";
+        statCorrect.textContent = "Đúng: " + correctCount;
+        statWrong.textContent = "Sai: " + wrongCount;
+        statSkip.textContent = "Chưa làm: " + skipCount;
+        resultCard.classList.add("show");
+        btnSubmit.classList.add("hidden");
+        btnScrollUnanswered.classList.add("hidden");
+        renderAll();
+        for (var j = 0; j < flatQuestions.length; j++) updateNavButton(j);
+        updateLegend();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      btnScrollUnanswered.addEventListener("click", function () {
+        for (var i = 0; i < flatQuestions.length; i++) {
+          if (flatQuestions[i].userChoice === null) {
+            var el = document.getElementById("q-card-" + i);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+        }
+        alert("Bạn đã hoàn thành tất cả các câu hỏi!");
+      });
+
+      var filterBtns = document.querySelectorAll(".filter-btn");
+      for (var fb = 0; fb < filterBtns.length; fb++) {
+        filterBtns[fb].addEventListener("click", function () {
+          setFilter(this.getAttribute("data-filter"));
+        });
+      }
+
+      btnTranslateWrong.addEventListener("click", function () {
+        if (!isSubmitted) return;
+        var countWrong = 0;
+        flatQuestions.forEach(function (qObj) {
+          if (getQuestionState(qObj) === "wrong") {
+            qObj.showTrans = true;
+            countWrong++;
+          }
+        });
+        if (countWrong === 0) {
+          alert("Bạn không có câu nào làm sai!");
+          return;
+        }
+        renderAll();
+      });
+
+      btnHideAllTrans.addEventListener("click", function () {
+        flatQuestions.forEach(function (qObj) { qObj.showTrans = false; });
+        activeBlocks.forEach(function (blk) { if (blk.type === "passage") blk.showPassageTrans = false; });
+        renderAll();
+      });
+
+      btnApplyRestart.addEventListener("click", initQuiz);
+      partSelect.addEventListener("change", initQuiz);
+      btnRestartSide.addEventListener("click", function () {
+        if (!isSubmitted && !window.confirm("Bạn muốn làm lại bài từ đầu (xóa toàn bộ câu đã chọn)?")) return;
+        initQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      initQuiz();
+    })();
+  </script>
+</body>
+</html>
