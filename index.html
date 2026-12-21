@@ -25,19 +25,19 @@
       min-height: 100vh;
     }
 
-    /* Home View */
+    /* Giao diện trang chủ */
     .home-header {
       background: linear-gradient(135deg, #0f172a, #1e40af);
       color: #fff;
-      padding: 28px 16px;
+      padding: 26px 16px;
       text-align: center;
     }
-    .home-header h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 6px; }
-    .home-header p { font-size: 0.95rem; opacity: 0.9; }
+    .home-header h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
+    .home-header p { font-size: 0.94rem; opacity: 0.9; }
 
     .container {
       max-width: 1120px;
-      margin: 22px auto 48px;
+      margin: 20px auto 48px;
       padding: 0 16px;
     }
 
@@ -47,7 +47,7 @@
       border-radius: var(--radius);
       padding: 14px 16px;
       box-shadow: var(--shadow);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -80,20 +80,18 @@
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
-    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { background: #f8fafc; }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
 
     .subject-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
@@ -122,18 +120,18 @@
       margin-top: 4px;
     }
     .card-icon {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       background: #f1f5f9;
       flex-shrink: 0;
     }
-    .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 3px; }
-    .card-desc { font-size: 0.88rem; color: var(--muted); }
+    .card-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 3px; }
+    .card-desc { font-size: 0.87rem; color: var(--muted); }
     .card-footer {
       display: flex;
       align-items: center;
@@ -158,35 +156,36 @@
       color: var(--muted);
     }
 
-    /* Quiz Player View */
+    /* Giao diện làm bài */
     .player-view {
       display: none;
       flex-direction: column;
       height: 100vh;
+      height: 100dvh;
     }
     .player-view.active { display: flex; }
     .home-view.hidden { display: none; }
 
     .player-bar {
-      height: 54px;
+      height: 52px;
       background: #0f172a;
       color: #fff;
-      padding: 0 16px;
+      padding: 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
     }
     .player-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
     .player-title {
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -195,9 +194,9 @@
       background: rgba(255, 255, 255, 0.14);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -207,9 +206,9 @@
       background: #2563eb;
       color: #fff;
       text-decoration: none;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       white-space: nowrap;
     }
@@ -219,6 +218,17 @@
       border: none;
       background: #fff;
     }
+
+    /* Tối ưu riêng cho màn hình điện thoại */
+    @media (max-width: 640px) {
+      .home-header { padding: 18px 14px; }
+      .home-header h1 { font-size: 1.22rem; }
+      .home-header p { font-size: 0.85rem; }
+      .container { margin-top: 14px; }
+      .grid { grid-template-columns: 1fr; gap: 12px; }
+      .subject-card { padding: 15px; }
+      .player-bar { height: 48px; padding: 0 10px; }
+    }
   </style>
 </head>
 <body>
@@ -227,7 +237,7 @@
   <div id="homeView" class="home-view">
     <header class="home-header">
       <h1>ÔN TẬP KIỂM TRA CUỐI HỌC KÌ I — LỚP 11</h1>
-      <p>Chọn môn học bên dưới để bắt đầu làm bài trắc nghiệm trực tiếp</p>
+      <p>Chọn môn học bên dưới để bắt đầu làm bài trực tiếp (tự tối ưu cho điện thoại &amp; máy tính)</p>
     </header>
 
     <main class="container">
@@ -256,20 +266,18 @@
         <button id="btnBackHome" class="btn-back" type="button">← Chọn môn khác</button>
         <span id="playerTitle" class="player-title">Đang làm bài</span>
       </div>
-      <a id="btnOpenNewTab" class="btn-newtab" href="#" target="_blank" rel="noopener">↗ Mở toàn trang</a>
+      <a id="btnOpenNewTab" class="btn-newtab" href="#" target="_blank" rel="noopener">↗ Toàn trang</a>
     </div>
     <iframe id="quizFrame" class="quiz-frame" title="Bài ôn tập"></iframe>
   </div>
 
-  <!-- Nạp danh sách môn từ file ngoài mon_hoc.js (nếu có) -->
   <script src="mon_hoc.js"></script>
 
   <script>
     (function () {
-      // Danh sách mặc định nếu chưa tạo file mon_hoc.js
       var DEFAULT_SUBJECTS = [
         { name: "Hoạt động trải nghiệm 11", file: "hdtn11.html", desc: "50 câu Trắc nghiệm + 6 câu Tự luận", tag: "HĐTN 11", icon: "🧭", color: "#2563eb" },
-        { name: "Tiếng Anh 11", file: "anh11.html", desc: "100 câu (Use of Language, Cloze, Reading) • Có dịch", tag: "Anh 11", icon: "📘", color: "#1e40af" },
+        { name: "Tiếng Anh 11", file: "anh11.html", desc: "100 câu (Ngôn ngữ, Đục lỗ, Đọc hiểu) • Có dịch", tag: "Anh 11", icon: "📘", color: "#1e40af" },
         { name: "Sinh học 11", file: "sinh11.html", desc: "36 TN + 9 Đúng/Sai + 8 Trả lời ngắn • Có giải thích", tag: "Sinh 11", icon: "🧬", color: "#0f766e" },
         { name: "Tin học 11", file: "tin11.html", desc: "24 TN + 8 Đúng/Sai + 6 Tự luận", tag: "Tin 11", icon: "💻", color: "#0284c7" },
         { name: "Hóa học 11", file: "hoa11.html", desc: "48 TN + 8 Đ/S + 14 Trả lời ngắn + 12 Tự luận", tag: "Hóa 11", icon: "⚗️", color: "#7c3aed" },
@@ -290,6 +298,146 @@
       var playerTitle = document.getElementById("playerTitle");
       var btnOpenNewTab = document.getElementById("btnOpenNewTab");
       var quizFrame = document.getElementById("quizFrame");
+      var mobSyncTimer = null;
+
+      function clearMobTimer() {
+        if (mobSyncTimer !== null) {
+          clearInterval(mobSyncTimer);
+          mobSyncTimer = null;
+        }
+      }
+
+      // Tự động tối ưu giao diện điện thoại cho mọi bài thi mở trên web (GitHub Pages / Netlify / file tải từ máy)
+      function injectMobileQuizUI() {
+        clearMobTimer();
+        try {
+          var doc = quizFrame.contentDocument || (quizFrame.contentWindow && quizFrame.contentWindow.document);
+          if (!doc || !doc.body || !doc.head) return;
+          if (doc.location && doc.location.href === "about:blank") return;
+
+          var sidebar = doc.querySelector(".sidebar");
+          var btnSubmit = doc.getElementById("btnSubmit");
+          if (!sidebar || !btnSubmit) return;
+          if (doc.getElementById("mobileBottomBar")) return;
+
+          var styleEl = doc.createElement("style");
+          styleEl.id = "injectedMobStyle";
+          styleEl.textContent =
+            ".mobile-bottom-bar, .mob-backdrop, .mob-close-btn { display: none; }" +
+            "@media (max-width: 940px) {" +
+            "  body { padding-bottom: 84px !important; }" +
+            "  .sidebar { order: 2 !important; position: static !important; }" +
+            "  .sidebar.mob-open {" +
+            "    position: fixed !important;" +
+            "    top: 12px !important; left: 12px !important; right: 12px !important; bottom: 72px !important;" +
+            "    z-index: 1001 !important; overflow-y: auto !important;" +
+            "    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.35) !important;" +
+            "  }" +
+            "  .mob-backdrop.show {" +
+            "    display: block; position: fixed; inset: 0;" +
+            "    background: rgba(15, 23, 42, 0.55); z-index: 1000;" +
+            "  }" +
+            "  .sidebar.mob-open .mob-close-btn {" +
+            "    display: inline-block; margin-left: 8px; background: #e2e8f0; color: #0f172a;" +
+            "    border: none; border-radius: 6px; padding: 4px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer;" +
+            "  }" +
+            "  .mobile-bottom-bar {" +
+            "    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1002;" +
+            "    background: #ffffff; border-top: 1px solid #cbd5e1; padding: 8px 12px;" +
+            "    align-items: center; justify-content: space-between; gap: 8px;" +
+            "    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.1);" +
+            "  }" +
+            "  .mob-info { font-size: 0.8rem; font-weight: 700; color: #334155; line-height: 1.25; min-width: 0; }" +
+            "  .mob-actions { display: flex; gap: 6px; flex-shrink: 0; }" +
+            "  .mob-btn { border: none; border-radius: 8px; padding: 8px 12px; font-size: 0.84rem; font-weight: 700; cursor: pointer; white-space: nowrap; }" +
+            "  .mob-btn-list { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }" +
+            "  .mob-btn-submit { background: #16a34a; color: #fff; }" +
+            "  .mob-btn-top { background: #2563eb; color: #fff; display: none; }" +
+            "}";
+          doc.head.appendChild(styleEl);
+
+          var backdrop = doc.createElement("div");
+          backdrop.className = "mob-backdrop";
+          backdrop.id = "mobBackdrop";
+
+          var bottomBar = doc.createElement("div");
+          bottomBar.className = "mobile-bottom-bar";
+          bottomBar.id = "mobileBottomBar";
+          bottomBar.innerHTML =
+            '<div class="mob-info" id="mobInfoText">Đã làm: 0</div>' +
+            '<div class="mob-actions">' +
+            '  <button type="button" class="mob-btn mob-btn-list" id="mobToggleList">📋 Kho câu</button>' +
+            '  <button type="button" class="mob-btn mob-btn-submit" id="mobSubmitBtn">✔ Nộp bài</button>' +
+            '  <button type="button" class="mob-btn mob-btn-top" id="mobTopBtn">↑ Kết quả</button>' +
+            '</div>';
+
+          doc.body.appendChild(backdrop);
+          doc.body.appendChild(bottomBar);
+
+          var header = doc.querySelector(".sidebar-header");
+          var navGrid = doc.getElementById("navGrid");
+          var btnScrollUn = doc.getElementById("btnScrollUnanswered");
+          var btnRestart = doc.getElementById("btnRestartSide");
+          var ansText = doc.getElementById("answeredCountText");
+          var timerEl = doc.getElementById("timerDisplay");
+          var quizSec = doc.getElementById("quizSection");
+          var mobInfo = doc.getElementById("mobInfoText");
+          var mobToggle = doc.getElementById("mobToggleList");
+          var mobSubmit = doc.getElementById("mobSubmitBtn");
+          var mobTop = doc.getElementById("mobTopBtn");
+
+          function closeDrawer() {
+            sidebar.classList.remove("mob-open");
+            backdrop.classList.remove("show");
+          }
+
+          if (header) {
+            var closeBtn = doc.createElement("button");
+            closeBtn.type = "button";
+            closeBtn.className = "mob-close-btn";
+            closeBtn.textContent = "✖ Đóng";
+            closeBtn.addEventListener("click", closeDrawer);
+            header.appendChild(closeBtn);
+          }
+
+          mobToggle.addEventListener("click", function () {
+            var opened = sidebar.classList.toggle("mob-open");
+            backdrop.classList.toggle("show", opened);
+          });
+          backdrop.addEventListener("click", closeDrawer);
+
+          if (navGrid) navGrid.addEventListener("click", function (e) {
+            if (e.target && e.target.classList.contains("nav-item")) closeDrawer();
+          });
+          if (btnScrollUn) btnScrollUn.addEventListener("click", closeDrawer);
+          if (btnRestart) btnRestart.addEventListener("click", closeDrawer);
+
+          mobSubmit.addEventListener("click", function () {
+            closeDrawer();
+            btnSubmit.click();
+          });
+          mobTop.addEventListener("click", function () {
+            closeDrawer();
+            if (quizFrame.contentWindow) quizFrame.contentWindow.scrollTo({ top: 0, behavior: "smooth" });
+          });
+
+          mobSyncTimer = setInterval(function () {
+            if (quizSec) {
+              bottomBar.style.display = quizSec.classList.contains("active") ? "" : "none";
+            }
+            var a = ansText ? ansText.textContent.replace("Đã làm: ", "") : "";
+            var t = timerEl ? timerEl.textContent : "";
+            mobInfo.innerHTML = a + "<br/><span style='color:#64748b;font-weight:600;'>⏱ " + t + "</span>";
+            var submitted = btnSubmit.classList.contains("hidden");
+            mobSubmit.style.display = submitted ? "none" : "inline-block";
+            mobTop.style.display = submitted ? "inline-block" : "none";
+          }, 300);
+        } catch (err) {
+          // Chạy cục bộ file:// trên máy tính bị trình duyệt hạn chế can thiệp vào iframe
+        }
+      }
+
+      quizFrame.addEventListener("load", injectMobileQuizUI);
 
       function renderGrid(filterText) {
         var kw = (filterText || "").toLowerCase().trim();
@@ -359,6 +507,7 @@
       }
 
       function openSubjectFile(title, filePath) {
+        clearMobTimer();
         playerTitle.textContent = title;
         btnOpenNewTab.style.display = "inline-block";
         btnOpenNewTab.href = filePath;
@@ -368,10 +517,10 @@
         playerView.classList.add("active");
       }
 
-      // Mở trực tiếp file HTML bất kì từ máy tính/điện thoại (không cần sửa danh sách)
       localFileInput.addEventListener("change", function (e) {
         var file = e.target.files && e.target.files[0];
         if (!file) return;
+        clearMobTimer();
         var reader = new FileReader();
         reader.onload = function (ev) {
           playerTitle.textContent = file.name;
@@ -387,6 +536,7 @@
 
       btnBackHome.addEventListener("click", function () {
         if (!window.confirm("Quay lại trang chọn môn? (Bài đang làm chưa nộp sẽ được đặt lại)")) return;
+        clearMobTimer();
         quizFrame.removeAttribute("srcdoc");
         quizFrame.src = "about:blank";
         playerView.classList.remove("active");
@@ -397,7 +547,6 @@
         renderGrid(searchInput.value);
       });
 
-      // Tự động quét thêm file .html mới nếu đặt trên GitHub Pages (có cấu hình GITHUB_REPO trong mon_hoc.js)
       function tryLoadFromGithub() {
         if (!window.GITHUB_REPO) return;
         var apiUrl = "https://api.github.com/repos/" + window.GITHUB_REPO + "/contents/";
