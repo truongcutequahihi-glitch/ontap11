@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Ôn Tập Kiểm Tra Cuối Kì I — Khối 11</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Home View */
+    .home-header {
+      background: linear-gradient(135deg, #0f172a, #1e40af);
+      color: #fff;
+      padding: 28px 16px;
+      text-align: center;
+    }
+    .home-header h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 6px; }
+    .home-header p { font-size: 0.95rem; opacity: 0.9; }
+
+    .container {
+      max-width: 1120px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+
+    .action-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.94rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .subject-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .subject-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.11);
+      border-color: #93c5fd;
+    }
+    .card-accent {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--accent, #2563eb);
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      background: #f1f5f9;
+      flex-shrink: 0;
+    }
+    .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 3px; }
+    .card-desc { font-size: 0.88rem; color: var(--muted); }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .badge {
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+    .start-label { font-weight: 700; color: var(--primary); }
+
+    .status-note {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Quiz Player View */
+    .player-view {
+      display: none;
+      flex-direction: column;
+      height: 100vh;
+    }
+    .player-view.active { display: flex; }
+    .home-view.hidden { display: none; }
+
+    .player-bar {
+      height: 54px;
+      background: #0f172a;
+      color: #fff;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .player-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .player-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-back {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-back:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-newtab {
+      background: #2563eb;
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .quiz-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MÀN HÌNH CHỌN MÔN -->
+  <div id="homeView" class="home-view">
+    <header class="home-header">
+      <h1>ÔN TẬP KIỂM TRA CUỐI HỌC KÌ I — LỚP 11</h1>
+      <p>Chọn môn học bên dưới để bắt đầu làm bài trắc nghiệm trực tiếp</p>
+    </header>
+
+    <main class="container">
+      <div class="action-bar">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="🔍 Tìm nhanh tên môn học (VD: Hóa, Sinh, Sử, Anh...)"
+        />
+        <label class="btn btn-primary" for="localFileInput">
+          📂 Mở file đề (.html) từ máy
+        </label>
+        <input type="file" id="localFileInput" accept=".html,.htm" style="display:none" />
+      </div>
+
+      <div id="subjectGrid" class="grid"></div>
+      <div id="statusNote" class="status-note"></div>
+    </main>
+  </div>
+
+  <!-- MÀN HÌNH LÀM BÀI -->
+  <div id="playerView" class="player-view">
+    <div class="player-bar">
+      <div class="player-left">
+        <button id="btnBackHome" class="btn-back" type="button">← Chọn môn khác</button>
+        <span id="playerTitle" class="player-title">Đang làm bài</span>
+      </div>
+      <a id="btnOpenNewTab" class="btn-newtab" href="#" target="_blank" rel="noopener">↗ Mở toàn trang</a>
+    </div>
+    <iframe id="quizFrame" class="quiz-frame" title="Bài ôn tập"></iframe>
+  </div>
+
+  <!-- Nạp danh sách môn từ file ngoài mon_hoc.js (nếu có) -->
+  <script src="mon_hoc.js"></script>
+
+  <script>
+    (function () {
+      // Danh sách mặc định nếu chưa tạo file mon_hoc.js
+      var DEFAULT_SUBJECTS = [
+        { name: "Hoạt động trải nghiệm 11", file: "hdtn11.html", desc: "50 câu Trắc nghiệm + 6 câu Tự luận", tag: "HĐTN 11", icon: "🧭", color: "#2563eb" },
+        { name: "Tiếng Anh 11", file: "anh11.html", desc: "100 câu (Use of Language, Cloze, Reading) • Có dịch", tag: "Anh 11", icon: "📘", color: "#1e40af" },
+        { name: "Sinh học 11", file: "sinh11.html", desc: "36 TN + 9 Đúng/Sai + 8 Trả lời ngắn • Có giải thích", tag: "Sinh 11", icon: "🧬", color: "#0f766e" },
+        { name: "Tin học 11", file: "tin11.html", desc: "24 TN + 8 Đúng/Sai + 6 Tự luận", tag: "Tin 11", icon: "💻", color: "#0284c7" },
+        { name: "Hóa học 11", file: "hoa11.html", desc: "48 TN + 8 Đ/S + 14 Trả lời ngắn + 12 Tự luận", tag: "Hóa 11", icon: "⚗️", color: "#7c3aed" },
+        { name: "Lịch sử 11", file: "su11.html", desc: "29 TN + 9 Đúng/Sai (37 ý)", tag: "Sử 11", icon: "📜", color: "#b91c1c" }
+      ];
+
+      var subjects = (window.DANH_SACH_MON && Array.isArray(window.DANH_SACH_MON))
+        ? window.DANH_SACH_MON.slice()
+        : DEFAULT_SUBJECTS.slice();
+
+      var homeView = document.getElementById("homeView");
+      var playerView = document.getElementById("playerView");
+      var subjectGrid = document.getElementById("subjectGrid");
+      var searchInput = document.getElementById("searchInput");
+      var statusNote = document.getElementById("statusNote");
+      var localFileInput = document.getElementById("localFileInput");
+      var btnBackHome = document.getElementById("btnBackHome");
+      var playerTitle = document.getElementById("playerTitle");
+      var btnOpenNewTab = document.getElementById("btnOpenNewTab");
+      var quizFrame = document.getElementById("quizFrame");
+
+      function renderGrid(filterText) {
+        var kw = (filterText || "").toLowerCase().trim();
+        subjectGrid.innerHTML = "";
+        var count = 0;
+
+        subjects.forEach(function (sub) {
+          var hay = (sub.name + " " + (sub.desc || "") + " " + (sub.tag || "")).toLowerCase();
+          if (kw && hay.indexOf(kw) === -1) return;
+          count++;
+
+          var card = document.createElement("div");
+          card.className = "subject-card";
+
+          var accent = document.createElement("div");
+          accent.className = "card-accent";
+          accent.style.background = sub.color || "#2563eb";
+          card.appendChild(accent);
+
+          var top = document.createElement("div");
+          top.className = "card-top";
+
+          var icon = document.createElement("div");
+          icon.className = "card-icon";
+          icon.textContent = sub.icon || "📝";
+
+          var info = document.createElement("div");
+          var title = document.createElement("div");
+          title.className = "card-title";
+          title.textContent = sub.name;
+
+          var desc = document.createElement("div");
+          desc.className = "card-desc";
+          desc.textContent = sub.desc || sub.file;
+
+          info.appendChild(title);
+          info.appendChild(desc);
+          top.appendChild(icon);
+          top.appendChild(info);
+          card.appendChild(top);
+
+          var footer = document.createElement("div");
+          footer.className = "card-footer";
+
+          var badge = document.createElement("span");
+          badge.className = "badge";
+          badge.textContent = sub.tag || "Ôn tập";
+
+          var start = document.createElement("span");
+          start.className = "start-label";
+          start.textContent = "Làm bài →";
+
+          footer.appendChild(badge);
+          footer.appendChild(start);
+          card.appendChild(footer);
+
+          card.addEventListener("click", function () {
+            openSubjectFile(sub.name, sub.file);
+          });
+
+          subjectGrid.appendChild(card);
+        });
+
+        if (count === 0) {
+          subjectGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:30px;">Không tìm thấy môn học phù hợp.</div>';
+        }
+      }
+
+      function openSubjectFile(title, filePath) {
+        playerTitle.textContent = title;
+        btnOpenNewTab.style.display = "inline-block";
+        btnOpenNewTab.href = filePath;
+        quizFrame.removeAttribute("srcdoc");
+        quizFrame.src = filePath;
+        homeView.classList.add("hidden");
+        playerView.classList.add("active");
+      }
+
+      // Mở trực tiếp file HTML bất kì từ máy tính/điện thoại (không cần sửa danh sách)
+      localFileInput.addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          playerTitle.textContent = file.name;
+          btnOpenNewTab.style.display = "none";
+          quizFrame.removeAttribute("src");
+          quizFrame.srcdoc = ev.target.result;
+          homeView.classList.add("hidden");
+          playerView.classList.add("active");
+        };
+        reader.readAsText(file, "UTF-8");
+        localFileInput.value = "";
+      });
+
+      btnBackHome.addEventListener("click", function () {
+        if (!window.confirm("Quay lại trang chọn môn? (Bài đang làm chưa nộp sẽ được đặt lại)")) return;
+        quizFrame.removeAttribute("srcdoc");
+        quizFrame.src = "about:blank";
+        playerView.classList.remove("active");
+        homeView.classList.remove("hidden");
+      });
+
+      searchInput.addEventListener("input", function () {
+        renderGrid(searchInput.value);
+      });
+
+      // Tự động quét thêm file .html mới nếu đặt trên GitHub Pages (có cấu hình GITHUB_REPO trong mon_hoc.js)
+      function tryLoadFromGithub() {
+        if (!window.GITHUB_REPO) return;
+        var apiUrl = "https://api.github.com/repos/" + window.GITHUB_REPO + "/contents/";
+        fetch(apiUrl)
+          .then(function (r) { return r.ok ? r.json() : []; })
+          .then(function (files) {
+            if (!Array.isArray(files)) return;
+            var existing = {};
+            subjects.forEach(function (s) { existing[s.file.toLowerCase()] = true; });
+            var added = 0;
+            files.forEach(function (f) {
+              if (f.type === "file" && /\.html?$/i.test(f.name) && f.name.toLowerCase() !== "index.html") {
+                if (!existing[f.name.toLowerCase()]) {
+                  subjects.push({
+                    name: f.name.replace(/\.html?$/i, "").toUpperCase(),
+                    file: f.name,
+                    desc: "Đề ôn tập tự động nhận diện từ kho lưu trữ",
+                    tag: "Mới",
+                    icon: "📄",
+                    color: "#059669"
+                  });
+                  added++;
+                }
+              }
+            });
+            if (added > 0) {
+              renderGrid(searchInput.value);
+              statusNote.textContent = "Đã tự động nhận diện thêm " + added + " đề mới từ GitHub.";
+            }
+          })
+          .catch(function () {});
+      }
+
+      renderGrid("");
+      tryLoadFromGithub();
+    })();
+  </script>
+</body>
+</html>

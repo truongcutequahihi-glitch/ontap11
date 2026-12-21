@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Cuối HK I - HĐTN, HN 11 (2026 - 2027)</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 20px 16px;
+      box-shadow: 0 2px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    /* Tabs */
+    .tabs {
+      max-width: 1200px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    /* Settings bar */
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    select.topic-select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+    .btn-success:hover {
+      background: #15803d;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .btn-danger-outline:hover {
+      background: var(--danger-soft);
+    }
+
+    /* Layout Grid */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        order: -1;
+        position: static !important;
+      }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 16px;
+    }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timer-badge {
+      font-variant-numeric: tabular-nums;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .progress-info {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .progress-bar-bg {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 2px;
+      margin-bottom: 14px;
+    }
+
+    .nav-item {
+      height: 36px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-item:hover {
+      border-color: var(--primary);
+    }
+
+    .nav-item.answered {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .nav-item.correct {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .nav-item.wrong {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .nav-item.unanswered-after {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: #fcd34d;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .dot-empty { border: 1px solid var(--border); background: #fff; }
+    .dot-done { background: var(--primary); }
+    .dot-correct { background: var(--success); }
+    .dot-wrong { background: var(--danger); }
+
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Result Banner */
+    .result-card {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .result-card.show {
+      display: block;
+    }
+
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .score-big {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .stat-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .stat-correct { background: var(--success-soft); color: var(--success); }
+    .stat-wrong { background: var(--danger-soft); color: var(--danger); }
+    .stat-skip { background: var(--warning-soft); color: var(--warning); }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 20px;
+    }
+
+    .q-card.state-correct {
+      border-left: 5px solid var(--success);
+    }
+
+    .q-card.state-wrong {
+      border-left: 5px solid var(--danger);
+    }
+
+    .q-card.state-skip {
+      border-left: 5px solid var(--warning);
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .q-status {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .status-correct { background: var(--success-soft); color: var(--success); }
+    .status-wrong { background: var(--danger-soft); color: var(--danger); }
+    .status-skip { background: var(--warning-soft); color: var(--warning); }
+
+    .q-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #fff;
+    }
+
+    .option-item:hover:not(.disabled) {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-item.opt-correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      font-weight: 600;
+    }
+
+    .option-item.opt-wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .option-item input {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .option-item.disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      font-weight: 700;
+      min-width: 22px;
+    }
+
+    .option-tag {
+      margin-left: auto;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      padding-left: 8px;
+    }
+
+    /* Essay Section */
+    .essay-section {
+      display: none;
+    }
+
+    .essay-section.active {
+      display: block;
+    }
+
+    .quiz-section {
+      display: none;
+    }
+
+    .quiz-section.active {
+      display: block;
+    }
+
+    .essay-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .essay-textarea {
+      width: 100%;
+      min-height: 95px;
+      margin-top: 10px;
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+
+    .essay-guide {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      background: var(--success-soft);
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      font-size: 0.94rem;
+    }
+
+    .essay-guide.show {
+      display: block;
+    }
+
+    .essay-guide ul {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    .essay-guide li {
+      margin-bottom: 6px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div>
+        <h1>ÔN TẬP CUỐI HỌC KÌ I — HĐTN, HƯỚNG NGHIỆP 11</h1>
+        <p>Trường THPT Lào Cai • Năm học 2026 - 2027 (50 câu Trắc nghiệm + 6 câu Tự luận)</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabQuizBtn" type="button">Phần A: 50 Câu Trắc nghiệm</button>
+    <button class="tab-btn" id="tabEssayBtn" type="button">Phần B: 6 Câu Tự luận</button>
+  </div>
+
+  <main class="container">
+    <!-- PHẦN A: TRẮC NGHIỆM -->
+    <section id="quizSection" class="quiz-section active">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <select id="topicSelect" class="topic-select" title="Chọn chủ đề">
+            <option value="0">Tất cả 4 chủ đề (50 câu)</option>
+            <option value="1">Chủ đề 1: Xây dựng và phát triển nhà trường (12 câu)</option>
+            <option value="2">Chủ đề 2: Khám phá bản thân (12 câu)</option>
+            <option value="3">Chủ đề 3: Rèn luyện bản thân (14 câu)</option>
+            <option value="4">Chủ đề 4: Trách nhiệm với gia đình (12 câu)</option>
+          </select>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="shuffleQuestions" checked />
+            Đảo câu hỏi
+          </label>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="shuffleOptions" checked />
+            Đảo đáp án A, B, C, D
+          </label>
+        </div>
+
+        <div class="toolbar-group">
+          <button class="btn btn-primary" id="btnApplyRestart" type="button">↻ Tạo đề mới / Làm lại</button>
+        </div>
+      </div>
+
+      <!-- Bảng kết quả sau khi nộp -->
+      <div id="resultCard" class="result-card">
+        <div class="result-top">
+          <div>
+            <div style="font-size: 0.9rem; color: var(--muted); font-weight: 600;">KẾT QUẢ BÀI LÀM</div>
+            <div class="score-big" id="scoreText">0.00 / 10 điểm</div>
+          </div>
+          <div class="stats-row">
+            <span class="stat-pill stat-correct" id="statCorrect">Đúng: 0</span>
+            <span class="stat-pill stat-wrong" id="statWrong">Sai: 0</span>
+            <span class="stat-pill stat-skip" id="statSkip">Chưa làm: 0</span>
+          </div>
+        </div>
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all" type="button">Xem tất cả</button>
+          <button class="filter-btn" data-filter="wrong" type="button">Chỉ xem câu sai</button>
+          <button class="filter-btn" data-filter="correct" type="button">Chỉ xem câu đúng</button>
+          <button class="filter-btn" data-filter="skip" type="button">Câu bỏ trống</button>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <!-- Danh sách câu hỏi -->
+        <div id="questionsContainer" class="questions-list"></div>
+
+        <!-- Bảng điều hướng câu hỏi -->
+        <aside class="sidebar">
+          <div class="sidebar-header">
+            <strong>Danh sách câu hỏi</strong>
+            <span class="timer-badge" id="timerDisplay">00:00</span>
+          </div>
+
+          <div class="progress-info">
+            <span id="answeredCountText">Đã làm: 0 / 50</span>
+            <span id="percentText">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBar"></div>
+          </div>
+
+          <div class="nav-grid" id="navGrid"></div>
+
+          <div class="legend" id="legendBox">
+            <span><i class="dot dot-empty"></i> Chưa làm</span>
+            <span><i class="dot dot-done"></i> Đã làm</span>
+          </div>
+
+          <div class="sidebar-actions">
+            <button class="btn btn-success" id="btnSubmit" type="button">✔ Nộp bài &amp; Chấm điểm</button>
+            <button class="btn btn-outline" id="btnScrollUnanswered" type="button">↓ Đến câu chưa làm</button>
+            <button class="btn btn-danger-outline" id="btnRestartSide" type="button">↻ Làm lại bài</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PHẦN B: TỰ LUẬN -->
+    <section id="essaySection" class="essay-section">
+      <div class="toolbar">
+        <div>
+          <strong>6 Câu hỏi Tự luận ôn tập (Vận dụng &amp; Vận dụng cao)</strong>
+          <div style="font-size: 0.88rem; color: var(--muted);">
+            Tự viết ý chính vào khung bên dưới, sau đó bấm nút xem hướng dẫn trả lời để đối chiếu.
+          </div>
+        </div>
+        <button class="btn btn-outline" id="btnToggleAllEssays" type="button">Hiện tất cả hướng dẫn</button>
+      </div>
+      <div id="essayContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    // Dữ liệu 50 câu hỏi trắc nghiệm gốc
+    var RAW_QUESTIONS = [
+      // Chủ đề 1 (1 - 12)
+      {
+        id: 1, topic: 1, topicName: "Chủ đề 1: Xây dựng & phát triển nhà trường",
+        q: "Mục đích cốt lõi của việc tập thể lớp cùng thảo luận và thống nhất xây dựng nội quy lớp học là gì?",
+        options: [
+          "Tạo ra các quy định khắt khe để xử phạt học sinh vi phạm.",
+          "Giúp ban cán sự lớp dễ dàng kiểm soát mọi hoạt động cá nhân của bạn bè.",
+          "Hình thành ý thức tự giác, tinh thần trách nhiệm và xây dựng môi trường học tập tích cực.",
+          "Thay thế hoàn toàn các quy định chung của nhà trường đã ban hành."
+        ],
+        correct: 2
+      },
+      {
+        id: 2, topic: 1, topicName: "Chủ đề 1: Xây dựng & phát triển nhà trường",
+        q: "Hành động nào sau đây thể hiện rõ nhất trách nhiệm của học sinh trong việc giữ gìn và phát huy truyền thống nhà trường?",
+        options: [
+          "Chỉ tham gia các hoạt động kỉ niệm khi được giáo viên chủ nhiệm phân công bắt buộc.",
+          "Tích cực tìm hiểu lịch sử nhà trường, nỗ lực học tập và tham gia các phong trào thi đua.",
+          "Ghi nhớ tên các thế hệ lãnh đạo nhà trường nhưng không tham gia hoạt động tập thể.",
+          "So sánh cơ sở vật chất của trường mình với các trường khác trên mạng xã hội."
+        ],
+        correct: 1
+      },
+      {
+        id: 3, topic: 1, topicName: "Chủ đề 1: Xây dựng & phát triển nhà trường",
+        q: "Để tạo không khí thân mật, cởi mở và xây dựng mối quan hệ tốt đẹp với bạn bè trong lớp, học sinh cần thực hiện hành vi nào?",
+        options: [
+          "Chỉ giao tiếp với những bạn có cùng sở thích và điều kiện gia đình tương đồng.",
+          "Luôn đồng tình với mọi ý kiến của bạn bè để tránh xảy ra tranh luận.",
+          "Chủ động lắng nghe, tôn trọng sự khác biệt và sẵn sàng hỗ trợ bạn khi gặp khó khăn.",
+          "Chia sẻ toàn bộ bí mật cá nhân của bạn cho người khác để tăng sự gắn kết."
+        ],
+        correct: 2
+      },
+      {
+        id: 4, topic: 1, topicName: "Chủ đề 1: Xây dựng & phát triển nhà trường",
+        q: "Việc làm nào dưới đây thể hiện lòng biết ơn và sự trân trọng đối với thầy cô giáo?",
+        options: [
+          "Chỉ gửi lời chúc mừng thầy cô vào đúng dịp kỉ niệm Ngày Nhà giáo Việt Nam 20/11.",
+          "Lễ phép, tích cực học tập, rèn luyện và trân trọng những bài học, kỉ niệm dưới mái trường.",
+          "Luôn giữ khoảng cách, hạn chế trao đổi ý kiến cá nhân với thầy cô bộ môn.",
+          "Tìm cách né tránh những góp ý thẳng thắn của thầy cô về khuyết điểm của bản thân."
+        ],
+        correct: 1
+      },
+      {
+        id: 5, topic: 1, topicName: "Chủ đề 1: Xây dựng & phát triển nhà trường",
+        q: "Biện pháp nào hiệu quả nhất để thu hút các bạn cùng tham gia vào hoạt động chung của lớp, của trường?",
+        options: [
+          "Phê bình công khai những bạn chưa nhiệt tình trước toàn thể lớp.",
+          "Yêu cầu lớp trưởng ghi tên những bạn không tham gia để hạ bậc hạnh kiểm.",
+          "Truyền thông rõ ý nghĩa hoạt động, tạo không khí vui vẻ và phân công nhiệm vụ phù hợp năng lực từng bạn.",
+          "Chỉ giao việc cho nhóm bạn thân thiết để đảm bảo tiến độ hoàn thành nhanh nhất."
+        ],
+        correct: 2
+      },
+      {
+        id: 6, topic: 1, topicName: "Chủ đề 1: Xây dựng & phát triển nhà trường",
+        q: "Khi sử dụng mạng xã hội để giao tiếp với bạn bè, biểu hiện nào cho thấy học sinh biết làm chủ và kiểm soát tốt mối quan hệ?",
+        options: [
+          "Tham gia bình luận công kích vào các bài đăng gây tranh cãi của bạn cùng trường.",
+          "Chấp nhận mọi lời mời kết bạn và chia sẻ công khai lịch trình cá nhân hằng ngày.",
+          "Ứng xử văn minh, tôn trọng quyền riêng tư và biết từ chối các tương tác tiêu cực.",
+          "Dành toàn bộ thời gian rảnh để trò chuyện trực tuyến thay cho giao tiếp trực tiếp."
+        ],
+        correct: 2
+      },
+      {
+        id: 7, topic: 1, topicName: "Chủ đề 1: Xây dựng & phát triển nhà trường",
+        q: "Khi nhận thấy một số quy định trong nội quy lớp học không còn phù hợp với tình hình thực tế của học kì, tập thể lớp nên xử lý như thế nào?",
+        options: [
+          "Tự ý bỏ qua các quy định đó mà không cần thông báo với giáo viên chủ nhiệm.",
+          "Vẫn giữ nguyên nội quy cũ và xử phạt nghiêm những bạn không thực hiện được.",
+          "Tổ chức thảo luận dân chủ, thống nhất điều chỉnh linh hoạt để phù hợp với mục tiêu chung.",
+          "Đề nghị nhà trường ban hành một bộ nội quy mới áp dụng riêng cho lớp."
+        ],
+        correct: 2
+      },
+      {
+        id: 8, topic: 1, topicName: "Chủ đề 1: Xây dựng & phát triển nhà trường",
+        q: "Việc giao lưu với các tấm gương điển hình là học sinh tiêu biểu mang lại giá trị thiết thực nhất nào cho học sinh lớp 11?",
+        options: [
+          "Giúp học sinh sao chép nguyên mẫu lộ trình học tập của người khác cho bản thân.",
+          "Học hỏi kinh nghiệm rèn luyện, phương pháp học tập và định hướng chọn trường, chọn nghề.",
+          "Tạo áp lực buộc mọi học sinh phải đạt được thành tích giống hệt tấm gương điển hình.",
+          "Thay thế hoàn toàn vai trò tư vấn hướng nghiệp của thầy cô và gia đình."
+        ],
+        correct: 1
+      },
+      {
+        id: 9, topic: 1, topicName: "Chủ đề 1: Xây dựng & phát triển nhà trường",
+        q: "Trong quá trình giám sát và nhắc nhở bạn bè thực hiện nội quy lớp học, thái độ nào là phù hợp nhất?",
+        options: [
+          "Gay gắt, lớn tiếng phê bình để bạn cảm thấy xấu hổ và không tái phạm.",
+          "Bao che cho bạn thân khi vi phạm và chỉ ghi nhận lỗi của các bạn khác.",
+          "Khách quan, chân thành, góp ý mang tính xây dựng và hỗ trợ bạn khắc phục.",
+          "Im lặng bỏ qua mọi lỗi vi phạm để giữ gìn sự hòa thuận trong lớp."
+        ],
+        correct: 2
+      },
+      {
+        id: 10, topic: 1, topicName: "Chủ đề 1: Xây dựng & phát triển nhà trường",
+        q: "Khi xảy ra hiểu lầm với một người bạn qua tin nhắn trên mạng xã hội, cách giải quyết nào thể hiện khả năng làm chủ mối quan hệ?",
+        options: [
+          "Chụp màn hình tin nhắn và đăng lên nhóm lớp để mọi người cùng phán xét.",
+          "Lập tức chặn tài khoản của bạn và cắt đứt mọi liên lạc ở trường.",
+          "Bình tĩnh trao đổi trực tiếp, lắng nghe giải thích từ hai phía để tháo gỡ vướng mắc.",
+          "Nhờ các bạn khác nhắn tin chỉ trích để buộc người bạn đó phải xin lỗi trước."
+        ],
+        correct: 2
+      },
+      {
+        id: 11, topic: 1, topicName: "Chủ đề 1: Xây dựng & phát triển nhà trường",
+        q: "Nội dung nào sau đây KHÔNG thuộc về việc phát triển mối quan hệ tốt đẹp với thầy cô giáo?",
+        options: [
+          "Chủ động trao đổi, xin ý kiến tham vấn của thầy cô khi gặp khó khăn trong học tập.",
+          "Tích cực hưởng ứng các hoạt động giáo dục do thầy cô và Đoàn thanh niên tổ chức.",
+          "Chỉ thể hiện thái độ lễ phép với giáo viên chủ nhiệm và giáo viên bộ môn mình yêu thích.",
+          "Lưu giữ những kỉ niệm đẹp và trân trọng sự dạy dỗ, định hướng của các thầy cô."
+        ],
+        correct: 2
+      },
+      {
+        id: 12, topic: 1, topicName: "Chủ đề 1: Xây dựng & phát triển nhà trường",
+        q: "Vì sao học sinh lớp 11 cần hình thành tư duy phản biện khi tiếp nhận thông tin về các quy định hoặc sự việc trong nhà trường?",
+        options: [
+          "Để tìm ra kẽ hở trong nội quy nhà trường nhằm né tránh trách nhiệm cá nhân.",
+          "Để đánh giá sự việc khách quan, đa chiều và có hành vi ứng xử đúng đắn, có trách nhiệm.",
+          "Để luôn đặt câu hỏi nghi ngờ và phản đối mọi quyết định của tập thể lớp.",
+          "Để chứng tỏ sự hiểu biết vượt trội của bản thân trước thầy cô và bạn bè."
+        ],
+        correct: 1
+      },
+
+      // Chủ đề 2 (13 - 24)
+      {
+        id: 13, topic: 2, topicName: "Chủ đề 2: Khám phá bản thân",
+        q: "Công nghệ lừa đảo Deepfake trên không gian mạng thường được kẻ xấu sử dụng dưới hình thức nào?",
+        options: [
+          "Gửi thư rác quảng cáo các khóa học trực tuyến không rõ nguồn gốc.",
+          "Giả mạo hình ảnh, giọng nói của người thân hoặc cơ quan chức năng để lừa đảo chiếm đoạt tài sản.",
+          "Tạo ra các trò chơi điện tử miễn phí nhằm thu thập thời gian truy cập của người dùng.",
+          "Tự động thay đổi giao diện trang cá nhân của người dùng mạng xã hội."
+        ],
+        correct: 1
+      },
+      {
+        id: 14, topic: 2, topicName: "Chủ đề 2: Khám phá bản thân",
+        q: "Nguyên tắc nào giúp học sinh bảo vệ dữ liệu cá nhân và danh tính số an toàn trên môi trường mạng?",
+        options: [
+          "Sử dụng chung một mật khẩu cho tất cả các tài khoản để dễ ghi nhớ.",
+          "Công khai số căn cước công dân, địa chỉ nhà và số điện thoại trên trang cá nhân.",
+          "Thiết lập xác thực hai yếu tố, không chia sẻ thông tin nhạy cảm và cảnh giác với đường link lạ.",
+          "Cho phép mọi ứng dụng trực tuyến truy cập danh bạ, vị trí và thư viện ảnh."
+        ],
+        correct: 2
+      },
+      {
+        id: 15, topic: 2, topicName: "Chủ đề 2: Khám phá bản thân",
+        q: "Thế nào là người có tư duy độc lập trong học tập và cuộc sống?",
+        options: [
+          "Luôn bảo thủ giữ ý kiến cá nhân và từ chối lắng nghe lời khuyên của người khác.",
+          "Chỉ hành động theo số đông để đảm bảo an toàn và không phải chịu trách nhiệm.",
+          "Biết tự chủ suy nghĩ, phân tích vấn đề dựa trên cơ sở khoa học và tự chịu trách nhiệm với quyết định của mình.",
+          "Luôn đưa ra những ý kiến trái ngược hoàn toàn với tập thể để tạo sự khác biệt."
+        ],
+        correct: 2
+      },
+      {
+        id: 16, topic: 2, topicName: "Chủ đề 2: Khám phá bản thân",
+        q: "Cách làm nào giúp học sinh phát huy điểm mạnh và khắc phục điểm yếu của bản thân một cách hiệu quả?",
+        options: [
+          "Chỉ tập trung vào điểm mạnh và phớt lờ hoàn toàn các điểm yếu của bản thân.",
+          "Tự ti về những hạn chế của mình nên không dám tham gia các hoạt động mới.",
+          "Nhận diện khách quan ưu, nhược điểm; lập kế hoạch rèn luyện cụ thể và kiên trì thực hiện.",
+          "So sánh bản thân với người khác để cố gắng thay đổi toàn bộ tính cách vốn có."
+        ],
+        correct: 2
+      },
+      {
+        id: 17, topic: 2, topicName: "Chủ đề 2: Khám phá bản thân",
+        q: "Hành động nào thể hiện sự tôn trọng nét riêng của bản thân và sự khác biệt của mọi người?",
+        options: [
+          "Chê bai ngoại hình, sở thích hoặc quan điểm của bạn vì khác với số đông.",
+          "Bắt chước phong cách của người nổi tiếng để che giấu đặc điểm riêng của mình.",
+          "Tự tin thể hiện giá trị tích cực của bản thân, đồng thời lắng nghe và tôn trọng cá tính của người khác.",
+          "Yêu cầu các thành viên trong nhóm phải có cùng một cách giải quyết vấn đề."
+        ],
+        correct: 2
+      },
+      {
+        id: 18, topic: 2, topicName: "Chủ đề 2: Khám phá bản thân",
+        q: "Để xây dựng kế hoạch phát triển sở trường gắn với định hướng nghề nghiệp trong tương lai, học sinh lớp 11 cần thực hiện bước quan trọng nào?",
+        options: [
+          "Chọn ngành nghề theo trào lưu xã hội mà không cần quan tâm đến năng lực bản thân.",
+          "Tìm hiểu thông tin các trường đào tạo, tham vấn ý kiến thầy cô, gia đình và lập kế hoạch học tập phù hợp.",
+          "Đợi đến sau khi thi tốt nghiệp THPT mới bắt đầu tìm hiểu về các trường đại học, cao đẳng.",
+          "Chỉ dựa vào cảm tính cá nhân để quyết định nghề nghiệp, không cần tham khảo ý kiến ai."
+        ],
+        correct: 1
+      },
+      {
+        id: 19, topic: 2, topicName: "Chủ đề 2: Khám phá bản thân",
+        q: "Khi đối mặt với sự thay đổi của môi trường học tập hoặc yêu cầu mới trong cuộc sống, học sinh cần làm gì để thích ứng tốt?",
+        options: [
+          "Giữ nguyên thói quen cũ và chờ đợi người khác giải quyết thay mình.",
+          "Lo lắng, né tránh các nhiệm vụ mới vì sợ mắc sai lầm.",
+          "Chủ động đánh giá tình huống, điều chỉnh thói quen, thái độ và học hỏi kĩ năng mới.",
+          "Phàn nàn về sự thay đổi và từ chối hợp tác với tập thể."
+        ],
+        correct: 2
+      },
+      {
+        id: 20, topic: 2, topicName: "Chủ đề 2: Khám phá bản thân",
+        q: "Hành vi nào dưới đây góp phần xây dựng môi trường văn hóa lành mạnh trên không gian mạng?",
+        options: [
+          "Chia sẻ các thông tin giật gân chưa được kiểm chứng để thu hút lượt tương tác.",
+          "Sử dụng ngôn ngữ thiếu chuẩn mực, công kích cá nhân khi bất đồng quan điểm.",
+          "Lan tỏa thông tin tích cực, kiểm chứng nguồn tin trước khi chia sẻ và phản đối bạo lực mạng.",
+          "Lập tài khoản ẩn danh để bình luận tiêu cực về người khác."
+        ],
+        correct: 2
+      },
+      {
+        id: 21, topic: 2, topicName: "Chủ đề 2: Khám phá bản thân",
+        q: "Khi nhận được một cuộc gọi video từ tài khoản của người thân yêu cầu chuyển tiền gấp với biểu cảm gương mặt thiếu tự nhiên, em nên làm gì?",
+        options: [
+          "Chuyển tiền ngay lập tức vì nhìn thấy đúng hình ảnh của người thân trên màn hình.",
+          "Ngắt cuộc gọi, liên hệ trực tiếp qua số điện thoại chính chủ hoặc hỏi thông tin xác thực riêng tư.",
+          "Chia sẻ mã OTP ngân hàng để người thân tự thực hiện giao dịch cho nhanh.",
+          "Đăng thông tin cuộc gọi lên mạng xã hội để hỏi ý kiến cộng đồng mạng."
+        ],
+        correct: 1
+      },
+      {
+        id: 22, topic: 2, topicName: "Chủ đề 2: Khám phá bản thân",
+        q: "Ý nghĩa lớn nhất của việc nhận diện được hứng thú và sở trường của bản thân ở lứa tuổi học sinh THPT là gì?",
+        options: [
+          "Giúp học sinh có thể bỏ qua các môn học không liên quan đến sở thích.",
+          "Làm cơ sở vững chắc để lựa chọn ngành nghề đào tạo phù hợp và phát triển năng lực nghề nghiệp.",
+          "Đảm bảo chắc chắn đạt điểm tuyệt đối trong mọi kì thi đánh giá năng lực.",
+          "Giúp học sinh không cần phải rèn luyện thêm các kĩ năng bổ trợ khác."
+        ],
+        correct: 1
+      },
+      {
+        id: 23, topic: 2, topicName: "Chủ đề 2: Khám phá bản thân",
+        q: "Đâu là biểu hiện của người biết điều chỉnh bản thân để thích ứng với sự thay đổi?",
+        options: [
+          "Dễ dàng từ bỏ mục tiêu ban đầu ngay khi gặp trở ngại đầu tiên.",
+          "Linh hoạt thay đổi phương pháp học tập khi nhận thấy cách học cũ không còn đạt hiệu quả.",
+          "Luôn đổ lỗi cho hoàn cảnh khách quan mỗi khi kết quả học tập giảm sút.",
+          "Từ chối tiếp thu công nghệ mới vì cho rằng cách làm truyền thống luôn tốt nhất."
+        ],
+        correct: 1
+      },
+      {
+        id: 24, topic: 2, topicName: "Chủ đề 2: Khám phá bản thân",
+        q: "Trong quá trình tham vấn ý kiến về dự kiến ngành nghề lựa chọn, học sinh nên tiếp nhận lời khuyên của cha mẹ và thầy cô như thế nào?",
+        options: [
+          "Nghe theo hoàn toàn sự sắp đặt của cha mẹ dù bản thân không hề yêu thích.",
+          "Bỏ ngoài tai mọi lời khuyên vì cho rằng người lớn không hiểu xu thế nghề nghiệp mới.",
+          "Lắng nghe, phân tích khách quan và đối chiếu với năng lực, sở trường, điều kiện của bản thân.",
+          "Chỉ hỏi ý kiến bạn bè cùng trang lứa để quyết định thay cho gia đình."
+        ],
+        correct: 2
+      },
+
+      // Chủ đề 3 (25 - 38)
+      {
+        id: 25, topic: 3, topicName: "Chủ đề 3: Rèn luyện bản thân",
+        q: "Quản lý cảm xúc tốt mang lại lợi ích trực tiếp nào cho học sinh trong giao tiếp và cuộc sống?",
+        options: [
+          "Giúp con người triệt tiêu hoàn toàn mọi cảm xúc buồn bã hoặc tức giận.",
+          "Giúp giữ bình tĩnh, suy nghĩ thấu đáo và có hành vi ứng xử văn minh, phù hợp hoàn cảnh.",
+          "Giúp che giấu mọi suy nghĩ thật để người khác không bao giờ hiểu được mình.",
+          "Khiến người khác luôn phải nhượng bộ và làm theo mong muốn của bản thân."
+        ],
+        correct: 1
+      },
+      {
+        id: 26, topic: 3, topicName: "Chủ đề 3: Rèn luyện bản thân",
+        q: "Hành động nào sau đây thể hiện rõ nhất tính kiên trì, chăm chỉ trong học tập và công việc hằng ngày?",
+        options: [
+          "Học tập dồn dập suốt đêm trước ngày kiểm tra rồi nghỉ ngơi hoàn toàn sau đó.",
+          "Duy trì kế hoạch học tập đều đặn mỗi ngày và nỗ lực vượt qua những nội dung khó.",
+          "Chỉ hoàn thành những bài tập dễ, bỏ qua các nhiệm vụ đòi hỏi nhiều thời gian suy nghĩ.",
+          "Thường xuyên thay đổi mục tiêu học tập khi cảm thấy nhàm chán."
+        ],
+        correct: 1
+      },
+      {
+        id: 27, topic: 3, topicName: "Chủ đề 3: Rèn luyện bản thân",
+        q: "Trong học tập và rèn luyện, biểu hiện nào sau đây thể hiện phẩm chất trung thực và trách nhiệm?",
+        options: [
+          "Nhắc bài cho bạn trong giờ kiểm tra để giúp cả tổ đạt thành tích cao.",
+          "Tự giác làm bài bằng năng lực thực chất, thẳng thắn nhận lỗi và khắc phục khi mắc sai sót.",
+          "Sao chép bài làm trên mạng để nộp đúng hạn cho giáo viên.",
+          "Chỉ nhận phần việc dễ khi làm việc nhóm và đùn đẩy phần khó cho người khác."
+        ],
+        correct: 1
+      },
+      {
+        id: 28, topic: 3, topicName: "Chủ đề 3: Rèn luyện bản thân",
+        q: "Việc tuân thủ kỉ luật và quy định của tập thể có ý nghĩa như thế nào đối với mỗi cá nhân?",
+        options: [
+          "Làm mất đi sự tự do sáng tạo và cá tính riêng của từng học sinh.",
+          "Rèn luyện tính tự chủ, tác phong nghiêm túc và góp phần tạo nên sức mạnh tập thể.",
+          "Chỉ có tác dụng đối với những học sinh thường xuyên vi phạm nội quy.",
+          "Giúp cá nhân tránh bị phê bình mà không cần quan tâm đến hiệu quả công việc chung."
+        ],
+        correct: 1
+      },
+      {
+        id: 29, topic: 3, topicName: "Chủ đề 3: Rèn luyện bản thân",
+        q: "Hành vi nào dưới đây thể hiện văn hóa chấp hành pháp luật khi tham gia giao thông của học sinh?",
+        options: [
+          "Điều khiển xe máy điện chở ba người nhưng đội mũ bảo hiểm đầy đủ.",
+          "Đội mũ bảo hiểm đạt chuẩn, đi đúng làn đường và nhường đường cho người đi bộ.",
+          "Vượt đèn đỏ ở những ngã tư vắng người để kịp giờ vào lớp.",
+          "Vừa điều khiển xe đạp điện vừa sử dụng điện thoại nhắn tin với bạn."
+        ],
+        correct: 1
+      },
+      {
+        id: 30, topic: 3, topicName: "Chủ đề 3: Rèn luyện bản thân",
+        q: "Để lời nói có sức thuyết phục trong giao tiếp, người nói cần chú trọng yếu tố nào sau đây?",
+        options: [
+          "Nói thật nhanh, dùng nhiều từ ngữ cầu kì và ngắt lời người đối diện.",
+          "Trình bày luận điểm rõ ràng, dẫn chứng xác thực kết hợp thái độ chân thành, tôn trọng người nghe.",
+          "Nâng cao giọng nói để áp đảo ý kiến của những người có quan điểm khác biệt.",
+          "Chỉ tập trung nói về thành tích của bản thân để tạo uy tín với người nghe."
+        ],
+        correct: 1
+      },
+      {
+        id: 31, topic: 3, topicName: "Chủ đề 3: Rèn luyện bản thân",
+        q: "Khi nhóm sử dụng các công cụ cộng tác trực tuyến (như Google Slides, Canva, Microsoft Teams) để chuẩn bị bài thuyết trình, hành vi nào thể hiện sự hợp tác hiệu quả?",
+        options: [
+          "Tự ý xóa phần nội dung của thành viên khác mà không trao đổi trước trong nhóm.",
+          "Chờ các bạn hoàn thành toàn bộ sản phẩm rồi mới ghi tên mình vào trang bìa.",
+          "Tuân thủ phân công nhiệm vụ, cập nhật tiến độ đúng hạn và góp ý xây dựng trên sản phẩm chung.",
+          "Làm toàn bộ bài thuyết trình một mình để không phải phối hợp với các thành viên khác."
+        ],
+        correct: 2
+      },
+      {
+        id: 32, topic: 3, topicName: "Chủ đề 3: Rèn luyện bản thân",
+        q: "Biện pháp nào giúp thu hút các bạn cùng phấn đấu hoàn thiện bản thân một cách bền vững?",
+        options: [
+          "Liên tục nhắc lại khuyết điểm của bạn trước tập thể để bạn tự ái mà thay đổi.",
+          "Gương mẫu rèn luyện, tạo nhóm cùng tiến và động viên, ghi nhận sự tiến bộ của bạn.",
+          "Đặt ra các hình phạt vật chất nặng nề nếu bạn không đạt mục tiêu đề ra.",
+          "So sánh kết quả của bạn với những học sinh xuất sắc nhất trường."
+        ],
+        correct: 1
+      },
+      {
+        id: 33, topic: 3, topicName: "Chủ đề 3: Rèn luyện bản thân",
+        q: "Sự tự tin lành mạnh khác với sự tự cao, tự đại ở điểm cơ bản nào?",
+        options: [
+          "Người tự tin luôn cho rằng mình giỏi hơn tất cả mọi người xung quanh.",
+          "Người tự tin hiểu rõ năng lực bản thân, dám thử thách và biết lắng nghe, học hỏi người khác.",
+          "Người tự tin không bao giờ cảm thấy hồi hộp hay lo lắng trước đám đông.",
+          "Người tự tin luôn từ chối sự hỗ trợ của tập thể trong mọi công việc."
+        ],
+        correct: 1
+      },
+      {
+        id: 34, topic: 3, topicName: "Chủ đề 3: Rèn luyện bản thân",
+        q: "Khi cảm thấy cơn tức giận đang bùng phát trong một cuộc tranh luận với bạn, kĩ thuật điều chỉnh cảm xúc nào nên áp dụng ngay lập tức?",
+        options: [
+          "Phản ứng gay gắt ngay lập tức để giải tỏa sự bực tức trong lòng.",
+          "Hít thở sâu, tạm dừng tranh luận vài phút để lấy lại bình tĩnh trước khi tiếp tục trao đổi.",
+          "Tìm kiếm những điểm yếu cũ của bạn để công kích lại cho cân bằng.",
+          "Im lặng bỏ đi và giữ sự hậm hực kéo dài nhiều ngày."
+        ],
+        correct: 1
+      },
+      {
+        id: 35, topic: 3, topicName: "Chủ đề 3: Rèn luyện bản thân",
+        q: "Nguyên tắc cốt lõi tạo nên sức mạnh của kĩ năng làm việc nhóm là gì?",
+        options: [
+          "Mọi thành viên phải có năng lực và tính cách giống hệt nhau.",
+          "Trưởng nhóm quyết định toàn bộ công việc và các thành viên chỉ làm theo.",
+          "Phân công đúng người đúng việc, chia sẻ trách nhiệm và tôn trọng ý kiến đóng góp của nhau.",
+          "Tránh mọi cuộc tranh luận để tiết kiệm thời gian hoàn thành nhiệm vụ."
+        ],
+        correct: 2
+      },
+      {
+        id: 36, topic: 3, topicName: "Chủ đề 3: Rèn luyện bản thân",
+        q: "Đâu là biểu hiện của lắng nghe chủ động trong giao tiếp?",
+        options: [
+          "Vừa nghe bạn nói vừa sử dụng điện thoại và gật đầu cho qua chuyện.",
+          "Chuẩn bị sẵn lời phản bác trong đầu ngay khi người khác mới bắt đầu trình bày.",
+          "Tập trung chú ý, giao tiếp bằng ánh mắt, không ngắt lời và phản hồi đúng trọng tâm.",
+          "Chỉ lắng nghe những nội dung phù hợp với quan điểm có sẵn của mình."
+        ],
+        correct: 2
+      },
+      {
+        id: 37, topic: 3, topicName: "Chủ đề 3: Rèn luyện bản thân",
+        q: "Khi phát hiện một bạn trong lớp có ý định quay cóp trong giờ kiểm tra, hành động nào thể hiện thái độ đấu tranh với biểu hiện thiếu trung thực một cách phù hợp?",
+        options: [
+          "Lớn tiếng tố cáo ngay giữa phòng thi làm ảnh hưởng đến các bạn xung quanh.",
+          "Làm ngơ coi như không biết để giữ mối quan hệ hòa nhã với bạn.",
+          "Ra hiệu nhắc nhở bạn dừng lại và trao đổi, khuyên bảo bạn sau giờ kiểm tra.",
+          "Chép lại bài của bạn đó để cả hai cùng đạt điểm cao."
+        ],
+        correct: 2
+      },
+      {
+        id: 38, topic: 3, topicName: "Chủ đề 3: Rèn luyện bản thân",
+        q: "Việc xây dựng quan điểm sống tích cực giúp ích gì cho học sinh trong quá trình rèn luyện bản thân?",
+        options: [
+          "Giúp học sinh không bao giờ gặp phải khó khăn hay thất bại trong cuộc sống.",
+          "Tạo động lực vượt qua thử thách, nhìn nhận vấn đề lạc quan và sống có mục tiêu rõ ràng.",
+          "Giúp học sinh dễ dàng chấp nhận mọi hoàn cảnh mà không cần nỗ lực thay đổi.",
+          "Khiến học sinh chỉ tập trung vào lợi ích cá nhân để đảm bảo niềm vui riêng."
+        ],
+        correct: 1
+      },
+
+      // Chủ đề 4 (39 - 50)
+      {
+        id: 39, topic: 4, topicName: "Chủ đề 4: Trách nhiệm với gia đình",
+        q: "Ý nghĩa quan trọng nhất của việc hình thành thói quen tự học suốt đời đối với mỗi cá nhân là gì?",
+        options: [
+          "Giúp giảm bớt thời gian đến trường học tập chính khóa.",
+          "Giúp không ngừng cập nhật tri thức, phát triển năng lực và thích ứng với sự biến đổi của xã hội.",
+          "Chỉ cần thiết đối với những người làm công tác nghiên cứu khoa học.",
+          "Giúp ghi nhớ máy móc toàn bộ kiến thức trong sách giáo khoa."
+        ],
+        correct: 1
+      },
+      {
+        id: 40, topic: 4, topicName: "Chủ đề 4: Trách nhiệm với gia đình",
+        q: "Mối liên hệ giữa việc rèn luyện sức khỏe khoa học và hiệu quả học tập của học sinh được thể hiện như thế nào?",
+        options: [
+          "Dành nhiều thời gian vận động thể chất sẽ làm giảm thời gian và chất lượng học tập.",
+          "Chế độ ăn uống, vận động và nghỉ ngơi hợp lí giúp tăng cường thể lực, sự tập trung và trí nhớ.",
+          "Sức khỏe chỉ ảnh hưởng đến các môn thể chất, không tác động đến tư duy học tập.",
+          "Học sinh chỉ cần chú trọng rèn luyện sức khỏe vào các kì nghỉ hè."
+        ],
+        correct: 1
+      },
+      {
+        id: 41, topic: 4, topicName: "Chủ đề 4: Trách nhiệm với gia đình",
+        q: "Hành động nào sau đây thể hiện trách nhiệm của học sinh trong việc tổ chức, sắp xếp hợp lí công việc gia đình?",
+        options: [
+          "Chỉ làm việc nhà khi cha mẹ nhắc nhở hoặc giao nhiệm vụ cụ thể.",
+          "Chủ động lên kế hoạch phân chia việc nhà phù hợp với thời gian biểu của các thành viên và tự giác thực hiện.",
+          "Đợi đến cuối tuần mới dọn dẹp nhà cửa một lần để tiết kiệm thời gian.",
+          "Nhường toàn bộ việc nhà cho cha mẹ để tập trung 100% thời gian cho việc học."
+        ],
+        correct: 1
+      },
+      {
+        id: 42, topic: 4, topicName: "Chủ đề 4: Trách nhiệm với gia đình",
+        q: "Khi trong gia đình nảy sinh mâu thuẫn giữa cha mẹ và con cái về lựa chọn ngành nghề, cách ứng xử nào giúp hóa giải xung đột hiệu quả?",
+        options: [
+          "Kiên quyết giữ ý kiến cá nhân và từ chối nói chuyện với cha mẹ.",
+          "Làm theo ý cha mẹ một cách miễn cưỡng để giữ yên ổn gia đình.",
+          "Bình tĩnh lắng nghe mong muốn của cha mẹ, trình bày nguyện vọng kèm kế hoạch cụ thể và tìm điểm chung.",
+          "Nhờ người ngoài can thiệp, gây áp lực buộc cha mẹ phải đồng ý."
+        ],
+        correct: 2
+      },
+      {
+        id: 43, topic: 4, topicName: "Chủ đề 4: Trách nhiệm với gia đình",
+        q: "Nguyên tắc cơ bản nhất để quản lý tài chính gia đình hiệu quả là gì?",
+        options: [
+          "Chi tiêu thoải mái theo nhu cầu trước, còn dư bao nhiêu mới tiết kiệm.",
+          "Cắt giảm toàn bộ các khoản chi cho giáo dục và chăm sóc sức khỏe để tăng tiết kiệm.",
+          "Cân đối các khoản chi tiêu thiết yếu phù hợp với nguồn thu nhập và duy trì quỹ tiết kiệm định kì.",
+          "Vay mượn thêm để đáp ứng các nhu cầu mua sắm giải trí tức thời."
+        ],
+        correct: 2
+      },
+      {
+        id: 44, topic: 4, topicName: "Chủ đề 4: Trách nhiệm với gia đình",
+        q: "Hành động nào thể hiện sự quan tâm, bảo vệ sức khỏe người thân từ những điều nhỏ nhất?",
+        options: [
+          "Mua thật nhiều thực phẩm chức năng đắt tiền mà không cần tư vấn của bác sĩ.",
+          "Giữ vệ sinh không gian sống, nhắc nhở người thân nghỉ ngơi điều độ và phòng tránh dịch bệnh theo mùa.",
+          "Chỉ quan tâm chăm sóc khi người thân đã mắc bệnh nặng phải nhập viện.",
+          "Tự ý kê đơn thuốc cho người thân dựa theo kinh nghiệm cá nhân."
+        ],
+        correct: 1
+      },
+      {
+        id: 45, topic: 4, topicName: "Chủ đề 4: Trách nhiệm với gia đình",
+        q: "Giá trị cốt lõi của lòng biết ơn và tri ân đối với ông bà, cha mẹ được thể hiện rõ nhất qua điều gì?",
+        options: [
+          "Tổ chức các buổi tiệc thật lớn vào những ngày lễ kỉ niệm trong năm.",
+          "Thái độ kính trọng, lời nói lễ phép và những hành động quan tâm, sẻ chia giản dị hằng ngày.",
+          "Chỉ thể hiện tình cảm khi gia đình gặp biến cố hoặc khó khăn lớn.",
+          "Luôn tặng những món quà có giá trị vật chất cao cho người thân."
+        ],
+        correct: 1
+      },
+      {
+        id: 46, topic: 4, topicName: "Chủ đề 4: Trách nhiệm với gia đình",
+        q: "Khi các thành viên trong gia đình xảy ra bất đồng quan điểm, việc làm nào cần tránh để không làm căng thẳng thêm tình hình?",
+        options: [
+          "Lắng nghe hết ý kiến của người thân trước khi đưa ra phản hồi.",
+          "Chọn thời điểm tâm trạng mọi người đã bình tĩnh để cùng trao đổi.",
+          "To tiếng, ngắt lời hoặc nhắc lại những lỗi lầm cũ của nhau.",
+          "Đặt mình vào vị trí của người thân để thấu hiểu lí do của họ."
+        ],
+        correct: 2
+      },
+      {
+        id: 47, topic: 4, topicName: "Chủ đề 4: Trách nhiệm với gia đình",
+        q: "Để thực hiện mục tiêu tiết kiệm tài chính trong gia đình, học sinh lớp 11 có thể đóng góp bằng hành động thiết thực nào?",
+        options: [
+          "Yêu cầu cha mẹ tăng tiền tiêu vặt hằng tháng để tự lập quỹ tiết kiệm riêng.",
+          "Sử dụng tiết kiệm điện, nước, bảo quản đồ dùng học tập và chi tiêu cá nhân hợp lí.",
+          "Không tham gia bất kì hoạt động ngoại khóa nào của lớp để tránh đóng góp quỹ.",
+          "Nhịn ăn sáng thường xuyên để giữ lại tiền tiêu vặt."
+        ],
+        correct: 1
+      },
+      {
+        id: 48, topic: 4, topicName: "Chủ đề 4: Trách nhiệm với gia đình",
+        q: "Vì sao việc tự giác tham gia lao động trong gia đình lại giúp phát triển phẩm chất và năng lực của học sinh?",
+        options: [
+          "Giúp học sinh có lí do để giảm bớt khối lượng bài tập về nhà.",
+          "Rèn luyện tính tự lập, kĩ năng quản lý thời gian, tinh thần trách nhiệm và sự gắn kết yêu thương.",
+          "Giúp học sinh trở thành lao động chính thay thế cha mẹ trong gia đình.",
+          "Chỉ nhằm mục đích tạo ấn tượng tốt với hàng xóm và người thân."
+        ],
+        correct: 1
+      },
+      {
+        id: 49, topic: 4, topicName: "Chủ đề 4: Trách nhiệm với gia đình",
+        q: "Trong kế hoạch chi tiêu hằng tháng của gia đình, nhóm khoản chi nào cần được ưu tiên hàng đầu?",
+        options: [
+          "Mua sắm trang phục theo xu hướng thời trang mới nhất.",
+          "Các chuyến du lịch nghỉ dưỡng cao cấp cuối tuần.",
+          "Các nhu cầu thiết yếu như ăn uống, sinh hoạt phí, học tập và chăm sóc sức khỏe.",
+          "Tổ chức tiệc tùng, giao lưu bạn bè thường xuyên."
+        ],
+        correct: 2
+      },
+      {
+        id: 50, topic: 4, topicName: "Chủ đề 4: Trách nhiệm với gia đình",
+        q: "Câu tục ngữ, thành ngữ nào dưới đây phản ánh đúng nhất tinh thần trách nhiệm, sự hòa thuận và lòng biết ơn trong gia đình?",
+        options: [
+          "Ăn quả nhớ kẻ trồng cây / Thuận vợ thuận chồng tát biển Đông cũng cạn.",
+          "Đứng núi này trông núi nọ.",
+          "Nước đến chân mới nhảy.",
+          "Đèn nhà ai nấy rạng."
+        ],
+        correct: 0
+      }
+    ];
+
+    // Dữ liệu 6 câu Tự luận
+    var ESSAY_QUESTIONS = [
+      {
+        id: 1,
+        tag: "Chủ đề 3 – Vận dụng",
+        question: "Trong giờ thảo luận nhóm chuẩn bị sản phẩm thuyết trình trực tuyến bằng Google Slides, bạn M (nhóm trưởng) nhận thấy bạn K thường xuyên trì hoãn công việc, làm qua loa và có thái độ cáu gắt khi được nhắc nhở. Nếu là M, em sẽ quản lý cảm xúc và giao tiếp thuyết phục bạn K như thế nào để nhóm hoàn thành tốt nhiệm vụ?",
+        guide: [
+          "Quản lý cảm xúc: Giữ bình tĩnh, không nóng nảy hay phê bình gay gắt bạn K trước nhóm chung để tránh làm bạn tự ái, phản ứng tiêu cực.",
+          "Giao tiếp lắng nghe và thấu hiểu: Chủ động nhắn tin hoặc trao đổi riêng với K bằng thái độ chân thành, cởi mở; đặt câu hỏi để tìm hiểu xem K đang gặp khó khăn gì (về kĩ thuật sử dụng công cụ số, thời gian hay chưa rõ yêu cầu).",
+          "Thuyết phục và hỗ trợ: Nhấn mạnh vai trò quan trọng của phần việc K đảm nhận đối với kết quả chung của cả nhóm; cùng K chia nhỏ công việc theo từng mốc thời gian cụ thể và hướng dẫn/hỗ trợ K thao tác trên Google Slides nếu cần."
+        ]
+      },
+      {
+        id: 2,
+        tag: "Chủ đề 3 – Vận dụng",
+        question: "Trên đường đi học về, em thấy một nhóm bạn cùng trường điều khiển xe máy điện dàn hàng ngang trên đường, không đội mũ bảo hiểm và cười đùa lớn tiếng. Em hãy vận dụng kiến thức về tính kỉ luật, văn hóa giao thông và kĩ năng thu hút bạn bè để nêu cách ứng xử phù hợp.",
+        guide: [
+          "Thái độ và nguyên tắc: Nghiêm túc chấp hành luật giao thông của bản thân; không hùa theo, không quay phim đăng mạng xã hội gây kích động hay lớn tiếng chỉ trích ngay giữa đường gây mất an toàn.",
+          "Hành động nhắc nhở kịp thời: Nếu ở khoảng cách an toàn (như dừng đèn đỏ hoặc cổng trường), nhẹ nhàng nhắc nhở các bạn đi gọn vào làn đường và đội mũ bảo hiểm để đảm bảo an toàn tính mạng.",
+          "Giải pháp lâu dài: Trao đổi chân thành với các bạn tại lớp về hậu quả của tai nạn giao thông; đề xuất với chi đoàn/lớp trưởng tổ chức hoạt động tuyên truyền hoặc cam kết thực hiện văn hóa giao thông an toàn trong giờ Sinh hoạt lớp."
+        ]
+      },
+      {
+        id: 3,
+        tag: "Chủ đề 4 – Vận dụng",
+        question: "Em rất yêu thích ngành Thiết kế đồ họa và đã tìm hiểu kĩ các trường đại học đào tạo ngành này, nhưng cha mẹ lại muốn em thi vào ngành Kinh tế vì cho rằng dễ xin việc hơn. Cuộc trò chuyện giữa em và cha mẹ dễ rơi vào căng thẳng. Em hãy vận dụng kĩ năng hóa giải mâu thuẫn gia đình để giải quyết tình huống trên.",
+        guide: [
+          "Kiểm soát cảm xúc và chọn thời điểm: Không tranh cãi gay gắt khi cha mẹ đang căng thẳng; chọn thời điểm không khí gia đình vui vẻ, thoải mái để chủ động xin phép được trò chuyện nghiêm túc.",
+          "Lắng nghe và tôn trọng: Lắng nghe trọn vẹn những lo lắng, kì vọng của cha mẹ về tương lai nghề nghiệp và thu nhập ổn định; thể hiện sự biết ơn trước sự quan tâm của cha mẹ.",
+          "Trình bày thuyết phục: Chia sẻ rõ sở trường, niềm đam mê của bản thân; cung cấp thông tin xác thực về cơ hội việc làm, mức thu nhập, các trường đào tạo uy tín của ngành Thiết kế đồ họa và kế hoạch học tập cụ thể của bản thân để cha mẹ yên tâm tin tưởng."
+        ]
+      },
+      {
+        id: 4,
+        tag: "Chủ đề 4 – Vận dụng",
+        question: "Gần đây, do áp lực học tập cuối kì, nhiều thành viên trong gia đình em thường xuyên thức khuya, ăn uống thất thường và ít vận động, dẫn đến mệt mỏi, dễ cáu gắt. Em hãy đề xuất kế hoạch hành động cụ thể để cùng gia đình bảo vệ sức khỏe và sắp xếp lại sinh hoạt hợp lí.",
+        guide: [
+          "Điều chỉnh thói quen ăn uống – nghỉ ngơi: Đề xuất cả nhà duy trì bữa cơm tối đúng giờ, đủ dinh dưỡng, hạn chế đồ ăn nhanh; thống nhất khung giờ đi ngủ hợp lí (trước 23h) và hạn chế dùng thiết bị điện tử trước khi ngủ.",
+          "Tăng cường vận động và giữ vệ sinh: Chủ động rủ cha mẹ, anh chị em dành 20–30 phút mỗi ngày đi bộ hoặc tập thể dục nhẹ nhàng; giữ không gian nhà cửa thoáng mát, sạch sẽ.",
+          "Sắp xếp công việc hợp lí: Tự giác nhận thêm một số việc nhà (nấu cơm, dọn dẹp) để giảm tải áp lực cho cha mẹ, giúp mọi người có thêm thời gian nghỉ ngơi."
+        ]
+      },
+      {
+        id: 5,
+        tag: "Chủ đề 4 – Vận dụng cao",
+        question: "Gia đình bạn H có 4 người (cha mẹ và 2 con đang học phổ thông) với tổng thu nhập cố định là 18.000.000 đồng/tháng. Em hãy giúp bạn H thiết kế một bản kế hoạch chi tiêu và tiết kiệm tài chính hằng tháng hợp lí (nêu rõ tỉ lệ phần trăm, số tiền cụ thể cho từng nhóm khoản mục và giải thích lí do phân bổ).",
+        guide: [
+          "Chi tiêu thiết yếu (60% = 10.800.000 đồng): Tiền ăn uống, điện, nước, internet, xăng xe, sinh hoạt phí hằng ngày. (Lí do: Đảm bảo duy trì cuộc sống ổn định và sức khỏe cho 4 thành viên).",
+          "Giáo dục và chăm sóc sức khỏe (15% = 2.700.000 đồng): Học phí, sách vở, dụng cụ học tập cho 2 con và thuốc men, khám sức khỏe định kì. (Lí do: Đầu tư cần thiết cho việc học của con cái và bảo vệ sức khỏe gia đình).",
+          "Tiết kiệm và quỹ dự phòng (15% = 2.700.000 đồng): Gửi tiết kiệm tích lũy dài hạn và dự phòng các tình huống khẩn cấp (ốm đau, sửa chữa đồ dùng). (Lí do: Đảm bảo an toàn tài chính trước các rủi ro bất ngờ).",
+          "Hiếu hỉ, giao tiếp và giải trí (10% = 1.800.000 đồng): Thăm hỏi người thân, đám tiệc, giao lưu, giải trí cuối tuần. (Lí do: Duy trì sự gắn kết tình cảm gia đình và xã hội).",
+          "Biện pháp thực hiện: Ghi chép thu chi hằng ngày, ưu tiên trích quỹ tiết kiệm ngay khi nhận lương và tiết kiệm điện, nước trong sinh hoạt."
+        ]
+      },
+      {
+        id: 6,
+        tag: "Chủ đề 4 – Vận dụng cao",
+        question: "Trong kì nghỉ Tết sắp tới, gia đình em dự kiến phải chi nhiều khoản phát sinh (quà biếu ông bà, sửa sang nhà cửa, quần áo mới...) trong khi nguồn thu nhập không tăng. Là thành viên lớp 11 trong gia đình, em hãy đề xuất kế hoạch phối hợp sắp xếp công việc nhà và giải pháp chi tiêu tiết kiệm để gia đình đón Tết ấm cúng, ý nghĩa mà không bị áp lực tài chính.",
+        guide: [
+          "Giải pháp chi tiêu tiết kiệm: Lập danh sách các khoản cần mua sắm theo thứ tự ưu tiên, tránh mua sắm theo cảm tính hoặc chạy theo hình thức; tận dụng vật dụng trang trí còn tốt; tự làm thiệp, mứt Tết thay vì thuê dịch vụ tốn kém; chọn quà biếu ông bà thiết thực (chăm sóc sức khỏe) phù hợp khả năng tài chính.",
+          "Kế hoạch sắp xếp công việc nhà hợp lí: Lập bảng phân công dọn dẹp theo từng khu vực (phòng khách, bếp, phòng ngủ) từ sớm để không dồn việc vào những ngày cận Tết; bản thân chủ động đảm nhận các việc phù hợp sức lực (lau dọn, trang trí nhà cửa, phụ giúp nấu ăn) để cha mẹ bớt vất vả, tạo không khí đầm ấm, gắn kết tình thân."
+        ]
+      }
+    ];
+
+    // Trạng thái ứng dụng
+    var activeQuestions = [];
+    var isSubmitted = false;
+    var currentFilter = "all";
+    var timerSeconds = 0;
+    var timerInterval = null;
+    var LETTERS = ["A", "B", "C", "D"];
+
+    // DOM Elements
+    var tabQuizBtn = document.getElementById("tabQuizBtn");
+    var tabEssayBtn = document.getElementById("tabEssayBtn");
+    var quizSection = document.getElementById("quizSection");
+    var essaySection = document.getElementById("essaySection");
+
+    var topicSelect = document.getElementById("topicSelect");
+    var shuffleQuestionsChk = document.getElementById("shuffleQuestions");
+    var shuffleOptionsChk = document.getElementById("shuffleOptions");
+    var btnApplyRestart = document.getElementById("btnApplyRestart");
+    var btnRestartSide = document.getElementById("btnRestartSide");
+    var btnSubmit = document.getElementById("btnSubmit");
+    var btnScrollUnanswered = document.getElementById("btnScrollUnanswered");
+
+    var questionsContainer = document.getElementById("questionsContainer");
+    var navGrid = document.getElementById("navGrid");
+    var legendBox = document.getElementById("legendBox");
+    var answeredCountText = document.getElementById("answeredCountText");
+    var percentText = document.getElementById("percentText");
+    var progressBar = document.getElementById("progressBar");
+    var timerDisplay = document.getElementById("timerDisplay");
+
+    var resultCard = document.getElementById("resultCard");
+    var scoreText = document.getElementById("scoreText");
+    var statCorrect = document.getElementById("statCorrect");
+    var statWrong = document.getElementById("statWrong");
+    var statSkip = document.getElementById("statSkip");
+
+    var essayContainer = document.getElementById("essayContainer");
+    var btnToggleAllEssays = document.getElementById("btnToggleAllEssays");
+
+    // Hàm trộn mảng Fisher-Yates
+    function shuffleArray(arr) {
+      var copy = arr.slice();
+      for (var i = copy.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    // Chuyển tab Trắc nghiệm / Tự luận
+    tabQuizBtn.addEventListener("click", function () {
+      tabQuizBtn.classList.add("active");
+      tabEssayBtn.classList.remove("active");
+      quizSection.classList.add("active");
+      essaySection.classList.remove("active");
+    });
+
+    tabEssayBtn.addEventListener("click", function () {
+      tabEssayBtn.classList.add("active");
+      tabQuizBtn.classList.remove("active");
+      essaySection.classList.add("active");
+      quizSection.classList.remove("active");
+    });
+
+    // Đồng hồ đếm giờ
+    function startTimer() {
+      stopTimer();
+      timerSeconds = 0;
+      updateTimerUI();
+      timerInterval = setInterval(function () {
+        timerSeconds++;
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerUI() {
+      var mins = Math.floor(timerSeconds / 60);
+      var secs = timerSeconds % 60;
+      var mStr = mins < 10 ? "0" + mins : "" + mins;
+      var sStr = secs < 10 ? "0" + secs : "" + secs;
+      timerDisplay.textContent = mStr + ":" + sStr;
+    }
+
+    // Khởi tạo / Làm lại đề thi
+    function initQuiz() {
+      isSubmitted = false;
+      currentFilter = "all";
+      resultCard.classList.remove("show");
+      btnSubmit.disabled = false;
+      btnSubmit.classList.remove("hidden");
+      btnScrollUnanswered.classList.remove("hidden");
+
+      // Reset filter button UI
+      var filterBtns = document.querySelectorAll(".filter-btn");
+      for (var f = 0; f < filterBtns.length; f++) {
+        filterBtns[f].classList.toggle("active", filterBtns[f].getAttribute("data-filter") === "all");
+      }
+
+      var selectedTopic = parseInt(topicSelect.value, 10);
+      var filtered = RAW_QUESTIONS.filter(function (item) {
+        return selectedTopic === 0 || item.topic === selectedTopic;
+      });
+
+      if (shuffleQuestionsChk.checked) {
+        filtered = shuffleArray(filtered);
+      }
+
+      activeQuestions = filtered.map(function (item, index) {
+        var opts = item.options.map(function (text, optIdx) {
+          return {
+            text: text,
+            isCorrect: optIdx === item.correct
+          };
+        });
+        if (shuffleOptionsChk.checked) {
+          opts = shuffleArray(opts);
+        }
+        return {
+          displayIndex: index + 1,
+          originalId: item.id,
+          topicName: item.topicName,
+          q: item.q,
+          options: opts,
+          userChoice: null
+        };
+      });
+
+      renderQuestions();
+      renderNavGrid();
+      updateProgress();
+      updateLegend();
+      startTimer();
+    }
+
+    function renderQuestions() {
+      questionsContainer.innerHTML = "";
+
+      activeQuestions.forEach(function (qObj, qIdx) {
+        var card = document.createElement("div");
+        card.className = "q-card";
+        card.id = "q-card-" + qIdx;
+
+        // Xác định trạng thái sau khi nộp bài
+        var statusHtml = "";
+        var cardVisible = true;
+        if (isSubmitted) {
+          var isAnswered = qObj.userChoice !== null;
+          var isCorrect = isAnswered && qObj.options[qObj.userChoice].isCorrect;
+
+          if (!isAnswered) {
+            card.classList.add("state-skip");
+            statusHtml = '<span class="q-status status-skip">Chưa trả lời</span>';
+            if (currentFilter !== "all" && currentFilter !== "skip") cardVisible = false;
+          } else if (isCorrect) {
+            card.classList.add("state-correct");
+            statusHtml = '<span class="q-status status-correct">✓ Đúng</span>';
+            if (currentFilter !== "all" && currentFilter !== "correct") cardVisible = false;
+          } else {
+            card.classList.add("state-wrong");
+            statusHtml = '<span class="q-status status-wrong">✗ Sai</span>';
+            if (currentFilter !== "all" && currentFilter !== "wrong") cardVisible = false;
+          }
+        }
+
+        if (!cardVisible) {
+          card.classList.add("hidden");
+        }
+
+        // Header câu hỏi
+        var metaDiv = document.createElement("div");
+        metaDiv.className = "q-meta";
+        metaDiv.innerHTML = '<span class="q-badge">Câu ' + qObj.displayIndex + ' (Gốc: Câu ' + qObj.originalId + ') • ' + qObj.topicName + '</span>' + statusHtml;
+        card.appendChild(metaDiv);
+
+        // Nội dung câu hỏi
+        var titleDiv = document.createElement("div");
+        titleDiv.className = "q-title";
+        titleDiv.textContent = qObj.q;
+        card.appendChild(titleDiv);
+
+        // Các phương án A, B, C, D
+        var optsList = document.createElement("div");
+        optsList.className = "options-list";
+
+        qObj.options.forEach(function (opt, oIdx) {
+          var label = document.createElement("label");
+          label.className = "option-item";
+          if (isSubmitted) {
+            label.classList.add("disabled");
+          }
+
+          var isUserPicked = qObj.userChoice === oIdx;
+          if (!isSubmitted && isUserPicked) {
+            label.classList.add("selected");
+          }
+
+          var tagText = "";
+          if (isSubmitted) {
+            if (opt.isCorrect) {
+              label.classList.add("opt-correct");
+              tagText = isUserPicked ? "✓ Bạn chọn đúng" : "✓ Đáp án đúng";
+            } else if (isUserPicked && !opt.isCorrect) {
+              label.classList.add("opt-wrong");
+              tagText = "✗ Bạn chọn";
+            }
+          }
+
+          var radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "question_" + qIdx;
+          radio.value = oIdx;
+          radio.checked = isUserPicked;
+          radio.disabled = isSubmitted;
+
+          radio.addEventListener("change", function () {
+            if (isSubmitted) return;
+            qObj.userChoice = oIdx;
+            // Cập nhật giao diện chọn trong card này
+            var siblings = optsList.querySelectorAll(".option-item");
+            for (var s = 0; s < siblings.length; s++) {
+              siblings[s].classList.remove("selected");
+            }
+            label.classList.add("selected");
+            updateNavButton(qIdx);
+            updateProgress();
+          });
+
+          var letterSpan = document.createElement("span");
+          letterSpan.className = "option-letter";
+          letterSpan.textContent = LETTERS[oIdx] + ".";
+
+          var textSpan = document.createElement("span");
+          textSpan.textContent = opt.text;
+
+          label.appendChild(radio);
+          label.appendChild(letterSpan);
+          label.appendChild(textSpan);
+
+          if (tagText) {
+            var tagSpan = document.createElement("span");
+            tagSpan.className = "option-tag";
+            tagSpan.textContent = tagText;
+            label.appendChild(tagSpan);
+          }
+
+          optsList.appendChild(label);
+        });
+
+        card.appendChild(optsList);
+        questionsContainer.appendChild(card);
+      });
+
+      // Nếu lọc không có câu nào
+      var visibleCards = questionsContainer.querySelectorAll(".q-card:not(.hidden)");
+      if (visibleCards.length === 0) {
+        var emptyMsg = document.createElement("div");
+        emptyMsg.className = "q-card";
+        emptyMsg.style.textAlign = "center";
+        emptyMsg.style.color = "var(--muted)";
+        emptyMsg.textContent = "Không có câu hỏi nào thuộc mục đang lọc.";
+        questionsContainer.appendChild(emptyMsg);
+      }
+    }
+
+    function renderNavGrid() {
+      navGrid.innerHTML = "";
+      activeQuestions.forEach(function (qObj, qIdx) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-item";
+        btn.id = "nav-btn-" + qIdx;
+        btn.textContent = qObj.displayIndex;
+
+        btn.addEventListener("click", function () {
+          var targetCard = document.getElementById("q-card-" + qIdx);
+          if (targetCard) {
+            // Nếu đang lọc mà câu bị ẩn thì chuyển về xem tất cả để cuộn tới được
+            if (targetCard.classList.contains("hidden")) {
+              setFilter("all");
+              targetCard = document.getElementById("q-card-" + qIdx);
+            }
+            targetCard.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+
+        navGrid.appendChild(btn);
+        updateNavButton(qIdx);
+      });
+    }
+
+    function updateNavButton(qIdx) {
+      var btn = document.getElementById("nav-btn-" + qIdx);
+      if (!btn) return;
+      var qObj = activeQuestions[qIdx];
+      btn.className = "nav-item";
+
+      if (!isSubmitted) {
+        if (qObj.userChoice !== null) {
+          btn.classList.add("answered");
+        }
+      } else {
+        if (qObj.userChoice === null) {
+          btn.classList.add("unanswered-after");
+        } else if (qObj.options[qObj.userChoice].isCorrect) {
+          btn.classList.add("correct");
+        } else {
+          btn.classList.add("wrong");
+        }
+      }
+    }
+
+    function updateProgress() {
+      var total = activeQuestions.length;
+      var answered = 0;
+      for (var i = 0; i < total; i++) {
+        if (activeQuestions[i].userChoice !== null) answered++;
+      }
+      var pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      answeredCountText.textContent = "Đã làm: " + answered + " / " + total;
+      percentText.textContent = pct + "%";
+      progressBar.style.width = pct + "%";
+    }
+
+    function updateLegend() {
+      if (!isSubmitted) {
+        legendBox.innerHTML =
+          '<span><i class="dot dot-empty"></i> Chưa làm</span>' +
+          '<span><i class="dot dot-done"></i> Đã làm</span>';
+      } else {
+        legendBox.innerHTML =
+          '<span><i class="dot dot-correct"></i> Đúng</span>' +
+          '<span><i class="dot dot-wrong"></i> Sai</span>' +
+          '<span><i class="dot" style="background:#fcd34d;"></i> Bỏ trống</span>';
+      }
+    }
+
+    // Nộp bài
+    btnSubmit.addEventListener("click", function () {
+      var unanswered = 0;
+      for (var i = 0; i < activeQuestions.length; i++) {
+        if (activeQuestions[i].userChoice === null) unanswered++;
+      }
+      if (unanswered > 0) {
+        var confirmSubmit = window.confirm(
+          "Bạn còn " + unanswered + " câu chưa trả lời. Bạn có chắc chắn muốn nộp bài không?"
+        );
+        if (!confirmSubmit) return;
+      }
+
+      isSubmitted = true;
+      stopTimer();
+
+      var correctCount = 0;
+      var wrongCount = 0;
+      var skipCount = 0;
+
+      activeQuestions.forEach(function (qObj) {
+        if (qObj.userChoice === null) {
+          skipCount++;
+        } else if (qObj.options[qObj.userChoice].isCorrect) {
+          correctCount++;
+        } else {
+          wrongCount++;
+        }
+      });
+
+      var total = activeQuestions.length;
+      var score10 = total > 0 ? ((correctCount / total) * 10).toFixed(2) : "0.00";
+
+      scoreText.textContent = score10 + " / 10 điểm (" + correctCount + "/" + total + " câu)";
+      statCorrect.textContent = "Đúng: " + correctCount;
+      statWrong.textContent = "Sai: " + wrongCount;
+      statSkip.textContent = "Chưa làm: " + skipCount;
+
+      resultCard.classList.add("show");
+      btnSubmit.classList.add("hidden");
+      btnScrollUnanswered.classList.add("hidden");
+
+      renderQuestions();
+      for (var j = 0; j < activeQuestions.length; j++) {
+        updateNavButton(j);
+      }
+      updateLegend();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Chuyển đến câu chưa làm đầu tiên
+    btnScrollUnanswered.addEventListener("click", function () {
+      for (var i = 0; i < activeQuestions.length; i++) {
+        if (activeQuestions[i].userChoice === null) {
+          var el = document.getElementById("q-card-" + i);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+      }
+      alert("Tuyệt vời! Bạn đã hoàn thành tất cả các câu hỏi.");
+    });
+
+    // Bộ lọc xem lại sau khi nộp
+    function setFilter(filterType) {
+      currentFilter = filterType;
+      var filterBtns = document.querySelectorAll(".filter-btn");
+      for (var i = 0; i < filterBtns.length; i++) {
+        filterBtns[i].classList.toggle("active", filterBtns[i].getAttribute("data-filter") === filterType);
+      }
+      renderQuestions();
+    }
+
+    var filterButtons = document.querySelectorAll(".filter-btn");
+    for (var fb = 0; fb < filterButtons.length; fb++) {
+      filterButtons[fb].addEventListener("click", function () {
+        setFilter(this.getAttribute("data-filter"));
+      });
+    }
+
+    // Nút làm lại bài
+    btnApplyRestart.addEventListener("click", initQuiz);
+    btnRestartSide.addEventListener("click", function () {
+      if (!isSubmitted) {
+        var ok = window.confirm("Bạn muốn làm lại bài từ đầu (sẽ xóa các lựa chọn hiện tại)?");
+        if (!ok) return;
+      }
+      initQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    topicSelect.addEventListener("change", initQuiz);
+
+    // Render phần Tự luận
+    var allEssaysVisible = false;
+    function renderEssays() {
+      essayContainer.innerHTML = "";
+      ESSAY_QUESTIONS.forEach(function (item) {
+        var card = document.createElement("div");
+        card.className = "essay-card";
+
+        var meta = document.createElement("div");
+        meta.className = "q-meta";
+        meta.innerHTML = '<span class="q-badge">Câu ' + item.id + ' • ' + item.tag + '</span>';
+        card.appendChild(meta);
+
+        var qDiv = document.createElement("div");
+        qDiv.className = "q-title";
+        qDiv.textContent = item.question;
+        card.appendChild(qDiv);
+
+        var textarea = document.createElement("textarea");
+        textarea.className = "essay-textarea";
+        textarea.placeholder = "Gõ nháp dàn ý câu trả lời của em tại đây để tự luyện tập...";
+        card.appendChild(textarea);
+
+        var toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "btn btn-outline";
+        toggleBtn.textContent = "Xem hướng dẫn trả lời";
+
+        var guideBox = document.createElement("div");
+        guideBox.className = "essay-guide";
+        var ulHtml = "<strong>Hướng dẫn trả lời:</strong><ul>";
+        item.guide.forEach(function (line) {
+          ulHtml += "<li>" + line + "</li>";
+        });
+        ulHtml += "</ul>";
+        guideBox.innerHTML = ulHtml;
+
+        toggleBtn.addEventListener("click", function () {
+          var showing = guideBox.classList.toggle("show");
+          toggleBtn.textContent = showing ? "Ẩn hướng dẫn trả lời" : "Xem hướng dẫn trả lời";
+        });
+
+        card.appendChild(toggleBtn);
+        card.appendChild(guideBox);
+        essayContainer.appendChild(card);
+      });
+    }
+
+    btnToggleAllEssays.addEventListener("click", function () {
+      allEssaysVisible = !allEssaysVisible;
+      var guides = essayContainer.querySelectorAll(".essay-guide");
+      var btns = essayContainer.querySelectorAll(".essay-card .btn");
+      for (var i = 0; i < guides.length; i++) {
+        guides[i].classList.toggle("show", allEssaysVisible);
+        if (btns[i]) {
+          btns[i].textContent = allEssaysVisible ? "Ẩn hướng dẫn trả lời" : "Xem hướng dẫn trả lời";
+        }
+      }
+      btnToggleAllEssays.textContent = allEssaysVisible ? "Ẩn tất cả hướng dẫn" : "Hiện tất cả hướng dẫn";
+    });
+
+    // Khởi chạy ban đầu
+    initQuiz();
+    renderEssays();
+  </script>
+</body>
+</html>

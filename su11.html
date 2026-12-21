@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Cuối HK I - Lịch sử 11 (2026 - 2027)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #b91c1c;
+      --primary-soft: #fef2f2;
+      --primary-dark: #991b1b;
+      --blue: #2563eb;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 50px;
+    }
+    .header {
+      background: linear-gradient(135deg, #7f1d1d, #b91c1c);
+      color: #fff;
+      padding: 18px 16px;
+    }
+    .header-inner { max-width: 1220px; margin: 0 auto; }
+    .header h1 { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+    .header p { font-size: 0.88rem; opacity: 0.92; }
+    .container { max-width: 1220px; margin: 16px auto 0; padding: 0 16px; }
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+    .checkbox-label input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+    select.part-select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fff;
+      max-width: 100%;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger-outline { background: #fff; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-danger-outline:hover { background: var(--danger-soft); }
+
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 305px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+      .sidebar { order: -1; position: static !important; }
+    }
+    .sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 16px;
+    }
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .timer-badge {
+      font-variant-numeric: tabular-nums;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .progress-info {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .progress-bar-bg {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .progress-bar-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.2s; }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 350px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+    .nav-item {
+      height: 34px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 7px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-item.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .nav-item.partial { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .nav-item.correct { background: var(--success); color: #fff; border-color: var(--success); }
+    .nav-item.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .nav-item.unanswered-after { background: var(--warning-soft); color: var(--warning); border-color: #fcd34d; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+    .dot-empty { border: 1px solid var(--border); background: #fff; }
+    .dot-done { background: var(--primary); }
+    .dot-partial { background: #fee2e2; border: 1px solid #fca5a5; }
+    .dot-correct { background: var(--success); }
+    .dot-wrong { background: var(--danger); }
+    .sidebar-actions { display: flex; flex-direction: column; gap: 8px; }
+
+    .result-card {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+    .result-card.show { display: block; }
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .score-big { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .stats-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stat-pill { padding: 5px 11px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; }
+    .stat-correct { background: var(--success-soft); color: var(--success); }
+    .stat-wrong { background: var(--danger-soft); color: var(--danger); }
+    .stat-skip { background: var(--warning-soft); color: var(--warning); }
+    .part-breakdown { font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+    .questions-list { display: flex; flex-direction: column; gap: 15px; }
+    .section-divider {
+      background: #fee2e2;
+      color: #7f1d1d;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      border-left: 5px solid var(--primary);
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 18px;
+    }
+    .q-card.state-correct { border-left: 5px solid var(--success); }
+    .q-card.state-wrong { border-left: 5px solid var(--danger); }
+    .q-card.state-skip { border-left: 5px solid var(--warning); }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .q-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .q-status { font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+    .status-correct { background: var(--success-soft); color: var(--success); }
+    .status-wrong { background: var(--danger-soft); color: var(--danger); }
+    .status-skip { background: var(--warning-soft); color: var(--warning); }
+    .q-title { font-size: 0.98rem; font-weight: 600; margin-bottom: 10px; white-space: pre-line; }
+
+    .quote-box {
+      background: #f8fafc;
+      border-left: 4px solid #64748b;
+      padding: 11px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.93rem;
+      color: #1e293b;
+      margin-bottom: 13px;
+      white-space: pre-line;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 13px;
+      font-size: 0.9rem;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .data-table th { background: #f1f5f9; font-weight: 700; width: 115px; }
+
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .option-item:hover:not(.disabled) { border-color: var(--primary); background: #fffafa; }
+    .option-item.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .option-item.opt-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+    .option-item.opt-wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .option-item input { margin-top: 4px; accent-color: var(--primary); }
+    .option-item.disabled { cursor: default; }
+    .option-letter { font-weight: 700; min-width: 20px; }
+    .option-tag { margin-left: auto; font-size: 0.78rem; font-weight: 700; white-space: nowrap; padding-left: 8px; }
+
+    .tf-list { display: flex; flex-direction: column; gap: 9px; }
+    .tf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+    }
+    .tf-row.tf-ok { border-color: var(--success); background: var(--success-soft); }
+    .tf-row.tf-err { border-color: var(--danger); background: var(--danger-soft); }
+    .tf-text { flex: 1; font-size: 0.94rem; }
+    .tf-text strong { color: var(--primary); margin-right: 4px; }
+    .tf-btns { display: flex; gap: 6px; shrink: 0; }
+    .tf-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 58px;
+    }
+    .tf-btn.active-true { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .tf-btn.active-false { background: #475569; color: #fff; border-color: #475569; }
+    .tf-btn:disabled { cursor: default; opacity: 0.92; }
+    .tf-feedback { font-size: 0.8rem; font-weight: 700; margin-top: 4px; }
+    .tf-feedback.ok { color: var(--success); }
+    .tf-feedback.err { color: var(--danger); }
+    @media (max-width: 600px) {
+      .tf-row { flex-direction: column; align-items: stretch; }
+      .tf-btns { justify-content: flex-end; }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1>ÔN TẬP CUỐI HỌC KÌ I — LỊCH SỬ LỚP 11 (2026 - 2027)</h1>
+      <p>Trường THPT Lào Cai • 29 câu Trắc nghiệm nhiều lựa chọn (bỏ Câu 29) + 9 câu Đúng/Sai (37 ý nhận định)</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <select id="partSelect" class="part-select">
+          <option value="all">Tất cả Phần I &amp; II (38 câu)</option>
+          <option value="1">Phần I: Trắc nghiệm nhiều lựa chọn (29 câu)</option>
+          <option value="2">Phần II: Câu hỏi Đúng / Sai (9 câu - 37 ý)</option>
+        </select>
+        <label class="checkbox-label">
+          <input type="checkbox" id="shuffleQuestions" checked /> Đảo câu hỏi
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="shuffleOptions" checked /> Đảo đáp án / ý a, b, c, d...
+        </label>
+      </div>
+      <div class="toolbar-group">
+        <button class="btn btn-primary" id="btnApplyRestart" type="button">↻ Tạo đề mới / Làm lại</button>
+      </div>
+    </div>
+
+    <div id="resultCard" class="result-card">
+      <div class="result-top">
+        <div>
+          <div style="font-size: 0.82rem; color: var(--muted); font-weight: 700;">KẾT QUẢ BÀI LÀM</div>
+          <div class="score-big" id="scoreText">0.00 / 10 điểm</div>
+        </div>
+        <div class="stats-row">
+          <span class="stat-pill stat-correct" id="statCorrect">Đúng hoàn toàn: 0</span>
+          <span class="stat-pill stat-wrong" id="statWrong">Có lỗi sai: 0</span>
+          <span class="stat-pill stat-skip" id="statSkip">Bỏ trống: 0</span>
+        </div>
+      </div>
+      <div class="part-breakdown" id="partBreakdown"></div>
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all" type="button">Tất cả</button>
+        <button class="filter-btn" data-filter="wrong" type="button">Chỉ xem câu sai / chưa trọn vẹn</button>
+        <button class="filter-btn" data-filter="correct" type="button">Chỉ xem câu đúng hoàn toàn</button>
+        <button class="filter-btn" data-filter="skip" type="button">Câu bỏ trống</button>
+      </div>
+    </div>
+
+    <div class="quiz-layout">
+      <div id="questionsContainer" class="questions-list"></div>
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <strong>Danh sách câu hỏi</strong>
+          <span class="timer-badge" id="timerDisplay">00:00</span>
+        </div>
+        <div class="progress-info">
+          <span id="answeredCountText">Đã làm: 0 / 38</span>
+          <span id="percentText">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="nav-grid" id="navGrid"></div>
+        <div class="legend" id="legendBox"></div>
+        <div class="sidebar-actions">
+          <button class="btn btn-success" id="btnSubmit" type="button">✔ Nộp bài &amp; Chấm điểm</button>
+          <button class="btn btn-outline" id="btnScrollUnanswered" type="button">↓ Đến câu chưa làm</button>
+          <button class="btn btn-danger-outline" id="btnRestartSide" type="button">↻ Làm lại bài</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      // PHẦN I: 29 câu (đã bỏ Câu 29 theo đề gốc) [nhãn, câu hỏi, chỉ số đáp án đúng (0..3), [4 phương án]]
+      var P1_RAW = [
+        ["I.1", "Trận quyết chiến chiến lược trong cuộc kháng chiến chống quân xâm lược Nam Hán năm 938 diễn ra tại", 0, [
+          "sông Bạch Đằng.", "sông Như Nguyệt.", "bến Đông Bộ Đầu.", "cửa ải Hàm Tử."
+        ]],
+        ["I.2", "Trận quyết chiến chiến lược trong cuộc kháng chiến chống quân xâm lược Tống thời Lý diễn ra tại", 1, [
+          "sông Bạch Đằng.", "sông Như Nguyệt.", "đồn Ngọc Hồi - Đống Đa.", "bến Đông Bộ Đầu."
+        ]],
+        ["I.3", "Lãnh đạo cuộc kháng chiến chống quân xâm lược Xiêm và Thanh cuối thế kỉ XVIII là", 3, [
+          "Ngô Quyền.", "Trần Hưng Đạo.", "Lê Lợi.", "Nguyễn Huệ - Quang Trung."
+        ]],
+        ["I.4", "Một trong những cuộc kháng chiến không thành công của dân tộc Việt Nam trước cách mạng tháng Tám năm 1945 là", 2, [
+          "kháng chiến chống quân Thanh thế kỉ XVIII",
+          "kháng chiến chống quân Tống thế kỉ XI",
+          "kháng chiến chống thực dân Pháp thế kỉ XIX",
+          "kháng chiến chống quân Nam Hán thế kỉ X"
+        ]],
+        ["I.5", "Lãnh đạo cuộc kháng chiến chống quân Tống xâm lược năm 1075-1077 là", 0, [
+          "Lý Thường Kiệt.", "Lê Hoàn.", "Ngô Quyền.", "Trần Quốc Tuấn."
+        ]],
+        ["I.6", "Nội dung nào sau đây lý giải không đúng về nhận định: “Với vị trí địa chiến lược quan trọng, trong nhiều thế kỉ, Việt Nam là quốc gia thường xuyên trở thành đối tượng nhòm nhó, can thiệp và xâm lược của các thế lực bên ngoài”?", 1, [
+          "Nằm trên tuyến đường giao thông, giao thương lâu đời và quan trọng giữa các nước lớn",
+          "Là trung tâm kinh tế - tài chính duy nhất của thế giới, nhiều nước lớn muốn giao thương",
+          "Là địa bàn tiền tiêu của Đông Nam Á từ phía bắc, cửa ngõ tiến vào bán đảo Trung Ấn",
+          "Liền kề Trung Quốc, án ngữ biển Đông, là cầu nối giữa Đông Nam Á lục địa với hải đảo"
+        ]],
+        ["I.7", "Những câu thơ sau của thượng tướng Trần Quang Khải gợi đến cuộc kháng chiến nào sau đây?\n\nChương Dương cướp giáo giặc\nHàm Tử bắt quân thù\nThái bình nên gắng sức\nNon nước ấy ngàn thu\n(Hồi giá về kinh)", 1, [
+          "Kháng chiến chống quân Nguyên 1258",
+          "Kháng chiến chống quân Nguyên 1285",
+          "Kháng chiến chống quân Nguyên 1287 – 1288",
+          "Kháng chiến chống quân Tống 1075 – 1077"
+        ]],
+        ["I.8", "Một trong những nghệ thuật quân sự tiêu biểu của cuộc kháng chiến chống Tống thời Lý (1075 – 1077) là", 3, [
+          "vườn không nhà trống", "Chớp thời cơ", "Đóng cọc trên sông, lợi dụng thủy triều", "Tiên phát chế nhân"
+        ]],
+        ["I.9", "Khởi nghĩa của Hai Bà Trưng (40 – 43) đã đánh bại quân xâm lược nào sau đây?", 0, [
+          "Nhà Hán.", "Nhà Tùy.", "Nhà Ngô.", "Nhà Lương."
+        ]],
+        ["I.10", "Thắng lợi của cuộc khởi nghĩa nào sau đây đã đưa đến sự thành lập vương triều Lê sơ?", 1, [
+          "Khởi nghĩa Lý Bí.", "Khởi nghĩa Lam Sơn.", "Khởi nghĩa Phùng Hưng.", "Khởi nghĩa Hai Bà Trưng."
+        ]],
+        ["I.11", "Nội dung nào dưới đây không phản ánh đúng ý nghĩa của phong trào Tây Sơn (1771 - 1789)?", 3, [
+          "Từ một cuộc khởi nghĩa địa phương đã phát triển thành phong trào dân tộc rộng lớn.",
+          "Lật đổ chính quyền phong kiến Nguyễn - Trịnh, xoá bỏ tình trạng chia cắt đất nước.",
+          "Đập tan các thế lực ngoại xâm hùng mạnh, bảo vệ vững chắc nền độc lập dân tộc.",
+          "Đập tan âm mưu thủ tiêu nền văn hoá Đại Việt, mở ra thời kì phát triển mới của đất nước."
+        ]],
+        ["I.12", "Khởi nghĩa Lam Sơn (1418 - 1427) nổ ra trong bối cảnh nào sau đây?", 2, [
+          "Nhà Hồ tiến hành cải cách đất nước thành công.",
+          "Nhà Trần khủng hoảng, suy yếu trầm trọng.",
+          "Nhà Minh thi hành chính sách cai trị hà khắc.",
+          "Nhà Minh lâm vào khủng hoảng, suy yếu."
+        ]],
+        ["I.13", "Trận quyết chiến chiến lược trong cuộc kháng chiến chống quân xâm lược Thanh năm 1789 diễn ra tại", 2, [
+          "sông Bạch Đằng.", "sông Như Nguyệt.", "đồn Ngọc Hồi - Đống Đa.", "cửa ải Chi Lăng."
+        ]],
+        ["I.14", "Lãnh đạo cuộc kháng chiến chống quân Nam Hán xâm lược năm 938 là", 0, [
+          "Ngô Quyền.", "Trần Hưng Đạo.", "Lê Lợi.", "Quang Trung - Nguyễn Huệ."
+        ]],
+        ["I.15", "Dòng sông nào sau đây ba lần ghi danh quân dân Việt Nam chiến thắng quân xâm lược?", 1, [
+          "Sông Đà", "Sông Bạch Đằng", "Sông Hồng", "Sông Mê – công"
+        ]],
+        ["I.16", "Một trong những cuộc kháng chiến không thành công của dân tộc Việt Nam trước cách mạng tháng Tám năm 1945 là", 2, [
+          "kháng chiến chống quân Thanh thế kỉ XVIII",
+          "kháng chiến chống quân Tống thế kỉ XI",
+          "kháng chiến chống quân Minh thế kỉ XV",
+          "kháng chiến chống quân Nam Hán thế kỉ X"
+        ]],
+        ["I.17", "Lãnh đạo cuộc kháng chiến chống quân Tống xâm lược năm 981 là", 1, [
+          "Lý Thường Kiệt.", "Lê Hoàn.", "Ngô Quyền.", "Trần Quốc Tuấn."
+        ]],
+        ["I.18", "Chiến tranh bảo vệ Tổ quốc có vai trò quan trọng", 2, [
+          "trong việc hình thành và nâng cao lòng tự hào dân tộc.",
+          "trong việc hình thành và phát triển truyền thống yêu nước.",
+          "đối với sự sinh tồn và phát triển của quốc gia, dân tộc.",
+          "khơi dậy và củng cố tinh thần đoàn kết, lòng tự hào dân tộc."
+        ]],
+        ["I.19", "“Tiền Ngô vương có thể lấy quân mới họp của nước Việt ta mà đánh tan được trăm vạn quân của Lưu Hoằng Tháo, mở nước xưng vương, làm cho người phương Bắc không dám lại sang nữa. Có thể nói là một lần nổi giận mà yên được dân, mưu giỏi mà đánh cũng giỏi vậy. Tuy chỉ xưng vương, chưa lên ngôi đế, đổi niên hiệu nhưng chính thống của nước Việt ta, ngõ hầu đã nối lại được”\n(Ngô Sĩ Liên, Đại Việt sử kí toàn thư, tập 1. NXB Khoa học xã hội, Hà Nội, 1998, tr. 204, 205)\nĐoạn thông tin trên nhắc đến ý nghĩa lịch sử của cuộc kháng chiến nào sau đây?", 3, [
+          "Kháng chiến chống quân Thanh 1789",
+          "Kháng chiến chống quân Nguyên 1258",
+          "Kháng chiến chống quân Xiêm 1785",
+          "Kháng chiến chống quân Nam Hán 938"
+        ]],
+        ["I.20", "Một trong những nghệ thuật quân sự tiêu biểu của cuộc kháng chiến chống quân Nam Hán (938) là", 3, [
+          "Tiên phát chế nhân.", "Hành quân thần tốc.", "Vườn không nhà trống.", "Lợi dụng thủy triều."
+        ]],
+        ["I.21", "Cuộc khởi nghĩa đầu tiên của nhân dân Âu Lạc chống lại ách đô hộ của phong kiến phương Bắc là", 2, [
+          "khởi nghĩa Bà Triệu.", "khởi nghĩa Lý Bí.", "khởi nghĩa Hai Bà Trưng.", "khởi nghĩa Phùng Hưng."
+        ]],
+        ["I.22", "Năm 1407, sau khi cuộc kháng chiến của nhà Hồ thất bại, nước ta rơi vào ách thống trị của triều đại phong kiến Trung Quốc nào sau đây?", 2, [
+          "Nhà Hán.", "Nhà Đường.", "Nhà Minh.", "Nhà Tống."
+        ]],
+        ["I.23", "Một trong những đóng góp to lớn của phong trào Tây Sơn (1771-1802) đối với lịch sử dân tộc Việt Nam là", 2, [
+          "lật đổ ách đô hộ tàn bạo của nhà Minh ở Việt Nam.",
+          "thống nhất hoàn toàn đất nước về mặt nhà nước.",
+          "đánh tan quân xâm lược, bảo vệ nền độc lập dân tộc.",
+          "ngăn chặn được nguy cơ Pháp xâm lược Việt Nam."
+        ]],
+        ["I.24", "Các cuộc khởi nghĩa của nhân dân ta thời kì Bắc thuộc đều diễn ra trong bối cảnh lịch sử nào sau đây?", 1, [
+          "Chính quyền phương Bắc suy yếu.",
+          "Đất nước bị mất độc lập, tự chủ.",
+          "Lực lượng vũ trang của ta lớn mạnh.",
+          "Nhân dân Việt Nam đã bị đồng hóa."
+        ]],
+        ["I.25", "Thắng lợi của cuộc khởi nghĩa nào sau đây đã đưa đến sự thành lập vương triều Lê sơ?", 1, [
+          "Khởi nghĩa Lý Bí.", "Khởi nghĩa Lam Sơn.", "Khởi nghĩa Phùng Hưng.", "Khởi nghĩa Hai Bà Trưng."
+        ]],
+        ["I.25b", "Lãnh đạo cuộc khởi nghĩa Lam Sơn là", 1, [
+          "Nguyễn Trãi.", "Lê Lợi.", "Lê Lai.", "Đinh Liệt."
+        ]],
+        ["I.27", "Nội dung nào sau đây không phải là bài học lịch sử của các cuộc khởi nghĩa và chiến tranh giải phóng dân tộc của nhân dân ta (từ thế kỉ III TCN đến cuối thế kỉ XIX)?", 3, [
+          "Xây dựng lực lượng chống giặc ngoại xâm.",
+          "Xây dựng khối đại đoàn kết toàn dân.",
+          "Nghệ thuật quân sự đánh giặc giữ nước.",
+          "Nâng cao năng lực lãnh đạo của Đảng."
+        ]],
+        ["I.28", "Một trong những đặc điểm nổi bật của khởi nghĩa Lam Sơn là", 0, [
+          "kết hợp giữa hoạt động quân sự, chính trị, ngoại giao chống lại kẻ thù",
+          "từ khởi nghĩa nông dân phát triển thành chiến tranh giải phóng dân tộc",
+          "kết hợp giải phóng dân tộc với xóa bỏ tình trạng chia cắt đất nước",
+          "bùng nổ trong bối cảnh ta đã xây dựng được lực lượng lớn mạnh"
+        ]],
+        ["I.30", "Nguyên nhân sâu xa bùng nổ các cuộc đấu tranh của nhân dân Việt Nam thời Bắc thuộc là", 2, [
+          "nhân dân Việt Nam đã thiết lập được chính quyền vững mạnh.",
+          "chính quyền đô hộ của phương Bắc khủng hoảng, tổ chức lỏng lẻo.",
+          "do ách cai trị, bóc lột nặng nề của chính quyền đô hộ phương Bắc.",
+          "do mâu thuẫn của các thủ lĩnh người Việt với chính quyền đô hộ."
+        ]]
+      ];
+
+      // PHẦN II: 9 câu Đúng / Sai [nhãn, câu dẫn, tư liệu (chuỗi hoặc bảng), [[ý, true/false], ...]]
+      var P2_RAW = [
+        {
+          label: "II.1",
+          lead: "Đọc đoạn trích sau đây trong bài thơ “Bình Ngô đại cáo” (Nguyễn Trãi):",
+          quote: "“Ninh Kiều máu chảy thành sông, hôi tanh muôn dặm\nTốt Động thây phơi đầy nội, thối để nghìn thu\nTâm phúc giặc, Trần Hiệp phải bêu đầu\nSâu mọt dân, Lý Lượng cũng bỏ mạng\nVương Thông gỡ rối mà lửa lại càng bừng\nMã Anh cứu nguy mà giận càng thêm dữ”",
+          stmts: [
+            ["Đoạn thơ trên phản ánh về cuộc kháng chiến chống quân xâm lược Tống của vương triều Lý", false],
+            ["Chiến thắng quân sự nổi bật được nhắc đến trong đoạn thơ trên là chiến thắng Tốt Động – Chúc Động", true],
+            ["Vương Thông, Mã Anh là những vị tướng chỉ huy tài giỏi của quân ta trong khởi nghĩa Lam Sơn", false],
+            ["Bình Ngô đại cáo được coi là bản tuyên ngôn độc lập thứ hai của nước ta sau “Nam quốc sơn hà”", true]
+          ]
+        },
+        {
+          label: "II.2",
+          lead: "Đọc đoạn tư liệu sau:",
+          quote: "“Cuộc khởi nghĩa Tây Sơn là cuộc nông dân khởi nghĩa duy nhất trong thời phong kiến Việt Nam đã đánh bại kẻ thù trong và ngoài nước (…). Phong trào đã lật đổ nền thống trị của các tập đoàn phong kiến phản động, kết thúc tình trạng phân chia đất nước kéo dài trên hai thế kỉ, đánh tan quân xâm lược Xiêm và Thanh, đặt cơ sở cho công cuộc khôi phục quốc gia thống nhất sau này”.\n(Phan Huy Lê, Tìm hiểu thêm về phong trào nông dân Tây Sơn, NXB Giáo dục, Hà Nội, 961, tr.37)",
+          stmts: [
+            ["Đoạn trích phản ánh đóng góp của phong trào Tây Sơn đối với lịch sử dân tộc thế kỉ XVIII", true],
+            ["Khởi nghĩa Tây Sơn là cuộc khởi nghĩa nông dân duy nhất trong lịch sử phong kiến Việt Nam", false],
+            ["Một trong những công lao to lớn của phong trào Tây Sơn là lật đổ các tập đoàn phong kiến phản động, thống nhất hoàn toàn quốc gia", false],
+            ["Khởi nghĩa Tây Sơn đã đánh tan quân xâm lược đến từ phương Tây, bảo vệ vững chắc độc lập dân tộc.", false]
+          ]
+        },
+        {
+          label: "II.3",
+          lead: "Đọc đoạn tư liệu sau đây:",
+          quote: "“Khi nước triều lên, Quyền sai người đem thuyền nhẹ ra khiêu chiến, giả thua chạy để dụ địch đuổi theo. Hoằng Tháo quả nhiên tiến quân vào. Khi binh thuyền đã vào trong vùng cắm cọc, nước triều rút, cọc nhô lên Quyền bèn tiến quân ra đánh, ai nấy đều liều chết chiến đấu. Quân Hoằng Tháo không kịp sửa thuyền mà nước triều rút rất gấp, thuyền đều mắc vào cọc mà lật úp, rối loạn tan vỡ”.\n(Ngô Sĩ Liên và các sử thần triều Hậu Lê, Đại Việt sử kí toàn thư, Tập 1, NXB Khoa học xã hội, Hà Nội, 1998, tr.203)",
+          stmts: [
+            ["Đoạn trích cung cấp thông tin về diễn biến của cuộc kháng chiến chống quân Nam Hán do Ngô Quyền lãnh đạo", true],
+            ["Các cuộc kháng chiến chống ngoại xâm trong lịch sử dân tộc chỉ được tái hiện qua tác phẩm Đại Việt sử kí toàn thư", false],
+            ["Hoằng Tháo đã phối hợp chặt chẽ với Ngô Quyền về thủy binh trong cuộc kháng chiến chống quân xâm lược bên ngoài", false],
+            ["Kế sách cắm cọc dưới lòng sông, lợi dụng thủy triều được nhắc đến trong đoạn trích là kế sách đánh giặc độc đáo, chưa từng có ở giai đoạn trước và sau đó trong lịch sử chống ngoại xâm của dân tộc", false]
+          ]
+        },
+        {
+          label: "II.4",
+          lead: "Đọc đoạn tư liệu sau đây:",
+          quote: "“Trong kháng chiến chống ngoại xâm, nhất là đối với một kẻ thù hung bạo và có tiềm lực mạnh, tổ tiên chúng ta còn phải chú ý đặc biệt đến việc củng cố nội bộ lãnh thổ. Phải xây dựng đường sá, cầu cống, vét sông, khơi nguồn thường xuyên để có thể nhanh chóng chuyển quân rút lui chiến lược hay tổng phản công nhanh chóng,…”\n(Trương Hữu Quýnh, “Tác dụng của kháng chiến chống ngoại xâm đối với sự hình thành của dân tộc Việt Nam”, Tạp chí Nghiên cứu Lịch sử, số 5, 1981, tr.23)",
+          stmts: [
+            ["Đoạn trích cung cấp thông tin về ý nghĩa của chiến tranh bảo vệ Tổ quốc trong việc hình thành nên truyền thống dân tộc", false],
+            ["kháng chiến chống ngoại xâm có tác động lớn đến chính sách quản lý đất nước của các vương triều trong lịch sử", true],
+            ["Việc xây dựng đường sá, cầu cống, vét sông, khơi nguồn của tổ tiên ta chỉ nhằm mục đích phục vụ cho kháng chiến", false],
+            ["Củng cố nội bộ lãnh thổ là chính sách quan trọng của cha ông ta khi luôn phải đối phó với kẻ thù xâm lược hùng mạnh.", true]
+          ]
+        },
+        {
+          label: "II.5",
+          lead: "Đọc đoạn trích sau đây trong bài thơ “Bình Ngô đại cáo” (Nguyễn Trãi):",
+          quote: "“Nhân dân bốn cõi một nhà, dựng cần trúc ngọn cờ phấp phới\nTướng sĩ một lòng phụ tử, hòa nước sông chén rượu ngọt ngào\nThế trận xuất kì, lấy yếu chống mạnh\nDùng quân mai phục, lấy ít địch nhiều.\nTrọn hay:\nĐem đại nghĩa để thắng hung tàn,\nLấy chí nhân để thay cường bạo.\n…\nChẳng đánh mà người chịu khuất, ta đây mưu phạt tâm công”",
+          stmts: [
+            ["Đoạn thơ trên là sự tổng kết về những nghệ thuật quân sự tài tình trong khởi nghĩa Lam Sơn", true],
+            ["Một trong những nghệ thuật quân sự được nhắc đến trong đoạn thơ trên là nghệ thuật tiến hành chiến tranh nhân dân", true],
+            ["“Tướng sĩ một lòng phụ tử” được nhắc đến trong đoạn thơ trên chính là một biểu hiện của nghệ thuật chiến tranh nhân dân", false],
+            ["“lấy yếu chống mạnh”, “lấy ít địch nhiều” được nhắc đến trong đoạn thơ trên không phải là một nghệ thuật quân sự đánh giặc", false]
+          ]
+        },
+        {
+          label: "II.6",
+          lead: "Đọc đoạn tư liệu sau:",
+          quote: "“Vào sáng ngày mồng 5 Tết, tiếng súng nổ liên hồi ở mạn tây nam làm Tôn Sĩ Nghị tỉnh giấc. Đồn Ngọc Hồi đã bị tấn công. Đang lo lắng hướng về phía đó đợi tin, Tôn Sĩ Nghị bỗng thấy lửa rực cháy ở phía Đống Đa và tiếng quân ta hò reo ngày càng gần. Y hốt hoảng, không còn biết xử trí sao nữa, đành nhảy lên “ngựa không kịp đóng yên, người không kịp mặc áo giáp” cùng một số tùy tùng chạy qua cầu phao, vượt sông Hồng lên mạn bắc. Quân sĩ thấy tướng đã chạy, bèn hùa nhau chạy theo chen chúc vượt qua cầu”.\n(Trương Hữu Quýnh, Đinh Xuân Lâm, Lê Mậu Hãn, Đại cương lịch sử Việt Nam toàn tập, NXB Giáo dục, Hà Nội, 2008, tr. 422 – 423)",
+          stmts: [
+            ["Đoạn trích là diễn biến về cuộc kháng chiến chống quân Xiêm.", false],
+            ["Thắng lợi quân sự được nhắc đến trong đoạn trích diễn ra ở Ngọc Hồi, Đống Đa", true],
+            ["Tôn Sĩ Nghị là vị tướng chỉ huy của quân ta trong cuộc kháng chiến chống quân Thanh", false],
+            ["Đoạn trích chủ yếu nhằm phản ánh tinh thần đoàn kết của quân ta trong các trận quyết chiến chiến lược với kẻ thù", false]
+          ]
+        },
+        {
+          label: "II.7",
+          lead: "Đọc đoạn tư liệu sau đây:",
+          quote: "“Năm 1075, trước những hành động chuẩn bị xâm lược Đại Việt của nhà Tống, nhà Lý thực hiện kế sách “tiên phát chế nhân”, bất ngờ tấn công vào vùng tập kết của quân địch ở Quảng Đông và Quảng Tây (Trung Quốc), sau đó nhanh chóng rút quân về nước, chuẩn bị kháng chiến. Năm 1076, quân Tống tiến vào Đại Việt nhưng bị chặn lại ở phòng tuyến sông Như Nguyệt (Bắc Ninh ngày nay). Năm 1077, Lý Thường Kiệt bất ngờ cho quân vượt sông, tấn công vào doanh trại địch. Quân Tống thiệt hại nặng.”",
+          stmts: [
+            ["Đoạn trích cung cấp thông tin về ý nghĩa lịch sử, nguyên nhân thắng lợi của cuộc kháng chiến chống Tống.", false],
+            ["Cuộc kháng chiến được nhắc đến trong đoạn trích diễn ra vào cuối thế kỉ X, do Lý Thường Kiệt lãnh đạo", false],
+            ["Một trong những mục đích của kế sách “tiên phát chế nhân” là nhằm kéo dài thời gian chuẩn bị cho cuộc kháng chiến của ta", true],
+            ["Trận quyết chiến chiến lược của cuộc kháng chiến diễn ra tại sông Như Nguyệt, phía bắc kinh thành Thăng Long", true]
+          ]
+        },
+        {
+          label: "II.8",
+          lead: "Đọc đoạn tư liệu sau đây:",
+          quote: "“Lịch sử chống ngoại xâm vừa thử thách, vừa tôi luyện dân tộc ta. Những cuộc chiến tranh yêu nước đã tạo nên cho dân tộc ta một bản lĩnh kiên cường, một sức sống bền bỉ, mãnh liệt, đã hun đúc nên nhiều truyền thống tốt đẹp, tiêu biểu là: lòng yêu nước tha thiết, ý chí độc lập tự chủ mạnh mẽ, tinh thần đoàn kết keo sơn, chí quật cường bất khuất, trí thông minh sáng tạo,…”\n(Theo Phan Huy Lê,…, Một số trận quyết chiến chiến lược trong lịch sử dân tộc, NXB Hồng Đức, 2019, tr.15)",
+          stmts: [
+            ["Đoạn trích cho thấy tác động của chiến tranh bảo vệ Tổ quốc đối với dân tộc.", true],
+            ["Các truyền thống tốt đẹp, tiêu biểu của dân tộc Việt Nam chỉ có thể được hình thành qua các cuộc kháng chiến chống ngoại xâm.", false],
+            ["Tinh thần đoàn kết là truyền thống tiêu biểu của dân tộc Việt Nam được hun đúc nên từ lịch sử chống ngoại xâm.", true],
+            ["Đoạn trích phản ánh các nội dung khác nhau của khái niệm “truyền thống dân tộc”.", false]
+          ]
+        },
+        {
+          label: "II.9",
+          lead: "Cho bảng dữ kiện về diễn biến chính của khởi nghĩa Lam Sơn như sau:",
+          table: [
+            ["1418 - 1423", "Năm 1418, Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn (Thanh Hóa). Quân Minh liên tục tổ chức tấn công, bao vây căn cứ Lam Sơn. Nghĩa quân ba lần phải rút lên núi Chí Linh, chịu nhiều tổn thất"],
+            ["1424 - 1426", "Năm 1424, nghĩa quân chuyển vào Nghệ An, dựa vào đó quay ra đánh lấy Đông Đô. Nghĩa quân nhanh chóng giải phóng Nghệ An, Thanh Hóa rồi tấn công ra Bắc"],
+            ["1426 - 1427", "Năm 1426, nghĩa quân đánh tan trên 5 vạn quân Minh trong trận Tốt Động – Chúc Động. Năm 1427, nghĩa quân đánh tan 15 vạn viện binh trong trận Chi Lăng – Xương Giang. Vương Thông ở thành Đông Quan chấp nhận nghị hòa, rút quân về nước"]
+          ],
+          stmts: [
+            ["Khởi nghĩa Lam Sơn do Lê Lợi lãnh đạo bùng nổ vào cuối thế kỉ XV", false],
+            ["Núi Chí Linh là nơi Lê Lợi chọn làm căn cứ lâu dài cho cuộc khởi nghĩa.", false],
+            ["Tại trận Chi Lăng - Xương Giang, nghĩa quân Lam Sơn đã đánh tan đội quân cứu viện của nhà Minh.", true],
+            ["Từ khi chuyển quân vào Nghệ An năm 1424, nghĩa quân đã mở rộng được nhiều vùng giải phóng", true],
+            ["Cuộc khởi nghĩa Lam Sơn chỉ chủ động giảng hoà, không tấn công quân địch.", false]
+          ]
+        }
+      ];
+
+      var LETTERS = ["A", "B", "C", "D"];
+      var TF_LETTERS = ["a", "b", "c", "d", "e"];
+      var activeQuestions = [];
+      var isSubmitted = false;
+      var currentFilter = "all";
+      var timerSeconds = 0;
+      var timerInterval = null;
+
+      var partSelect = document.getElementById("partSelect");
+      var shuffleQuestionsChk = document.getElementById("shuffleQuestions");
+      var shuffleOptionsChk = document.getElementById("shuffleOptions");
+      var btnApplyRestart = document.getElementById("btnApplyRestart");
+      var btnRestartSide = document.getElementById("btnRestartSide");
+      var btnSubmit = document.getElementById("btnSubmit");
+      var btnScrollUnanswered = document.getElementById("btnScrollUnanswered");
+      var questionsContainer = document.getElementById("questionsContainer");
+      var navGrid = document.getElementById("navGrid");
+      var legendBox = document.getElementById("legendBox");
+      var answeredCountText = document.getElementById("answeredCountText");
+      var percentText = document.getElementById("percentText");
+      var progressBar = document.getElementById("progressBar");
+      var timerDisplay = document.getElementById("timerDisplay");
+      var resultCard = document.getElementById("resultCard");
+      var scoreText = document.getElementById("scoreText");
+      var statCorrect = document.getElementById("statCorrect");
+      var statWrong = document.getElementById("statWrong");
+      var statSkip = document.getElementById("statSkip");
+      var partBreakdown = document.getElementById("partBreakdown");
+
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function startTimer() {
+        if (timerInterval !== null) clearInterval(timerInterval);
+        timerSeconds = 0;
+        updateTimerUI();
+        timerInterval = setInterval(function () {
+          timerSeconds++;
+          updateTimerUI();
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval !== null) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function updateTimerUI() {
+        var m = Math.floor(timerSeconds / 60);
+        var s = timerSeconds % 60;
+        timerDisplay.textContent = (m < 10 ? "0" + m : "" + m) + ":" + (s < 10 ? "0" + s : "" + s);
+      }
+
+      function initQuiz() {
+        isSubmitted = false;
+        currentFilter = "all";
+        resultCard.classList.remove("show");
+        btnSubmit.classList.remove("hidden");
+        btnScrollUnanswered.classList.remove("hidden");
+
+        var fBtns = document.querySelectorAll(".filter-btn");
+        for (var i = 0; i < fBtns.length; i++) {
+          fBtns[i].classList.toggle("active", fBtns[i].getAttribute("data-filter") === "all");
+        }
+
+        var part = partSelect.value;
+        var doShuffleQ = shuffleQuestionsChk.checked;
+        var doShuffleOpt = shuffleOptionsChk.checked;
+        activeQuestions = [];
+
+        if (part === "all" || part === "1") {
+          var list1 = P1_RAW.slice();
+          if (doShuffleQ) list1 = shuffleArray(list1);
+          list1.forEach(function (item) {
+            var opts = item[3].map(function (txt, idx) {
+              return { text: txt, ok: idx === item[2] };
+            });
+            if (doShuffleOpt) opts = shuffleArray(opts);
+            activeQuestions.push({
+              part: 1,
+              origLabel: item[0],
+              q: item[1],
+              options: opts,
+              userChoice: null
+            });
+          });
+        }
+
+        if (part === "all" || part === "2") {
+          var list2 = P2_RAW.slice();
+          if (doShuffleQ) list2 = shuffleArray(list2);
+          list2.forEach(function (item) {
+            var stmts = item.stmts.map(function (pair) {
+              return { text: pair[0], isTrue: pair[1], userVal: null };
+            });
+            if (doShuffleOpt) stmts = shuffleArray(stmts);
+            activeQuestions.push({
+              part: 2,
+              origLabel: item.label,
+              q: item.lead,
+              quote: item.quote || null,
+              table: item.table || null,
+              statements: stmts
+            });
+          });
+        }
+
+        activeQuestions.forEach(function (qObj, idx) {
+          qObj.idx = idx;
+          qObj.displayNum = idx + 1;
+        });
+
+        renderQuestions();
+        renderNavGrid();
+        updateProgress();
+        updateLegend();
+        startTimer();
+      }
+
+      function isQuestionDone(qObj) {
+        if (qObj.part === 1) return qObj.userChoice !== null ? "full" : "none";
+        var totalStmts = qObj.statements.length;
+        var cnt = 0;
+        qObj.statements.forEach(function (s) { if (s.userVal !== null) cnt++; });
+        if (cnt === 0) return "none";
+        return cnt === totalStmts ? "full" : "partial";
+      }
+
+      function evaluateQuestion(qObj) {
+        if (qObj.part === 1) {
+          if (qObj.userChoice === null) return { status: "skip", score: 0, max: 1 };
+          var ok1 = qObj.options[qObj.userChoice].ok;
+          return { status: ok1 ? "correct" : "wrong", score: ok1 ? 1 : 0, max: 1 };
+        }
+        var totalStmts = qObj.statements.length;
+        var answered = 0, correct = 0;
+        qObj.statements.forEach(function (s) {
+          if (s.userVal !== null) {
+            answered++;
+            if (s.userVal === s.isTrue) correct++;
+          }
+        });
+        if (answered === 0) return { status: "skip", score: 0, max: 1, correctCount: 0, totalCount: totalStmts };
+        var ptsMap = totalStmts === 5 ? [0, 0.1, 0.25, 0.5, 0.75, 1.0] : [0, 0.1, 0.25, 0.5, 1.0];
+        return {
+          status: correct === totalStmts ? "correct" : "wrong",
+          score: ptsMap[correct],
+          max: 1,
+          correctCount: correct,
+          totalCount: totalStmts
+        };
+      }
+
+      function renderQuestions() {
+        questionsContainer.innerHTML = "";
+        var lastPart = 0;
+        var visibleCount = 0;
+
+        activeQuestions.forEach(function (qObj) {
+          if (qObj.part !== lastPart && currentFilter === "all") {
+            lastPart = qObj.part;
+            var div = document.createElement("div");
+            div.className = "section-divider";
+            div.textContent = qObj.part === 1
+              ? "PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN (29 câu — bỏ Câu 29)"
+              : "PHẦN II: CÂU HỎI ĐÚNG / SAI (9 câu — Câu 1–8 có 4 ý, Câu 9 có 5 ý)";
+            questionsContainer.appendChild(div);
+          }
+
+          var card = document.createElement("div");
+          card.className = "q-card";
+          card.id = "q-card-" + qObj.idx;
+
+          var ev = isSubmitted ? evaluateQuestion(qObj) : null;
+          var visible = true;
+          var statusHtml = "";
+
+          if (isSubmitted) {
+            if (ev.status === "skip") {
+              card.classList.add("state-skip");
+              statusHtml = '<span class="q-status status-skip">Chưa trả lời</span>';
+              if (currentFilter !== "all" && currentFilter !== "skip") visible = false;
+            } else if (ev.status === "correct") {
+              card.classList.add("state-correct");
+              statusHtml = qObj.part === 2
+                ? '<span class="q-status status-correct">✓ Đúng ' + ev.totalCount + '/' + ev.totalCount + ' ý (+1.0)</span>'
+                : '<span class="q-status status-correct">✓ Đúng</span>';
+              if (currentFilter !== "all" && currentFilter !== "correct") visible = false;
+            } else {
+              card.classList.add("state-wrong");
+              statusHtml = qObj.part === 2
+                ? '<span class="q-status status-wrong">Đúng ' + ev.correctCount + '/' + ev.totalCount + ' ý (+' + ev.score + ')</span>'
+                : '<span class="q-status status-wrong">✗ Sai</span>';
+              if (currentFilter !== "all" && currentFilter !== "wrong") visible = false;
+            }
+          }
+
+          if (!visible) card.classList.add("hidden");
+          else visibleCount++;
+
+          var meta = document.createElement("div");
+          meta.className = "q-meta";
+          var partTag = qObj.part === 1 ? "Phần I" : "Phần II (Đ/S)";
+          meta.innerHTML = '<span class="q-badge">Câu ' + qObj.displayNum + ' (Gốc: ' + qObj.origLabel + ') • ' + partTag + '</span>' + statusHtml;
+          card.appendChild(meta);
+
+          var title = document.createElement("div");
+          title.className = "q-title";
+          title.textContent = qObj.q;
+          card.appendChild(title);
+
+          if (qObj.quote) {
+            var qBox = document.createElement("div");
+            qBox.className = "quote-box";
+            qBox.textContent = qObj.quote;
+            card.appendChild(qBox);
+          }
+
+          if (qObj.table) {
+            var tbl = document.createElement("table");
+            tbl.className = "data-table";
+            var tblHtml = "<thead><tr><th>Giai đoạn</th><th>Diễn biến chính</th></tr></thead><tbody>";
+            qObj.table.forEach(function (row) {
+              tblHtml += "<tr><th>" + row[0] + "</th><td>" + row[1] + "</td></tr>";
+            });
+            tblHtml += "</tbody>";
+            tbl.innerHTML = tblHtml;
+            card.appendChild(tbl);
+          }
+
+          if (qObj.part === 1) {
+            var optsList = document.createElement("div");
+            optsList.className = "options-list";
+            qObj.options.forEach(function (opt, oIdx) {
+              var label = document.createElement("label");
+              label.className = "option-item";
+              if (isSubmitted) label.classList.add("disabled");
+              var isPicked = qObj.userChoice === oIdx;
+              if (!isSubmitted && isPicked) label.classList.add("selected");
+
+              var tagText = "";
+              if (isSubmitted) {
+                if (opt.ok) {
+                  label.classList.add("opt-correct");
+                  tagText = isPicked ? "✓ Bạn chọn đúng" : "✓ Đáp án đúng";
+                } else if (isPicked && !opt.ok) {
+                  label.classList.add("opt-wrong");
+                  tagText = "✗ Bạn chọn";
+                }
+              }
+
+              var radio = document.createElement("input");
+              radio.type = "radio";
+              radio.name = "p1_" + qObj.idx;
+              radio.checked = isPicked;
+              radio.disabled = isSubmitted;
+              radio.addEventListener("change", function () {
+                if (isSubmitted) return;
+                qObj.userChoice = oIdx;
+                var sibs = optsList.querySelectorAll(".option-item");
+                for (var s = 0; s < sibs.length; s++) sibs[s].classList.remove("selected");
+                label.classList.add("selected");
+                updateNavButton(qObj.idx);
+                updateProgress();
+              });
+
+              var lSpan = document.createElement("span");
+              lSpan.className = "option-letter";
+              lSpan.textContent = LETTERS[oIdx] + ".";
+              var tSpan = document.createElement("span");
+              tSpan.textContent = opt.text;
+              label.appendChild(radio);
+              label.appendChild(lSpan);
+              label.appendChild(tSpan);
+              if (tagText) {
+                var tagSpan = document.createElement("span");
+                tagSpan.className = "option-tag";
+                tagSpan.textContent = tagText;
+                label.appendChild(tagSpan);
+              }
+              optsList.appendChild(label);
+            });
+            card.appendChild(optsList);
+          } else {
+            var tfList = document.createElement("div");
+            tfList.className = "tf-list";
+            qObj.statements.forEach(function (stmt, sIdx) {
+              var row = document.createElement("div");
+              row.className = "tf-row";
+              var textWrap = document.createElement("div");
+              textWrap.className = "tf-text";
+              var stLabel = document.createElement("strong");
+              stLabel.textContent = TF_LETTERS[sIdx] + ")";
+              textWrap.appendChild(stLabel);
+              textWrap.appendChild(document.createTextNode(" " + stmt.text));
+
+              if (isSubmitted) {
+                var fb = document.createElement("div");
+                var stmtRight = stmt.userVal === stmt.isTrue;
+                if (stmt.userVal === null) {
+                  row.classList.add("tf-err");
+                  fb.className = "tf-feedback err";
+                  fb.textContent = "Chưa chọn (Đáp án: " + (stmt.isTrue ? "Đúng" : "Sai") + ")";
+                } else if (stmtRight) {
+                  row.classList.add("tf-ok");
+                  fb.className = "tf-feedback ok";
+                  fb.textContent = "✓ Chính xác (" + (stmt.isTrue ? "Đúng" : "Sai") + ")";
+                } else {
+                  row.classList.add("tf-err");
+                  fb.className = "tf-feedback err";
+                  fb.textContent = "✗ Sai (Đáp án: " + (stmt.isTrue ? "Đúng" : "Sai") + ")";
+                }
+                textWrap.appendChild(fb);
+              }
+
+              var btns = document.createElement("div");
+              btns.className = "tf-btns";
+              var btnT = document.createElement("button");
+              btnT.type = "button";
+              btnT.className = "tf-btn" + (stmt.userVal === true ? " active-true" : "");
+              btnT.textContent = "Đúng";
+              btnT.disabled = isSubmitted;
+
+              var btnF = document.createElement("button");
+              btnF.type = "button";
+              btnF.className = "tf-btn" + (stmt.userVal === false ? " active-false" : "");
+              btnF.textContent = "Sai";
+              btnF.disabled = isSubmitted;
+
+              btnT.addEventListener("click", function () {
+                if (isSubmitted) return;
+                stmt.userVal = true;
+                btnT.className = "tf-btn active-true";
+                btnF.className = "tf-btn";
+                updateNavButton(qObj.idx);
+                updateProgress();
+              });
+              btnF.addEventListener("click", function () {
+                if (isSubmitted) return;
+                stmt.userVal = false;
+                btnF.className = "tf-btn active-false";
+                btnT.className = "tf-btn";
+                updateNavButton(qObj.idx);
+                updateProgress();
+              });
+
+              btns.appendChild(btnT);
+              btns.appendChild(btnF);
+              row.appendChild(textWrap);
+              row.appendChild(btns);
+              tfList.appendChild(row);
+            });
+            card.appendChild(tfList);
+          }
+
+          questionsContainer.appendChild(card);
+        });
+
+        if (visibleCount === 0) {
+          var empty = document.createElement("div");
+          empty.className = "q-card";
+          empty.style.textAlign = "center";
+          empty.style.color = "var(--muted)";
+          empty.textContent = "Không có câu hỏi nào thuộc mục đang lọc.";
+          questionsContainer.appendChild(empty);
+        }
+      }
+
+      function renderNavGrid() {
+        navGrid.innerHTML = "";
+        activeQuestions.forEach(function (qObj) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "nav-item";
+          btn.id = "nav-btn-" + qObj.idx;
+          btn.textContent = qObj.displayNum;
+          btn.addEventListener("click", function () {
+            var el = document.getElementById("q-card-" + qObj.idx);
+            if (el && el.classList.contains("hidden")) {
+              setFilter("all");
+              el = document.getElementById("q-card-" + qObj.idx);
+            }
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          navGrid.appendChild(btn);
+          updateNavButton(qObj.idx);
+        });
+      }
+
+      function updateNavButton(idx) {
+        var btn = document.getElementById("nav-btn-" + idx);
+        if (!btn) return;
+        var qObj = activeQuestions[idx];
+        btn.className = "nav-item";
+        if (!isSubmitted) {
+          var state = isQuestionDone(qObj);
+          if (state === "full") btn.classList.add("answered");
+          else if (state === "partial") btn.classList.add("partial");
+        } else {
+          var ev = evaluateQuestion(qObj);
+          if (ev.status === "skip") btn.classList.add("unanswered-after");
+          else if (ev.status === "correct") btn.classList.add("correct");
+          else btn.classList.add("wrong");
+        }
+      }
+
+      function updateProgress() {
+        var total = activeQuestions.length;
+        var done = 0;
+        activeQuestions.forEach(function (qObj) {
+          if (isQuestionDone(qObj) === "full") done++;
+        });
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        answeredCountText.textContent = "Đã làm: " + done + " / " + total;
+        percentText.textContent = pct + "%";
+        progressBar.style.width = pct + "%";
+      }
+
+      function updateLegend() {
+        legendBox.innerHTML = !isSubmitted
+          ? '<span><i class="dot dot-empty"></i> Chưa làm</span><span><i class="dot dot-partial"></i> Chưa đủ ý</span><span><i class="dot dot-done"></i> Đã làm</span>'
+          : '<span><i class="dot dot-correct"></i> Đúng hết</span><span><i class="dot dot-wrong"></i> Sai / thiếu</span><span><i class="dot" style="background:#fcd34d;"></i> Bỏ trống</span>';
+      }
+
+      function setFilter(type) {
+        currentFilter = type;
+        var btns = document.querySelectorAll(".filter-btn");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("active", btns[i].getAttribute("data-filter") === type);
+        }
+        renderQuestions();
+      }
+
+      btnSubmit.addEventListener("click", function () {
+        var notFull = 0;
+        activeQuestions.forEach(function (qObj) {
+          if (isQuestionDone(qObj) !== "full") notFull++;
+        });
+        if (notFull > 0) {
+          if (!window.confirm("Bạn còn " + notFull + " câu chưa hoàn thành đủ. Bạn vẫn muốn nộp bài chứ?")) return;
+        }
+
+        isSubmitted = true;
+        stopTimer();
+
+        var totalPts = 0, maxPts = 0;
+        var fullOk = 0, hasWrong = 0, skipped = 0;
+        var p1Ok = 0, p1Tot = 0;
+        var p2OkStmt = 0, p2TotStmt = 0;
+
+        activeQuestions.forEach(function (qObj) {
+          var ev = evaluateQuestion(qObj);
+          totalPts += ev.score;
+          maxPts += ev.max;
+          if (ev.status === "correct") fullOk++;
+          else if (ev.status === "wrong") hasWrong++;
+          else skipped++;
+
+          if (qObj.part === 1) {
+            p1Tot++;
+            if (ev.status === "correct") p1Ok++;
+          } else {
+            p2TotStmt += ev.totalCount;
+            p2OkStmt += ev.correctCount;
+          }
+        });
+
+        var score10 = maxPts > 0 ? ((totalPts / maxPts) * 10).toFixed(2) : "0.00";
+        scoreText.textContent = score10 + " / 10 điểm (" + totalPts.toFixed(2) + "/" + maxPts + " đ quy ước)";
+        statCorrect.textContent = "Đúng hoàn toàn: " + fullOk;
+        statWrong.textContent = "Có lỗi sai: " + hasWrong;
+        statSkip.textContent = "Bỏ trống: " + skipped;
+
+        var partsInfo = [];
+        if (p1Tot > 0) partsInfo.push("Phần I: " + p1Ok + "/" + p1Tot + " câu");
+        if (p2TotStmt > 0) partsInfo.push("Phần II: " + p2OkStmt + "/" + p2TotStmt + " ý");
+        partBreakdown.textContent = "Chi tiết từng phần: " + partsInfo.join("  •  ");
+
+        resultCard.classList.add("show");
+        btnSubmit.classList.add("hidden");
+        btnScrollUnanswered.classList.add("hidden");
+        renderQuestions();
+        for (var j = 0; j < activeQuestions.length; j++) updateNavButton(j);
+        updateLegend();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      btnScrollUnanswered.addEventListener("click", function () {
+        for (var i = 0; i < activeQuestions.length; i++) {
+          if (isQuestionDone(activeQuestions[i]) !== "full") {
+            var el = document.getElementById("q-card-" + i);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+        }
+        alert("Tuyệt vời! Bạn đã hoàn thành tất cả các câu hỏi.");
+      });
+
+      var filterBtns = document.querySelectorAll(".filter-btn");
+      for (var fb = 0; fb < filterBtns.length; fb++) {
+        filterBtns[fb].addEventListener("click", function () {
+          setFilter(this.getAttribute("data-filter"));
+        });
+      }
+
+      btnApplyRestart.addEventListener("click", initQuiz);
+      partSelect.addEventListener("change", initQuiz);
+      btnRestartSide.addEventListener("click", function () {
+        if (!isSubmitted && !window.confirm("Bạn muốn làm lại bài từ đầu (xóa các lựa chọn hiện tại)?")) return;
+        initQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      initQuiz();
+    })();
+  </script>
+</body>
+</html>

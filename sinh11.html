@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Cuối HK I - Sinh học 11 (2026 - 2027)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-soft: #f0fdfa;
+      --primary-dark: #115e59;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+    .header {
+      background: linear-gradient(135deg, #0f766e, #065f46);
+      color: #fff;
+      padding: 18px 16px;
+    }
+    .header-inner { max-width: 1220px; margin: 0 auto; }
+    .header h1 { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+    .header p { font-size: 0.88rem; opacity: 0.92; }
+    .container { max-width: 1220px; margin: 16px auto 0; padding: 0 16px; }
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+    .checkbox-label input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+    select.part-select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fff;
+      max-width: 100%;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger-outline { background: #fff; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-danger-outline:hover { background: var(--danger-soft); }
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+      .sidebar { order: -1; position: static !important; }
+    }
+    .sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 16px;
+    }
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .timer-badge {
+      font-variant-numeric: tabular-nums;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .progress-info {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .progress-bar-bg {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .progress-bar-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.2s; }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+    .nav-item {
+      height: 34px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-item.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .nav-item.partial { background: #ccfbf1; color: #0f766e; border-color: #5eead4; }
+    .nav-item.correct { background: var(--success); color: #fff; border-color: var(--success); }
+    .nav-item.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .nav-item.unanswered-after { background: var(--warning-soft); color: var(--warning); border-color: #fcd34d; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+    .dot-empty { border: 1px solid var(--border); background: #fff; }
+    .dot-done { background: var(--primary); }
+    .dot-partial { background: #ccfbf1; border: 1px solid #5eead4; }
+    .dot-correct { background: var(--success); }
+    .dot-wrong { background: var(--danger); }
+    .sidebar-actions { display: flex; flex-direction: column; gap: 8px; }
+    .result-card {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+    .result-card.show { display: block; }
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .score-big { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .stats-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stat-pill { padding: 5px 11px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; }
+    .stat-correct { background: var(--success-soft); color: var(--success); }
+    .stat-wrong { background: var(--danger-soft); color: var(--danger); }
+    .stat-skip { background: var(--warning-soft); color: var(--warning); }
+    .part-breakdown { font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+    .questions-list { display: flex; flex-direction: column; gap: 15px; }
+    .section-divider {
+      background: #ccfbf1;
+      color: #134e4a;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      border-left: 5px solid var(--primary);
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 18px;
+    }
+    .q-card.state-correct { border-left: 5px solid var(--success); }
+    .q-card.state-wrong { border-left: 5px solid var(--danger); }
+    .q-card.state-skip { border-left: 5px solid var(--warning); }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .q-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .q-status { font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+    .status-correct { background: var(--success-soft); color: var(--success); }
+    .status-wrong { background: var(--danger-soft); color: var(--danger); }
+    .status-skip { background: var(--warning-soft); color: var(--warning); }
+    .q-title { font-size: 0.98rem; font-weight: 600; margin-bottom: 12px; white-space: pre-line; }
+
+    /* Phần I */
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .option-item:hover:not(.disabled) { border-color: var(--primary); background: #f8fafc; }
+    .option-item.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .option-item.opt-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+    .option-item.opt-wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .option-item input { margin-top: 4px; accent-color: var(--primary); }
+    .option-item.disabled { cursor: default; }
+    .option-letter { font-weight: 700; min-width: 20px; }
+    .option-tag { margin-left: auto; font-size: 0.78rem; font-weight: 700; white-space: nowrap; padding-left: 8px; }
+
+    /* Hộp giải thích */
+    .explain-box {
+      margin-top: 11px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      font-size: 0.88rem;
+      color: #1e3a8a;
+    }
+    .explain-box strong { color: #1d4ed8; }
+
+    /* Phần II: Đúng / Sai */
+    .tf-list { display: flex; flex-direction: column; gap: 9px; }
+    .tf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+    }
+    .tf-row.tf-ok { border-color: var(--success); background: var(--success-soft); }
+    .tf-row.tf-err { border-color: var(--danger); background: var(--danger-soft); }
+    .tf-text { flex: 1; font-size: 0.94rem; }
+    .tf-text strong { color: var(--primary); margin-right: 4px; }
+    .tf-btns { display: flex; gap: 6px; shrink: 0; }
+    .tf-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 58px;
+    }
+    .tf-btn.active-true { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .tf-btn.active-false { background: #475569; color: #fff; border-color: #475569; }
+    .tf-btn:disabled { cursor: default; opacity: 0.92; }
+    .tf-feedback { font-size: 0.8rem; font-weight: 700; margin-top: 4px; }
+    .tf-feedback.ok { color: var(--success); }
+    .tf-feedback.err { color: var(--danger); }
+    .tf-explain { font-size: 0.84rem; color: #1e3a8a; margin-top: 3px; }
+    @media (max-width: 600px) {
+      .tf-row { flex-direction: column; align-items: stretch; }
+      .tf-btns { justify-content: flex-end; }
+    }
+
+    /* Phần III: Trả lời ngắn */
+    .short-box { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
+    .short-input {
+      width: 170px;
+      padding: 10px 12px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-align: center;
+      border: 2px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+    }
+    .short-input:focus { border-color: var(--primary); }
+    .short-input.in-ok { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+    .short-input.in-err { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+    .short-hint { font-size: 0.84rem; color: var(--muted); }
+    .short-answer-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      font-size: 0.9rem;
+      color: #1e3a8a;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1>ÔN TẬP CUỐI HỌC KÌ I — SINH HỌC LỚP 11 (2026 - 2027)</h1>
+      <p>Trường THPT Lào Cai • Giới hạn: Bài 4, 9, 10 (36 câu Trắc nghiệm + 9 câu Đúng/Sai + 8 câu Trả lời ngắn • Có giải thích sau khi nộp)</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <select id="partSelect" class="part-select">
+          <option value="all">Tất cả 3 phần (53 câu)</option>
+          <option value="1">Phần I: Trắc nghiệm nhiều lựa chọn (36 câu)</option>
+          <option value="2">Phần II: Trắc nghiệm Đúng / Sai (9 câu - 36 ý)</option>
+          <option value="3">Phần III: Câu hỏi Trả lời ngắn (8 câu)</option>
+        </select>
+        <label class="checkbox-label">
+          <input type="checkbox" id="shuffleQuestions" checked /> Đảo câu hỏi
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="shuffleOptions" checked /> Đảo đáp án / ý a, b, c, d
+        </label>
+      </div>
+      <div class="toolbar-group">
+        <button class="btn btn-primary" id="btnApplyRestart" type="button">↻ Tạo đề mới / Làm lại</button>
+      </div>
+    </div>
+
+    <div id="resultCard" class="result-card">
+      <div class="result-top">
+        <div>
+          <div style="font-size: 0.82rem; color: var(--muted); font-weight: 700;">KẾT QUẢ BÀI LÀM</div>
+          <div class="score-big" id="scoreText">0.00 / 10 điểm</div>
+        </div>
+        <div class="stats-row">
+          <span class="stat-pill stat-correct" id="statCorrect">Đạt tối đa: 0</span>
+          <span class="stat-pill stat-wrong" id="statWrong">Có lỗi sai: 0</span>
+          <span class="stat-pill stat-skip" id="statSkip">Chưa làm: 0</span>
+        </div>
+      </div>
+      <div class="part-breakdown" id="partBreakdown"></div>
+      <div class="filter-row">
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all" type="button">Tất cả</button>
+          <button class="filter-btn" data-filter="wrong" type="button">Chỉ xem câu sai / chưa trọn vẹn</button>
+          <button class="filter-btn" data-filter="correct" type="button">Chỉ xem câu đúng hoàn toàn</button>
+          <button class="filter-btn" data-filter="skip" type="button">Câu bỏ trống</button>
+        </div>
+        <button class="btn btn-outline" id="btnToggleExplains" type="button">💡 Ẩn giải thích</button>
+      </div>
+    </div>
+
+    <div class="quiz-layout">
+      <div id="questionsContainer" class="questions-list"></div>
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <strong>Danh sách câu hỏi</strong>
+          <span class="timer-badge" id="timerDisplay">00:00</span>
+        </div>
+        <div class="progress-info">
+          <span id="answeredCountText">Đã làm: 0 / 53</span>
+          <span id="percentText">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="nav-grid" id="navGrid"></div>
+        <div class="legend" id="legendBox"></div>
+        <div class="sidebar-actions">
+          <button class="btn btn-success" id="btnSubmit" type="button">✔ Nộp bài &amp; Chấm điểm</button>
+          <button class="btn btn-outline" id="btnScrollUnanswered" type="button">↓ Đến câu chưa làm</button>
+          <button class="btn btn-danger-outline" id="btnRestartSide" type="button">↻ Làm lại bài</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      // PHẦN I: [nhãn gốc, câu hỏi, chỉ số đáp án đúng (0..3 hoặc mảng), [4 phương án], giải thích ngắn gọn]
+      var P1_RAW = [
+        ["I.1", "Đường đi của máu trong hệ tuần hoàn kín của động vật là", 1, [
+          "Tim → Mao mạch → Tĩnh mạch → Động mạch → Tim.",
+          "Tim → Động mạch → Mao mạch → Tĩnh mạch → Tim.",
+          "Tim → Động mạch → Tĩnh mạch → Mao mạch → Tim.",
+          "Tim → Tĩnh mạch → Mao mạch → Động mạch → Tim."
+        ], "Máu rời tim theo động mạch, qua mao mạch trao đổi chất rồi theo tĩnh mạch trở về tim."],
+        ["I.2", "“Tim bơm máu vào động mạch với áp lực thấp, máu chảy vào khoang cơ thể trộn lẫn với dịch mô tạo thành hỗn hợp máu dịch mô, gọi chung là máu”. Đây là một đặc điểm của:", 1, [
+          "hệ tuần hoàn kín.",
+          "hệ tuần hoàn hở.",
+          "hệ tuần hoàn đơn.",
+          "hệ tuần hoàn kép."
+        ], "Hệ tuần hoàn hở không có mao mạch nối, máu tràn ra khoang cơ thể trộn với dịch mô."],
+        ["I.3", "Đường đi của máu trong vòng tuần hoàn phổi đã diễn ra theo trật tự", [1, 2], [
+          "Tim → Động mạch giàu O₂ → mao mạch → tĩnh mạch giàu CO₂ → tim.",
+          "Tim → động mạch giàu CO₂ → mao mạch → tĩnh mạch giàu O₂ → tim.",
+          "Tim → động mạch ít O₂ → mao mạch → tĩnh mạch có ít CO₂ → tim.",
+          "Tim → động mạch giàu O₂ → mao mạch → tĩnh mạch có ít CO₂ → tim."
+        ], "Máu nghèo O₂ (giàu CO₂) từ tim lên mao mạch phổi nhận O₂, thải CO₂ rồi về tim (cả B và C đều đúng về nghĩa)."],
+        ["I.4", "Một người có chu kì tim là 0,8s. Người đó có nhịp tim là:", 1, [
+          "72 nhịp/ phút.",
+          "75 nhịp/ phút.",
+          "74 nhịp/ phút.",
+          "78 nhịp/ phút."
+        ], "Nhịp tim = 60 giây / 0,8 giây = 75 nhịp/phút."],
+        ["I.5", "Ở người trưởng thành, mỗi chu kì tim kéo dài:", 1, [
+          "0,1 giây ; trong đó tâm nhĩ co 0,2 giây, tâm thất co 0,3 giây, thời gian dãn chung là 0,5 giây.",
+          "0,8 giây ; trong đó tâm nhĩ co 0,1 giây, tâm thất co 0,3 giây, thời gian dãn chung là 0,4 giây.",
+          "0,12 giây ; trong đó tâm nhĩ co 0,2 giây, tâm thất co 0,4 giây, thời gian dãn chung là 0,6 giây.",
+          "0,6 giây ; trong đó tâm nhĩ co 0,1 giây, tâm thất co 0,2 giây, thời gian dãn chung là 0,6 giây."
+        ], "Chu kì tim chuẩn dài 0,8s = nhĩ co (0,1s) + thất co (0,3s) + dãn chung (0,4s)."],
+        ["I.6", "Chứng huyết áp cao biểu hiện khi:", 0, [
+          "huyết áp cực đại lớn quá 150mmHg và kéo dài.",
+          "huyết áp cực đại lớn quá 130mmHg và kéo dài.",
+          "huyết áp cực đại lớn quá 120mmHg và kéo dài.",
+          "huyết áp cực đại lớn quá 110mmHg và kéo dài."
+        ], "Theo tài liệu học tập, huyết áp cực đại > 150 mmHg và kéo dài là dấu hiệu huyết áp cao."],
+        ["I.7", "Bác sĩ đo huyết áp cho một người trưởng thành và ghi 88/60, huyết áp của người đó là:", 1, [
+          "cao",
+          "thấp",
+          "bình thường",
+          "ý kiến khác"
+        ], "Huyết áp bình thường khoảng 110–120/70–80 mmHg; mức 88/60 mmHg là huyết áp thấp."],
+        ["I.8", "Khi nói về tuần hoàn máu ở người bình thường, có bao nhiêu phát biểu sau đây đúng?\nI. huyết áp ở mao mạch lớn hơn huyết áp ở tĩnh mạch.\nII. huyết áp tâm thu ứng với lúc tim dãn.\nIII. trong hệ mạch máu, vận tốc máu trong mao mạch là chậm nhất\nIV. lực co tim, nhịp tim và sự đàn hồi của mạch đều có thể làm thay đổi huyết áp", 3, [
+          "1",
+          "2",
+          "4",
+          "3"
+        ], "Có 3 ý đúng (I, III, IV). Ý II sai vì huyết áp tâm thu ứng với lúc tâm thất co."],
+        ["I.9", "Diễn biến không có trong pha sáng của quang hợp:", 1, [
+          "Quá trình tạo thành ATP, NADPH và giải phóng O₂",
+          "Quá trình khử CO₂.",
+          "Quá trình quang phân li nước.",
+          "Sự biến đổi trạng thái của diệp lục (Từ dạng bình thường sang dạng kích thích)."
+        ], "Quá trình cố định và khử CO₂ diễn ra ở pha tối (chu trình Calvin), không phải pha sáng."],
+        ["I.10", "Trật tự các giai đoạn trong chu trình Canvin là:", 3, [
+          "Khử APG thành ALPG → cố định CO₂ → tái sinh RiDP (ribulôzơ-1,5-điphôtphat)",
+          "Cố định CO₂ → tái sinh RiDP ( ribulôzơ- 1,5 - điphôtphat ) → Khử APG thành ALPG",
+          "Khử APG thành ALPG → tái sinh RiDP ( ribulôzơ- 1,5 - điphôtphat ) → cố định CO₂",
+          "Cố định CO₂ → Khử APG thành ALPG → tái sinh RiDP ( ribulôzơ- 1,5 - điphôtphat )"
+        ], "Chu trình Calvin luôn theo 3 bước: Cố định CO₂ → Khử APG thành ALPG → Tái sinh chất nhận RiDP."],
+        ["I.11", "Ý nào không đúng với sự giống nhau giữa thực vật CAM với thực vật C₄ khi cố định CO₂:", 0, [
+          "Đều diễn ra vào ban ngày.",
+          "Tiến trình gồm hai giai đoạn (2 chu trình).",
+          "Sản phẩm quang hợp đầu tiên.",
+          "Chất nhận CO₂."
+        ], "Thực vật C₄ cố định CO₂ vào ban ngày, còn thực vật CAM cố định CO₂ bước đầu vào ban đêm."],
+        ["I.12", "Thực vật C₄ khác với thực vật C₃ ở những điểm sau:", 1, [
+          "Cường độ quang hợp, điểm bão hoà ánh sáng, điểm bù CO₂ thấp.",
+          "Cường độ quang hợp, điểm bão hoà ánh sáng cao, điểm bù CO₂ thấp.",
+          "Cường độ quang hợp, điểm bão hoà ánh sáng cao, điểm bù CO₂ cao.",
+          "Cường độ quang hợp, điểm bão hoà ánh sáng thấp, điểm bù CO₂ cao."
+        ], "Cây C₄ quang hợp mạnh hơn C₃ nên cường độ quang hợp và điểm bão hòa ánh sáng cao, điểm bù CO₂ thấp."],
+        ["I.13", "Sự hoạt động của khí khổng ở thực vật CAM có tác dụng chủ yếu là:", 1, [
+          "Tăng cường khả năng quang hợp.",
+          "Hạn chế sự mất nước.",
+          "Tăng cường sự hấp thụ nước của rễ.",
+          "Tăng cường lượng CO₂ vào lá."
+        ], "Cây CAM sống ở nơi khô hạn nên đóng khí khổng ban ngày, mở ban đêm để tránh thoát hơi nước."],
+        ["I.14", "Khái niệm pha sáng trong quang hợp là", 3, [
+          "pha sáng trong quang hợp diễn ra ở Tilacôit.",
+          "pha sáng trong quang hợp giải phóng ra oxy từ phân tử nước.",
+          "pha sáng trong quang hợp diễn ra quá trình quang phân li nước.",
+          "pha sáng là pha chuyển hóa năng lượng ánh sáng đã được diệp lục hấp thụ thành năng lượng của các liên kết hóa học trong ATP và NADPH."
+        ], "Khái niệm đúng nêu rõ bản chất pha sáng là chuyển hóa quang năng thành hóa năng (ATP và NADPH)."],
+        ["I.15", "Sản phẩm của pha sáng trong quang hợp là:", 1, [
+          "ADP, NADPH, O₂",
+          "ATP, NADPH, O₂",
+          "Cacbohidrat, CO₂.",
+          "ATP, NADPH."
+        ], "Pha sáng tạo ra ATP, NADPH (cho pha tối) và giải phóng khí O₂ (từ nước)."],
+        ["I.16", "Những cây thuộc nhóm thực vật CAM là:", 0, [
+          "Dứa, xương rồng, thuốc bỏng.",
+          "Rau dền, kê, các loại rau.",
+          "Lúa, khoai, sắn, đậu.",
+          "Ngô, mía, cỏ lồng vực, cỏ gấu."
+        ], "Dứa, xương rồng, thuốc bỏng là cây mọng nước thuộc nhóm CAM (ngô, mía là C₄; lúa, khoai là C₃)."],
+        ["I.17", "Khi nói về pha sáng của quang hợp, có bao nhiêu phát biểu đúng?\nI. Diễn ra sự quang phân li nước và giải phóng ôxi.\nII. Tổng hợp ATP, NADPH để cung cấp cho pha tối.\nIII. Xảy ra sự chuyển hoá quang năng thành hoá năng.\nIV. Diễn ra ở chất nền của lục lạp và cần có ánh sáng.", 2, [
+          "2",
+          "1",
+          "3",
+          "4"
+        ], "Có 3 ý đúng (I, II, III). Ý IV sai vì pha sáng diễn ra trên màng thylakoid, không phải chất nền lục lạp."],
+        ["I.18", "Trong hệ mạch, huyết áp giảm dần từ:", 0, [
+          "động mạch chủ → tiểu động mạch → mao mạch → tiểu tĩnh mạch → tĩnh mạch chủ.",
+          "tĩnh mạch → tiểu tĩnh mạch → mao mạch → tiểu động mạch → động mạch.",
+          "động mạch → tiểu tĩnh mạch → mao mạch → tiểu động mạch → tĩnh mạch chủ.",
+          "mao mạch → tiểu động mạch → động mạch → tĩnh mạch → tiểu tĩnh mạch."
+        ], "Càng xa tim và qua ma sát thành mạch, huyết áp càng giảm dần từ động mạch → mao mạch → tĩnh mạch."],
+        ["I.19", "Do nguyên nhân nào mà nhóm thực vật CAM phải cố định CO₂ vào ban đêm?", 3, [
+          "Vì ban đêm khí trời mát mẻ, nhiệt độ hạ thấp thuận lợi cho hoạt động của nhóm thực vật này.",
+          "Vì mọi thực vật đều thực hiện pha tối vào ban đêm.",
+          "Vì ban đêm mới đủ lượng nước cung cấp cho quá trình đồng hóa CO₂.",
+          "Vì ban đêm, khí khổng mới mở ra, ban ngày khí khổng đóng để tiết kiệm nước."
+        ], "Ban ngày khí khổng đóng để giữ nước nên cây CAM phải lấy và cố định CO₂ tạm thời vào ban đêm."],
+        ["I.20", "Khi nói về pha tối của quang hợp ở thực vật, phát biểu nào sau đây không đúng?", 3, [
+          "Pha sáng quang hợp cung cấp cho pha tối sản phẩm ATP và NADPH",
+          "Trật tự các giai đoạn trong chu trình Canvin là: Cố định CO₂ → Khử APG thành ALPG → tái sinh RiDP (ribulôzơ- 1,5 - điphôtphat)",
+          "Chất được tách ra khỏi chu trình Canvin để khởi đầu cho tổng hợp glucôzơ là: ALPG",
+          "Chu trình C₃ chỉ có ở nhóm thực vật C₃"
+        ], "Chu trình C₃ (Calvin) tồn tại ở cả 3 nhóm thực vật C₃, C₄ và CAM."],
+        ["I.21", "Chu trình cố định CO₂ ở thực vật CAM diễn ra như sau:", 1, [
+          "Giai đoạn đầu cố định CO₂ diễn ra vào ban ngày, còn giai đoạn tái cố định CO₂ theo chu trình Canvin cũng diễn ra ban ngày.",
+          "Giai đoạn đầu cố định CO₂ diễn ra vào ban đêm, còn giai đoạn tái cố định CO₂ theo chu trình Canvin diễn ra ban ngày.",
+          "Giai đoạn đầu cố định CO₂ diễn ra ban ngày, còn giai đoạn tái cố định CO₂ theo chu trình Canvin diễn ra vào ban đêm.",
+          "Giai đoạn đầu cố định CO₂ diễn ra vào ban đêm, còn giai đoạn tái cố định CO₂ theo chu trình Canvin cũng diễn ra vào ban đêm."
+        ], "Cây CAM cố định CO₂ bước 1 vào ban đêm (tạo axit malic), ban ngày dùng ATP/NADPH từ pha sáng để chạy chu trình Calvin."],
+        ["I.22", "Sản phẩm ổn định đầu tiên của chu trình Canvin là", 3, [
+          "RiDP (ribulôzơ - 1,5 - điP).",
+          "AlPG (alđêhit photphoglixêric).",
+          "AM (axit malic).",
+          "APG (axit photphoglixêric)."
+        ], "CO₂ gắn vào RiDP (5C) tạo ra sản phẩm ổn định đầu tiên là hợp chất 3C: APG (PGA)."],
+        ["I.23", "Loại tế bào nào chỉ có ở các thực vật C₄?", 3, [
+          "Tế bào lông hút",
+          "Tế bào biểu bì",
+          "Tế bào mô giậu",
+          "Tế bào bao bó mạch"
+        ], "Cây C₄ có lục lạp ở cả tế bào mô giậu và tế bào bao bó mạch (cây C₃ không có lục lạp ở tế bào bao bó mạch)."],
+        ["I.24", "Cơ quan hô hấp của động vật trên cạn nào sau đây trao đổi khí hiệu quả nhất?", 0, [
+          "phổi của chim",
+          "phổi của bò sát",
+          "phổi và da của ếch nhái",
+          "da của giun đất"
+        ], "Phổi chim có hệ thống ống khí và túi khí giúp không khí giàu O₂ đi qua một chiều, không có khí cặn."],
+        ["I.25", "Huyết áp là:", 2, [
+          "Lực co bóp của tâm thất tống máu vào mạch tạo nên huyết áp của mạch.",
+          "Lực co bóp của tâm nhĩ tống máu vào mạch tạo nên huyết áp của mạch.",
+          "Lực co bóp của tim tống máu vào mạch tạo nên huyết áp của mạch.",
+          "Lực co bóp của tim tống nhận máu từ tĩnh mạch tạo nên huyết áp của mạch."
+        ], "Huyết áp là áp lực của máu tác dụng lên thành mạch do lực co bóp của tim đẩy máu vào mạch."],
+        ["I.26", "Hệ dẫn truyền tim gồm:", 0, [
+          "Nút xoang nhĩ, nút nhĩ thất, bó His và mạng Puốc kin.",
+          "Tim, nút xoang nhĩ, nút nhĩ thất, bó His và mạng Puốc kin",
+          "Tâm thất, nút nhĩ thất, bó His và mạng Puốc kin",
+          "Tâm nhĩ, nút xoang nhĩ, nút nhĩ thất, bó His."
+        ], "Hệ dẫn truyền tim gồm 4 phần: nút xoang nhĩ → nút nhĩ thất → bó His → mạng Puốc-kin."],
+        ["I.27", "Điểm khác nhau về cấu tạo phổi của chim so với động vật trên cạn khác là", 3, [
+          "phế quản phân nhánh nhiều",
+          "có nhiều phế nang",
+          "khí quản dài",
+          "có nhiều ống khí"
+        ], "Phổi chim không có phế nang mà cấu tạo từ vô số ống khí nhỏ thông với hệ thống túi khí."],
+        ["I.28", "Ở bò sát, chim và thú, sự thông khí ở phổi chủ yếu nhờ", 1, [
+          "sự nâng lên và hạ xuống của thềm miệng",
+          "Các cơ hô hấp co dãn làm thay đổi thể tích khoang bụng và lồng ngực",
+          "sự vận động của các chi",
+          "sự vận động của toàn bộ hệ cơ"
+        ], "Các cơ hô hấp co dãn làm tăng/giảm thể tích lồng ngực hoặc khoang bụng giúp hít vào và thở ra."],
+        ["I.29", "Phổi ở người có diện tích bề mặt trao đổi khí rất lớn là do:", 0, [
+          "phổi được cấu tạo từ hàng triệu phế nang.",
+          "phổi được cấu tạo từ hàng triệu khí quản.",
+          "phổi có các van đóng, mở phối hợp nhịp nhàng.",
+          "phổi có hệ thống túi khí nhiều và phân nhánh."
+        ], "Hàng triệu phế nang nhỏ li ti tạo tổng diện tích tiếp xúc khí lên tới hàng chục mét vuông."],
+        ["I.30", "Ở chim, khi hít vào không khí giàu:", 2, [
+          "CO₂ đi vào phổi và vào nhóm túi khí sau.",
+          "CO₂ đi vào phổi và vào nhóm túi khí trước.",
+          "O₂ đi vào phổi và vào nhóm túi khí sau.",
+          "O₂ đi vào phổi và vào nhóm túi khí trước."
+        ], "Khi chim hít vào, không khí giàu O₂ đi qua phổi (trao đổi khí) và vào nhóm túi khí sau để dự trữ."],
+        ["I.31", "Máu chảy trong hệ tuần hoàn kín như sau:", 3, [
+          "Máu chảy trong động mạch dưới áp lực cao, tốc độ máu chảy chậm.",
+          "Máu chảy trong động mạch dưới áp lực thấp, tốc độ máu chảy chậm.",
+          "Máu chảy trong động mạch dưới áp lực thấp, tốc độ máu chảy nhanh.",
+          "Máu chảy trong động mạch dưới áp lực cao hoặc trung bình, tốc độ máu chảy nhanh."
+        ], "Hệ tuần hoàn kín luôn dẫn máu trong mạch kín nên áp lực ở động mạch cao hoặc trung bình và chảy nhanh."],
+        ["I.32", "Phát biểu nào dưới đây không đúng khi nói về hô hấp ở động vật?", 3, [
+          "Quá trình hô hấp tế bào giải phóng ATP.",
+          "CO₂ sinh ra từ hô hấp tế bào được vận chuyển đến bề mặt trao đổi khí, rồi thải ra môi trường.",
+          "Động vật lấy O₂ từ môi trường vào cơ thể và thải CO₂ từ cơ thể ra môi trường.",
+          "Thông qua trao đổi khí với môi trường, CO₂ được vận chuyển đến tế bào, tham gia vào quá trình hô hấp tế bào."
+        ], "Phát biểu sai ở chỗ tế bào cần O₂ cho hô hấp tế bào, còn CO₂ là khí thải được đưa ra ngoài."],
+        ["I.33", "Trong hệ tuần hoàn kín, máu trao đổi chất với tế bào:", 3, [
+          "qua thành tĩnh mạch và mao mạch.",
+          "qua thành mao mạch và động mạch.",
+          "qua thành động mạch và tĩnh mạch.",
+          "qua thành mao mạch."
+        ], "Mao mạch có thành rất mỏng (1 lớp tế bào) và máu chảy chậm, thuận lợi nhất cho trao đổi chất."],
+        ["I.34", "Trong hệ mạch máu ở người, huyết áp đạt giá trị cao nhất ở:", 2, [
+          "tĩnh mạch chủ.",
+          "mao mạch.",
+          "động mạch chủ.",
+          "tiểu tĩnh mạch."
+        ], "Động mạch chủ nối trực tiếp với tâm thất trái nên chịu áp lực máu lớn nhất."],
+        ["I.35", "Khi nói về quang hợp ở thực vật, phát biểu nào sau đây không đúng?", 3, [
+          "Pha sáng quang hợp cung cấp cho pha tối sản phẩm ATP và NADPH",
+          "Chất nhận CO₂ đầu tiên trong chu trình C₃ là RuBP.",
+          "Chất được tách ra khỏi chu trình Canvin để khởi đầu cho tổng hợp glucôzơ là: G3P",
+          "Chu trình C₃ chỉ có ở nhóm thực vật C₃"
+        ], "Chu trình C₃ (Calvin) xảy ra ở cả 3 nhóm thực vật C₃, C₄ và CAM."],
+        ["I.36", "Cho các phát biểu sau, có bao nhiêu phát biểu có nội dung đúng?\nI. Chu trình cố định ở thực vật C₄ diễn ra như sau: giai đoạn đầu cố định CO₂ diễn ra ở lục lạp trong tế bào mô giậu, còn giai đoạn tái cố định CO₂ theo chu trình Canvin diễn ra ở lục lạp trong tế bào bao quanh bó mạch.\nII. Ở thực vật CAM, giai đoạn đầu cố định CO₂ tạm thời diễn ra vào ban đêm, còn giai đoạn tái cố định CO₂ theo chu trình Canvin diễn ra ban ngày.\nIII. Năng suất sinh học ở các nhóm thực vật được xếp theo thứ tự C₃ > C₄ > CAM\nIV. Ở nhóm thực vật C₃ và C₄, pha tối diễn ra khác nhau ở chất nhận CO₂ đầu tiên và sản phẩm ổn định CO₂ đầu tiên.", 0, [
+          "3",
+          "2",
+          "1",
+          "4"
+        ], "Có 3 ý đúng (I, II, IV). Ý III sai vì thứ tự năng suất sinh học đúng là C₄ > C₃ > CAM."]
+      ];
+
+      // PHẦN II: [nhãn gốc, câu dẫn, [[ý, true/false, giải thích ngắn], ...]]
+      var P2_RAW = [
+        ["II.1", "Khi nói về chu trình Calvin trong quang hợp ở tế bào thực vật, mỗi nhận định sau đây là Đúng hay Sai?", [
+          ["Chất nhận CO₂ đầu tiên là hợp chất hữu cơ 3C.", false, "Chất nhận CO₂ đầu tiên là RuBP (5C), không phải 3C."],
+          ["Sản phẩm đầu tiên là hợp chất hữu cơ 6C (glucose).", false, "Sản phẩm ổn định đầu tiên là PGA (3C), không phải glucose."],
+          ["Giai đoạn cố định CO₂ khí quyển: RuBP (ribulose 1,5 bisphosphate) → PGA (3C) = 3-phosphoglycerate", true, "CO₂ kết hợp với RuBP (5C) tạo ra PGA (3C)."],
+          ["Giai đoạn khử PGA (3C) nhờ sự tham gia của ATP, NADPH từ pha sáng.", true, "ATP và NADPH từ pha sáng dùng để khử PGA thành đường G3P."]
+        ]],
+        ["II.2", "Khi nói về quang hợp ở thực vật, mỗi nhận định sau đây là Đúng hay Sai?", [
+          ["Chu trình Calvin tồn tại ở cả 3 nhóm thực vật C₃, C₄ và CAM.", true, "Cả 3 nhóm thực vật đều dùng chu trình Calvin để tạo chất hữu cơ."],
+          ["O₂ được tạo ra trong pha sáng có nguồn gốc từ phân tử CO₂.", false, "O₂ giải phóng có nguồn gốc từ quá trình quang phân li nước (H₂O)."],
+          ["Pha tối (pha cố định CO₂) diễn ra trong xoang thylakoid của lục lạp.", false, "Pha tối diễn ra trong chất nền (stroma) của lục lạp."],
+          ["Quá trình quang hợp ở các nhóm thực vật C₃, C₄ và CAM chỉ khác nhau chủ yếu ở pha sáng.", false, "Sự khác biệt chủ yếu nằm ở pha tối (cơ chế cố định CO₂), không phải pha sáng."]
+        ]],
+        ["II.3", "Khi nói về quá trình cố định CO₂ ở thực vật CAM, mỗi nhận định sau đây là Đúng hay Sai?", [
+          ["Các loài thực vật CAM khí khổng mở vào ban ngày, đóng vào ban đêm.", false, "Cây CAM mở khí khổng ban đêm và đóng ban ngày để tránh mất nước."],
+          ["Thực vật CAM sống ở vùng ôn đới và cận nhiệt đới", false, "Cây CAM thích nghi với vùng khô hạn, sa mạc (như xương rồng, dứa)."],
+          ["Quá trình cố định CO₂ ở thực vật CAM diễn ra ở 2 loại tế bào thịt lá và tế bào bao quanh bó mạch.", false, "CAM diễn ra trên cùng 1 loại tế bào thịt lá nhưng ở 2 thời điểm (đêm và ngày)."],
+          ["Thực vật CAM cũng thực hiện chu trình Calvin giống thực vật C₃ và C₄.", true, "Ban ngày cây CAM thực hiện chu trình Calvin để tổng hợp đường."]
+        ]],
+        ["II.4", "Khi nói về đặc điểm và hoạt động của hệ tuần hoàn ở cá, mỗi nhận định sau đây là Đúng hay Sai?", [
+          ["Ở cá, sau khi trao đổi khí ở mao mạch mang, máu giàu O₂ trực tiếp đi vào động mạch lưng và đi nuôi cơ thể.", true, "Cá có hệ tuần hoàn đơn: máu qua mang nhận O₂ rồi đi thẳng nuôi cơ thể."],
+          ["Tim cá có 3 ngăn nên máu đi nuôi cơ thể là máu có pha trộn máu giàu O₂ và giàu CO₂.", false, "Tim cá chỉ có 2 ngăn (1 tâm nhĩ, 1 tâm thất), máu nuôi cơ thể không bị pha trộn."],
+          ["Máu ở tâm thất của cá giàu O₂ nên máu đỏ tươi.", false, "Tâm thất cá chứa máu nghèo O₂ (đỏ thẫm) để bơm lên mang."],
+          ["Cá có vòng tuần hoàn kín đơn, máu trong tim và trong động mạch mang là máu đỏ thẫm.", true, "Máu từ cơ thể về tim rồi qua động mạch mang lên mang đều là máu nghèo O₂ (đỏ thẫm)."]
+        ]],
+        ["II.5", "Khi nói về hệ tuần hoàn của chim và thú, mỗi nhận định sau đây là Đúng hay Sai?", [
+          ["Hệ tuần hoàn của chim, thú là hệ tuần hoàn kép, tim có 4 ngăn.", true, "Tim chim và thú chia 4 ngăn hoàn chỉnh, có 2 vòng tuần hoàn."],
+          ["Vòng tuần hoàn nhỏ, máu từ tâm thất phải theo động mạch phổi đến mao mạch phổi.", true, "Tâm thất phải đẩy máu nghèo O₂ theo động mạch phổi lên phổi."],
+          ["Vòng tuần hoàn lớn, máu từ tâm thất trái theo động mạch chủ đến mao mạch cơ thể.", true, "Tâm thất trái đẩy máu giàu O₂ theo động mạch chủ đi nuôi cơ thể."],
+          ["Vòng tuần hoàn lớn: máu từ tâm thất nhĩ trái theo động mạch phổi đến mao mạch phổi.", false, "Vòng tuần hoàn lớn đi từ tâm thất trái theo động mạch chủ (không phải 'tâm thất nhĩ trái' hay động mạch phổi)."]
+        ]],
+        ["II.6", "Hãy cho biết các phát biểu sau đây là Đúng hay Sai?", [
+          ["Máu chảy trong động mạch luôn luôn là máu đỏ tươi và giàu O₂.", false, "Động mạch phổi chứa máu đỏ thẫm (nghèo O₂)."],
+          ["Nhờ sự đàn hồi của thành động mạch mà huyết áp được duy trì tương đối ổn định trong suốt quá trình lưu thông trong cơ thể.", true, "Theo đáp án chuẩn tài liệu ôn tập: sự đàn hồi thành mạch giúp duy trì áp lực đẩy máu liên tục."],
+          ["Người lớn có chu kỳ tim ngắn hơn trẻ em.", false, "Trẻ em có nhịp tim cao hơn nên chu kì tim của trẻ em ngắn hơn người lớn."],
+          ["HTH hở chỉ thích hợp cho động vật có kích thước nhỏ.", true, "Áp lực máu thấp, chảy chậm nên chỉ đáp ứng được cho động vật nhỏ (chân khớp, thân mềm)."]
+        ]],
+        ["II.7", "Mỗi nhận định sau đây là Đúng hay Sai?", [
+          ["Người đang hoạt động cơ bắp (đang nâng vật nặng) huyết áp tăng, vận tốc máu giảm.", false, "Khi vận động mạnh, tim đập nhanh hơn nên cả huyết áp và vận tốc máu đều tăng."],
+          ["Người sau khi nín thở vài phút thì tim đập nhanh hơn.", true, "Nín thở làm tăng CO₂ và giảm O₂ máu, kích thích tim đập nhanh hơn để bù lại."],
+          ["Ở người, khi hít phải khí CO thì huyết áp giảm.", false, "Khí CO gắn chặt vào hồng cầu gây thiếu O₂, không thể khẳng định huyết áp giảm."],
+          ["Khi nghỉ ngơi, vận động viên thể thao có nhịp tim thấp hơn người bình thường nhưng lưu lượng tim vẫn giống người bình thường.", true, "Cơ tim vận động viên khỏe, thể tích tâm thu lớn nên cần ít nhịp hơn vẫn đủ lưu lượng máu."]
+        ]],
+        ["II.8", "Chúng ta biết “hệ hô hấp của người, trao đổi khí với không khí rất hiệu quả”. Mỗi nhận định sau đây là Đúng hay Sai về sự trao đổi khí ở người?", [
+          ["Do phổi được tạo thành từ hàng triệu phế nang nên diện tích bề mặt trao đổi khí rất lớn.", true, "Rất nhiều phế nang giúp tăng tối đa diện tích bề mặt trao đổi khí."],
+          ["Vì người thuộc lớp thú, hô hấp bằng phổi.", false, "Ý này chỉ phân loại lớp thú, không giải thích cơ chế giúp trao đổi khí hiệu quả."],
+          ["Phổi có nhiều phế nang, bề mặt lớn có hệ thống mao mạch bao quanh dày đặc.", true, "Mạng lưới mao mạch dày đặc giúp khí O₂ và CO₂ khuếch tán nhanh chóng."],
+          ["Máu chảy trong hệ thống mao mạch rất lớn, trao đổi khí O₂ và CO₂ với dòng không khí ra, vào phế nang.", true, "Lưu lượng máu lớn qua phế nang đảm bảo sự trao đổi khí liên tục."]
+        ]],
+        ["II.9", "Chúng ta biết “hệ hô hấp của Chim trao đổi khí với không khí rất hiệu quả”. Mỗi nhận định sau đây là Đúng hay Sai về hiệu quả trao đổi khí ở chim?", [
+          ["Phế quản phân nhánh thành các ống khí rất nhỏ (mao mạch khí) và rất nhiều.", true, "Vô số ống khí nhỏ làm tăng bề mặt trao đổi khí."],
+          ["Phổi chim có hiện tượng dòng máu của mao mạch chảy song song và ngược chiều với dòng khí.", true, "Dòng máu và dòng khí ngược chiều giúp tối ưu chênh lệch nồng độ để lấy O₂."],
+          ["Do phổi được tạo thành từ hàng triệu phế nang nên diện tích bề mặt trao đổi khí rất lớn.", false, "Phổi chim cấu tạo từ các ống khí thông với túi khí, không có phế nang."],
+          ["Vì chim thuộc lớp chim, hô hấp bằng phổi.", false, "Không giải thích được nguyên nhân giúp phổi chim trao đổi khí hiệu quả."]
+        ]]
+      ];
+
+      // PHẦN III: [nhãn gốc, câu hỏi, gợi ý định dạng, đáp án chuẩn (<=5 kí tự), giải thích ngắn gọn]
+      var P3_RAW = [
+        ["III.1", "Xét trong hệ tuần hoàn ở người, cho các loại mạch máu sau: động mạch chủ, động mạch phổi, tĩnh mạch chủ, tĩnh mạch phổi. Có bao nhiêu loại mạch chứa máu giàu O₂? Đó là những loại mạch nào?",
+          "Chỉ nhập số lượng (tối đa 5 kí tự)", "2", "2 loại mạch: động mạch chủ (từ thất trái đi) và tĩnh mạch phổi (từ phổi về nhĩ trái)."],
+        ["III.2", "Xét trong hệ tuần hoàn ở người, cho các vị trí trong tim sau: Tâm thất trái, tâm nhĩ trái, tâm thất phải, tâm nhĩ phải. Có bao nhiêu vị trí chứa máu giàu O₂?",
+          "Chỉ nhập số lượng (tối đa 5 kí tự)", "2", "2 vị trí thuộc nửa tim bên trái: tâm nhĩ trái và tâm thất trái."],
+        ["III.3", "Cho các chỉ tiêu sau về hoạt động của hệ mạch trong hệ tuần hoàn: vận tốc máu, huyết áp, tổng tiết diện mạch, tiết diện mạch. Có bao nhiêu chỉ tiêu đạt giá trị cao nhất ở động mạch, mao mạch, tĩnh mạch, đó là những chỉ tiêu nào cho riêng từng loại mạch?",
+          "Nhập 3 số theo thứ tự ĐM, MM, TM cách nhau dấu phẩy (VD: 2,1,1)", "2,1,1", "Động mạch: 2 (vận tốc máu, huyết áp); Mao mạch: 1 (tổng tiết diện mạch); Tĩnh mạch: 1 (tiết diện 1 mạch ở tĩnh mạch chủ)."],
+        ["III.4", "Cho các chất sau: ATP, NADPH, AMP, O₂, H₂O, ADP, NADP⁺. Có bao nhiêu chất là nguyên liệu trong pha sáng của quá trình quang hợp? Đó là những chất nào?",
+          "Chỉ nhập số lượng (tối đa 5 kí tự)", "3", "3 nguyên liệu: H₂O (để quang phân li), ADP và NADP⁺ (để tổng hợp ATP, NADPH)."],
+        ["III.5", "Cho các chất sau: chất hữu cơ, CO₂, ATP, NADPH, NADP⁺, ADP. Có bao nhiêu chất là sản phẩm của pha tối? Đó là những chất nào?",
+          "Chỉ nhập số lượng (tối đa 5 kí tự)", "3", "3 sản phẩm: chất hữu cơ (đường), cùng NADP⁺ và ADP (trả lại cho pha sáng)."],
+        ["III.6", "Trong 3 nhóm thực vật C₃, C₄, CAM. Có mấy nhóm thực vật có quá trình cố định CO₂ 2 lần?",
+          "Chỉ nhập số lượng (tối đa 5 kí tự)", "2", "2 nhóm: C₄ (khác nhau về không gian) và CAM (khác nhau về thời gian)."],
+        ["III.7", "Khi nói về hô hấp ở động vật có phổi, có bao nhiêu phát biểu đúng? Đó là những phát biểu nào?\n1. Phổi chim có cấu tạo và hoạt động khác so với phổi người và Thú.\n2. Phổi chim thông với hệ thống túi khí và không có phế nang.\n3. Phổi chim cả khi hít vào và khi thở ra đều có không khí giàu O₂.\n4. Không khí giàu CO₂ đi qua phổi theo một chiều, liên tục và không có khí cặn.",
+          "Chỉ nhập số lượng phát biểu đúng", "3", "3 phát biểu đúng: 1, 2, 3 (Ý 4 sai vì không khí đi qua phổi là không khí giàu O₂)."],
+        ["III.8", "Khi giải thích đặc điểm thích nghi của phương thức trao đổi khí với môi trường của cá chép, có bao nhiêu phát biểu đúng? Đó là những phát biểu nào?\n1. Khi cá hít vào, dòng nước chảy qua mang mang theo máu giàu CO₂, khi cá thở ra, dòng máu giàu O₂ được đẩy ra ngoài.\n2. Miệng và nắp mang cùng tham gia hoạt động hô hấp\n3. Cách sắp xếp của các mao mạch trên mang giúp dòng nước qua mang chảy song song cùng chiều với dòng máu\n4. Hoạt động của miệng và nắp mang làm cho một lượng nước được đẩy qua đẩy lại tiếp xúc với mang nhiều lần giúp cá có thể lấy được 80% lượng oxi có trong nước",
+          "Chỉ nhập số lượng phát biểu đúng", "1", "Chỉ có ý 2 đúng (Ý 1 sai khái niệm nước và máu; Ý 3 phải là ngược chiều; Ý 4 nước chảy 1 chiều)."]
+      ];
+
+      var LETTERS = ["A", "B", "C", "D"];
+      var TF_LETTERS = ["a", "b", "c", "d"];
+      var activeQuestions = [];
+      var isSubmitted = false;
+      var showExplains = true;
+      var currentFilter = "all";
+      var timerSeconds = 0;
+      var timerInterval = null;
+
+      var partSelect = document.getElementById("partSelect");
+      var shuffleQuestionsChk = document.getElementById("shuffleQuestions");
+      var shuffleOptionsChk = document.getElementById("shuffleOptions");
+      var btnApplyRestart = document.getElementById("btnApplyRestart");
+      var btnRestartSide = document.getElementById("btnRestartSide");
+      var btnSubmit = document.getElementById("btnSubmit");
+      var btnScrollUnanswered = document.getElementById("btnScrollUnanswered");
+      var btnToggleExplains = document.getElementById("btnToggleExplains");
+      var questionsContainer = document.getElementById("questionsContainer");
+      var navGrid = document.getElementById("navGrid");
+      var legendBox = document.getElementById("legendBox");
+      var answeredCountText = document.getElementById("answeredCountText");
+      var percentText = document.getElementById("percentText");
+      var progressBar = document.getElementById("progressBar");
+      var timerDisplay = document.getElementById("timerDisplay");
+      var resultCard = document.getElementById("resultCard");
+      var scoreText = document.getElementById("scoreText");
+      var statCorrect = document.getElementById("statCorrect");
+      var statWrong = document.getElementById("statWrong");
+      var statSkip = document.getElementById("statSkip");
+      var partBreakdown = document.getElementById("partBreakdown");
+
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function startTimer() {
+        if (timerInterval !== null) clearInterval(timerInterval);
+        timerSeconds = 0;
+        updateTimerUI();
+        timerInterval = setInterval(function () {
+          timerSeconds++;
+          updateTimerUI();
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval !== null) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function updateTimerUI() {
+        var m = Math.floor(timerSeconds / 60);
+        var s = timerSeconds % 60;
+        timerDisplay.textContent = (m < 10 ? "0" + m : "" + m) + ":" + (s < 10 ? "0" + s : "" + s);
+      }
+
+      function normalizeShortAnswer(val) {
+        return String(val || "").trim().replace(/\s+/g, "").replace(/\./g, ",");
+      }
+
+      function initQuiz() {
+        isSubmitted = false;
+        showExplains = true;
+        btnToggleExplains.textContent = "💡 Ẩn giải thích";
+        currentFilter = "all";
+        resultCard.classList.remove("show");
+        btnSubmit.classList.remove("hidden");
+        btnScrollUnanswered.classList.remove("hidden");
+
+        var fBtns = document.querySelectorAll(".filter-btn");
+        for (var i = 0; i < fBtns.length; i++) {
+          fBtns[i].classList.toggle("active", fBtns[i].getAttribute("data-filter") === "all");
+        }
+
+        var part = partSelect.value;
+        var doShuffleQ = shuffleQuestionsChk.checked;
+        var doShuffleOpt = shuffleOptionsChk.checked;
+        activeQuestions = [];
+
+        if (part === "all" || part === "1") {
+          var list1 = P1_RAW.slice();
+          if (doShuffleQ) list1 = shuffleArray(list1);
+          list1.forEach(function (item) {
+            var corr = item[2];
+            var okList = Array.isArray(corr) ? corr : [corr];
+            var opts = item[3].map(function (txt, idx) {
+              return { text: txt, ok: okList.indexOf(idx) !== -1 };
+            });
+            if (doShuffleOpt) opts = shuffleArray(opts);
+            activeQuestions.push({
+              part: 1,
+              origLabel: item[0],
+              q: item[1],
+              options: opts,
+              explain: item[4],
+              userChoice: null
+            });
+          });
+        }
+
+        if (part === "all" || part === "2") {
+          var list2 = P2_RAW.slice();
+          if (doShuffleQ) list2 = shuffleArray(list2);
+          list2.forEach(function (item) {
+            var stmts = item[2].map(function (triple) {
+              return { text: triple[0], isTrue: triple[1], explain: triple[2], userVal: null };
+            });
+            if (doShuffleOpt) stmts = shuffleArray(stmts);
+            activeQuestions.push({
+              part: 2,
+              origLabel: item[0],
+              q: item[1],
+              statements: stmts
+            });
+          });
+        }
+
+        if (part === "all" || part === "3") {
+          var list3 = P3_RAW.slice();
+          if (doShuffleQ) list3 = shuffleArray(list3);
+          list3.forEach(function (item) {
+            activeQuestions.push({
+              part: 3,
+              origLabel: item[0],
+              q: item[1],
+              hint: item[2],
+              answer: item[3],
+              detail: item[4],
+              userText: ""
+            });
+          });
+        }
+
+        activeQuestions.forEach(function (qObj, idx) {
+          qObj.idx = idx;
+          qObj.displayNum = idx + 1;
+        });
+
+        renderQuestions();
+        renderNavGrid();
+        updateProgress();
+        updateLegend();
+        startTimer();
+      }
+
+      function isQuestionDone(qObj) {
+        if (qObj.part === 1) return qObj.userChoice !== null ? "full" : "none";
+        if (qObj.part === 2) {
+          var cnt = 0;
+          qObj.statements.forEach(function (s) { if (s.userVal !== null) cnt++; });
+          if (cnt === 0) return "none";
+          return cnt === 4 ? "full" : "partial";
+        }
+        return normalizeShortAnswer(qObj.userText).length > 0 ? "full" : "none";
+      }
+
+      function evaluateQuestion(qObj) {
+        if (qObj.part === 1) {
+          if (qObj.userChoice === null) return { status: "skip", score: 0, max: 1 };
+          var ok1 = qObj.options[qObj.userChoice].ok;
+          return { status: ok1 ? "correct" : "wrong", score: ok1 ? 1 : 0, max: 1 };
+        }
+        if (qObj.part === 2) {
+          var answered = 0, correct = 0;
+          qObj.statements.forEach(function (s) {
+            if (s.userVal !== null) {
+              answered++;
+              if (s.userVal === s.isTrue) correct++;
+            }
+          });
+          if (answered === 0) return { status: "skip", score: 0, max: 1, correctCount: 0 };
+          var ptsMap = [0, 0.1, 0.25, 0.5, 1.0];
+          return { status: correct === 4 ? "correct" : "wrong", score: ptsMap[correct], max: 1, correctCount: correct };
+        }
+        var u = normalizeShortAnswer(qObj.userText);
+        if (!u) return { status: "skip", score: 0, max: 1 };
+        var ok3 = u === normalizeShortAnswer(qObj.answer);
+        return { status: ok3 ? "correct" : "wrong", score: ok3 ? 1 : 0, max: 1 };
+      }
+
+      function renderQuestions() {
+        questionsContainer.innerHTML = "";
+        var lastPart = 0;
+        var visibleCount = 0;
+
+        activeQuestions.forEach(function (qObj) {
+          if (qObj.part !== lastPart && currentFilter === "all") {
+            lastPart = qObj.part;
+            var div = document.createElement("div");
+            div.className = "section-divider";
+            if (qObj.part === 1) div.textContent = "PHẦN I: TRẮC NGHIỆM NHIỀU ĐÁP ÁN LỰA CHỌN (36 câu)";
+            else if (qObj.part === 2) div.textContent = "PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI (9 câu — mỗi câu 4 ý)";
+            else div.textContent = "PHẦN III: CÂU HỎI TRẢ LỜI NGẮN (8 câu — tối đa 5 kí tự)";
+            questionsContainer.appendChild(div);
+          }
+
+          var card = document.createElement("div");
+          card.className = "q-card";
+          card.id = "q-card-" + qObj.idx;
+
+          var ev = isSubmitted ? evaluateQuestion(qObj) : null;
+          var visible = true;
+          var statusHtml = "";
+
+          if (isSubmitted) {
+            if (ev.status === "skip") {
+              card.classList.add("state-skip");
+              statusHtml = '<span class="q-status status-skip">Chưa trả lời</span>';
+              if (currentFilter !== "all" && currentFilter !== "skip") visible = false;
+            } else if (ev.status === "correct") {
+              card.classList.add("state-correct");
+              statusHtml = qObj.part === 2
+                ? '<span class="q-status status-correct">✓ Đúng 4/4 ý (+1.0)</span>'
+                : '<span class="q-status status-correct">✓ Đúng</span>';
+              if (currentFilter !== "all" && currentFilter !== "correct") visible = false;
+            } else {
+              card.classList.add("state-wrong");
+              statusHtml = qObj.part === 2
+                ? '<span class="q-status status-wrong">Đúng ' + ev.correctCount + '/4 ý (+' + ev.score + ')</span>'
+                : '<span class="q-status status-wrong">✗ Sai</span>';
+              if (currentFilter !== "all" && currentFilter !== "wrong") visible = false;
+            }
+          }
+
+          if (!visible) card.classList.add("hidden");
+          else visibleCount++;
+
+          var meta = document.createElement("div");
+          meta.className = "q-meta";
+          var partTag = qObj.part === 1 ? "Phần I" : (qObj.part === 2 ? "Phần II (Đ/S)" : "Phần III (TLN)");
+          meta.innerHTML = '<span class="q-badge">Câu ' + qObj.displayNum + ' (Gốc: ' + qObj.origLabel + ') • ' + partTag + '</span>' + statusHtml;
+          card.appendChild(meta);
+
+          var title = document.createElement("div");
+          title.className = "q-title";
+          title.textContent = qObj.q;
+          card.appendChild(title);
+
+          if (qObj.part === 1) {
+            var optsList = document.createElement("div");
+            optsList.className = "options-list";
+            qObj.options.forEach(function (opt, oIdx) {
+              var label = document.createElement("label");
+              label.className = "option-item";
+              if (isSubmitted) label.classList.add("disabled");
+              var isPicked = qObj.userChoice === oIdx;
+              if (!isSubmitted && isPicked) label.classList.add("selected");
+
+              var tagText = "";
+              if (isSubmitted) {
+                if (opt.ok) {
+                  label.classList.add("opt-correct");
+                  tagText = isPicked ? "✓ Bạn chọn đúng" : "✓ Đáp án đúng";
+                } else if (isPicked && !opt.ok) {
+                  label.classList.add("opt-wrong");
+                  tagText = "✗ Bạn chọn";
+                }
+              }
+
+              var radio = document.createElement("input");
+              radio.type = "radio";
+              radio.name = "p1_" + qObj.idx;
+              radio.checked = isPicked;
+              radio.disabled = isSubmitted;
+              radio.addEventListener("change", function () {
+                if (isSubmitted) return;
+                qObj.userChoice = oIdx;
+                var sibs = optsList.querySelectorAll(".option-item");
+                for (var s = 0; s < sibs.length; s++) sibs[s].classList.remove("selected");
+                label.classList.add("selected");
+                updateNavButton(qObj.idx);
+                updateProgress();
+              });
+
+              var lSpan = document.createElement("span");
+              lSpan.className = "option-letter";
+              lSpan.textContent = LETTERS[oIdx] + ".";
+              var tSpan = document.createElement("span");
+              tSpan.textContent = opt.text;
+              label.appendChild(radio);
+              label.appendChild(lSpan);
+              label.appendChild(tSpan);
+              if (tagText) {
+                var tagSpan = document.createElement("span");
+                tagSpan.className = "option-tag";
+                tagSpan.textContent = tagText;
+                label.appendChild(tagSpan);
+              }
+              optsList.appendChild(label);
+            });
+            card.appendChild(optsList);
+
+            if (isSubmitted && showExplains && qObj.explain) {
+              var expBox = document.createElement("div");
+              expBox.className = "explain-box";
+              expBox.innerHTML = "<strong>💡 Giải thích:</strong> " + qObj.explain;
+              card.appendChild(expBox);
+            }
+
+          } else if (qObj.part === 2) {
+            var tfList = document.createElement("div");
+            tfList.className = "tf-list";
+            qObj.statements.forEach(function (stmt, sIdx) {
+              var row = document.createElement("div");
+              row.className = "tf-row";
+              var textWrap = document.createElement("div");
+              textWrap.className = "tf-text";
+              var stLabel = document.createElement("strong");
+              stLabel.textContent = TF_LETTERS[sIdx] + ")";
+              textWrap.appendChild(stLabel);
+              textWrap.appendChild(document.createTextNode(" " + stmt.text));
+
+              if (isSubmitted) {
+                var fb = document.createElement("div");
+                var stmtRight = stmt.userVal === stmt.isTrue;
+                if (stmt.userVal === null) {
+                  row.classList.add("tf-err");
+                  fb.className = "tf-feedback err";
+                  fb.textContent = "Chưa chọn (Đáp án: " + (stmt.isTrue ? "Đúng" : "Sai") + ")";
+                } else if (stmtRight) {
+                  row.classList.add("tf-ok");
+                  fb.className = "tf-feedback ok";
+                  fb.textContent = "✓ Chính xác (" + (stmt.isTrue ? "Đúng" : "Sai") + ")";
+                } else {
+                  row.classList.add("tf-err");
+                  fb.className = "tf-feedback err";
+                  fb.textContent = "✗ Sai (Đáp án: " + (stmt.isTrue ? "Đúng" : "Sai") + ")";
+                }
+                textWrap.appendChild(fb);
+
+                if (showExplains && stmt.explain) {
+                  var tfExp = document.createElement("div");
+                  tfExp.className = "tf-explain";
+                  tfExp.textContent = "💡 " + stmt.explain;
+                  textWrap.appendChild(tfExp);
+                }
+              }
+
+              var btns = document.createElement("div");
+              btns.className = "tf-btns";
+              var btnT = document.createElement("button");
+              btnT.type = "button";
+              btnT.className = "tf-btn" + (stmt.userVal === true ? " active-true" : "");
+              btnT.textContent = "Đúng";
+              btnT.disabled = isSubmitted;
+
+              var btnF = document.createElement("button");
+              btnF.type = "button";
+              btnF.className = "tf-btn" + (stmt.userVal === false ? " active-false" : "");
+              btnF.textContent = "Sai";
+              btnF.disabled = isSubmitted;
+
+              btnT.addEventListener("click", function () {
+                if (isSubmitted) return;
+                stmt.userVal = true;
+                btnT.className = "tf-btn active-true";
+                btnF.className = "tf-btn";
+                updateNavButton(qObj.idx);
+                updateProgress();
+              });
+              btnF.addEventListener("click", function () {
+                if (isSubmitted) return;
+                stmt.userVal = false;
+                btnF.className = "tf-btn active-false";
+                btnT.className = "tf-btn";
+                updateNavButton(qObj.idx);
+                updateProgress();
+              });
+
+              btns.appendChild(btnT);
+              btns.appendChild(btnF);
+              row.appendChild(textWrap);
+              row.appendChild(btns);
+              tfList.appendChild(row);
+            });
+            card.appendChild(tfList);
+
+          } else {
+            var sBox = document.createElement("div");
+            sBox.className = "short-box";
+            var inp = document.createElement("input");
+            inp.type = "text";
+            inp.maxLength = 5;
+            inp.className = "short-input";
+            inp.placeholder = "Tối đa 5 kí tự";
+            inp.value = qObj.userText;
+            inp.disabled = isSubmitted;
+
+            if (isSubmitted) {
+              if (ev.status === "correct") inp.classList.add("in-ok");
+              else if (ev.status === "wrong") inp.classList.add("in-err");
+            }
+
+            inp.addEventListener("input", function () {
+              var cleaned = inp.value.replace(/[^0-9,\-.]/g, "").slice(0, 5);
+              if (inp.value !== cleaned) inp.value = cleaned;
+              qObj.userText = cleaned;
+              updateNavButton(qObj.idx);
+              updateProgress();
+            });
+
+            var hintSpan = document.createElement("span");
+            hintSpan.className = "short-hint";
+            hintSpan.textContent = qObj.hint;
+
+            sBox.appendChild(inp);
+            sBox.appendChild(hintSpan);
+            card.appendChild(sBox);
+
+            if (isSubmitted) {
+              var ansBox = document.createElement("div");
+              ansBox.className = "short-answer-box";
+              ansBox.innerHTML = "<strong>Đáp án chuẩn:</strong> " + qObj.answer + (showExplains ? " &nbsp;•&nbsp; <span>💡 " + qObj.detail + "</span>" : "");
+              card.appendChild(ansBox);
+            }
+          }
+
+          questionsContainer.appendChild(card);
+        });
+
+        if (visibleCount === 0) {
+          var empty = document.createElement("div");
+          empty.className = "q-card";
+          empty.style.textAlign = "center";
+          empty.style.color = "var(--muted)";
+          empty.textContent = "Không có câu hỏi nào thuộc mục đang lọc.";
+          questionsContainer.appendChild(empty);
+        }
+      }
+
+      function renderNavGrid() {
+        navGrid.innerHTML = "";
+        activeQuestions.forEach(function (qObj) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "nav-item";
+          btn.id = "nav-btn-" + qObj.idx;
+          btn.textContent = qObj.displayNum;
+          btn.addEventListener("click", function () {
+            var el = document.getElementById("q-card-" + qObj.idx);
+            if (el && el.classList.contains("hidden")) {
+              setFilter("all");
+              el = document.getElementById("q-card-" + qObj.idx);
+            }
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          navGrid.appendChild(btn);
+          updateNavButton(qObj.idx);
+        });
+      }
+
+      function updateNavButton(idx) {
+        var btn = document.getElementById("nav-btn-" + idx);
+        if (!btn) return;
+        var qObj = activeQuestions[idx];
+        btn.className = "nav-item";
+        if (!isSubmitted) {
+          var state = isQuestionDone(qObj);
+          if (state === "full") btn.classList.add("answered");
+          else if (state === "partial") btn.classList.add("partial");
+        } else {
+          var ev = evaluateQuestion(qObj);
+          if (ev.status === "skip") btn.classList.add("unanswered-after");
+          else if (ev.status === "correct") btn.classList.add("correct");
+          else btn.classList.add("wrong");
+        }
+      }
+
+      function updateProgress() {
+        var total = activeQuestions.length;
+        var done = 0;
+        activeQuestions.forEach(function (qObj) {
+          if (isQuestionDone(qObj) === "full") done++;
+        });
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        answeredCountText.textContent = "Đã làm: " + done + " / " + total;
+        percentText.textContent = pct + "%";
+        progressBar.style.width = pct + "%";
+      }
+
+      function updateLegend() {
+        legendBox.innerHTML = !isSubmitted
+          ? '<span><i class="dot dot-empty"></i> Chưa làm</span><span><i class="dot dot-partial"></i> Chưa đủ 4 ý</span><span><i class="dot dot-done"></i> Đã làm</span>'
+          : '<span><i class="dot dot-correct"></i> Đúng hết</span><span><i class="dot dot-wrong"></i> Sai / thiếu</span><span><i class="dot" style="background:#fcd34d;"></i> Bỏ trống</span>';
+      }
+
+      function setFilter(type) {
+        currentFilter = type;
+        var btns = document.querySelectorAll(".filter-btn");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("active", btns[i].getAttribute("data-filter") === type);
+        }
+        renderQuestions();
+      }
+
+      btnToggleExplains.addEventListener("click", function () {
+        showExplains = !showExplains;
+        btnToggleExplains.textContent = showExplains ? "💡 Ẩn giải thích" : "💡 Hiện giải thích";
+        renderQuestions();
+      });
+
+      btnSubmit.addEventListener("click", function () {
+        var notFull = 0;
+        activeQuestions.forEach(function (qObj) {
+          if (isQuestionDone(qObj) !== "full") notFull++;
+        });
+        if (notFull > 0) {
+          if (!window.confirm("Bạn còn " + notFull + " câu chưa hoàn thành đủ. Bạn vẫn muốn nộp bài chứ?")) return;
+        }
+
+        isSubmitted = true;
+        stopTimer();
+
+        var totalPts = 0, maxPts = 0;
+        var fullOk = 0, hasWrong = 0, skipped = 0;
+        var p1Ok = 0, p1Tot = 0;
+        var p2OkStmt = 0, p2TotStmt = 0;
+        var p3Ok = 0, p3Tot = 0;
+
+        activeQuestions.forEach(function (qObj) {
+          var ev = evaluateQuestion(qObj);
+          totalPts += ev.score;
+          maxPts += ev.max;
+          if (ev.status === "correct") fullOk++;
+          else if (ev.status === "wrong") hasWrong++;
+          else skipped++;
+
+          if (qObj.part === 1) { p1Tot++; if (ev.status === "correct") p1Ok++; }
+          else if (qObj.part === 2) { p2TotStmt += 4; p2OkStmt += ev.correctCount; }
+          else { p3Tot++; if (ev.status === "correct") p3Ok++; }
+        });
+
+        var score10 = maxPts > 0 ? ((totalPts / maxPts) * 10).toFixed(2) : "0.00";
+        scoreText.textContent = score10 + " / 10 điểm (" + totalPts.toFixed(2) + "/" + maxPts + " đ quy ước)";
+        statCorrect.textContent = "Đúng hoàn toàn: " + fullOk;
+        statWrong.textContent = "Có lỗi sai: " + hasWrong;
+        statSkip.textContent = "Bỏ trống: " + skipped;
+
+        var partsInfo = [];
+        if (p1Tot > 0) partsInfo.push("Phần I: " + p1Ok + "/" + p1Tot + " câu");
+        if (p2TotStmt > 0) partsInfo.push("Phần II: " + p2OkStmt + "/" + p2TotStmt + " ý");
+        if (p3Tot > 0) partsInfo.push("Phần III: " + p3Ok + "/" + p3Tot + " câu");
+        partBreakdown.textContent = "Chi tiết từng phần: " + partsInfo.join("  •  ");
+
+        resultCard.classList.add("show");
+        btnSubmit.classList.add("hidden");
+        btnScrollUnanswered.classList.add("hidden");
+        renderQuestions();
+        for (var j = 0; j < activeQuestions.length; j++) updateNavButton(j);
+        updateLegend();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      btnScrollUnanswered.addEventListener("click", function () {
+        for (var i = 0; i < activeQuestions.length; i++) {
+          if (isQuestionDone(activeQuestions[i]) !== "full") {
+            var el = document.getElementById("q-card-" + i);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+        }
+        alert("Tuyệt vời! Bạn đã hoàn thành tất cả các câu hỏi.");
+      });
+
+      var filterBtns = document.querySelectorAll(".filter-btn");
+      for (var fb = 0; fb < filterBtns.length; fb++) {
+        filterBtns[fb].addEventListener("click", function () {
+          setFilter(this.getAttribute("data-filter"));
+        });
+      }
+
+      btnApplyRestart.addEventListener("click", initQuiz);
+      partSelect.addEventListener("change", initQuiz);
+      btnRestartSide.addEventListener("click", function () {
+        if (!isSubmitted && !window.confirm("Bạn muốn làm lại bài từ đầu (xóa các lựa chọn hiện tại)?")) return;
+        initQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      initQuiz();
+    })();
+  </script>
+</body>
+</html>
