@@ -219,7 +219,6 @@
       background: #fff;
     }
 
-    /* Tối ưu riêng cho màn hình điện thoại */
     @media (max-width: 640px) {
       .home-header { padding: 18px 14px; }
       .home-header h1 { font-size: 1.22rem; }
@@ -280,7 +279,7 @@
         { name: "Tiếng Anh 11", file: "anh11.html", desc: "100 câu (Ngôn ngữ, Đục lỗ, Đọc hiểu) • Có dịch", tag: "Anh 11", icon: "📘", color: "#1e40af" },
         { name: "Sinh học 11", file: "sinh11.html", desc: "36 TN + 9 Đúng/Sai + 8 Trả lời ngắn • Có giải thích", tag: "Sinh 11", icon: "🧬", color: "#0f766e" },
         { name: "Tin học 11", file: "tin11.html", desc: "24 TN + 8 Đúng/Sai + 6 Tự luận", tag: "Tin 11", icon: "💻", color: "#0284c7" },
-        { name: "Hóa học 11", file: "hoa11.html", desc: "48 TN + 8 Đ/S + 14 Trả lời ngắn + 12 Tự luận", tag: "Hóa 11", icon: "⚗️", color: "#7c3aed" },
+        { name: "Hóa học 11", file: "hoa11.html", desc: "36 TN + 8 Đúng/Sai + 8 Trả lời ngắn + 5 Tự luận", tag: "Hóa 11", icon: "⚗️", color: "#7c3aed" },
         { name: "Lịch sử 11", file: "su11.html", desc: "29 TN + 9 Đúng/Sai (37 ý)", tag: "Sử 11", icon: "📜", color: "#b91c1c" }
       ];
 
@@ -307,7 +306,7 @@
         }
       }
 
-      // Tự động tối ưu giao diện điện thoại cho mọi bài thi mở trên web (GitHub Pages / Netlify / file tải từ máy)
+      // Tự động tối ưu giao diện điện thoại cho mọi bài thi mở trên web
       function injectMobileQuizUI() {
         clearMobTimer();
         try {
@@ -421,17 +420,23 @@
             if (quizFrame.contentWindow) quizFrame.contentWindow.scrollTo({ top: 0, behavior: "smooth" });
           });
 
-          mobSyncTimer = setInterval(function () {
-            if (quizSec) {
-              bottomBar.style.display = quizSec.classList.contains("active") ? "" : "none";
+          function syncMobBar() {
+            // Chỉ ẩn bottom bar nếu thực sự có #quizSection và đang không active
+            if (quizSec && !quizSec.classList.contains("active")) {
+              bottomBar.style.display = "none";
+            } else {
+              bottomBar.style.display = "";
             }
             var a = ansText ? ansText.textContent.replace("Đã làm: ", "") : "";
             var t = timerEl ? timerEl.textContent : "";
-            mobInfo.innerHTML = a + "<br/><span style='color:#64748b;font-weight:600;'>⏱ " + t + "</span>";
+            mobInfo.innerHTML = a + (t ? "<br/><span style='color:#64748b;font-weight:600;'>⏱ " + t + "</span>" : "");
             var submitted = btnSubmit.classList.contains("hidden");
             mobSubmit.style.display = submitted ? "none" : "inline-block";
             mobTop.style.display = submitted ? "inline-block" : "none";
-          }, 300);
+          }
+
+          syncMobBar();
+          mobSyncTimer = setInterval(syncMobBar, 800);
         } catch (err) {
           // Chạy cục bộ file:// trên máy tính bị trình duyệt hạn chế can thiệp vào iframe
         }
@@ -535,7 +540,7 @@
       });
 
       btnBackHome.addEventListener("click", function () {
-        if (!window.confirm("Quay lại trang chọn môn? (Bài đang làm chưa nộp sẽ được đặt lại)")) return;
+        if (!window.confirm("Quay lại trang chọn môn? (Các môn không bật tự động lưu sẽ đặt lại bài đang làm)")) return;
         clearMobTimer();
         quizFrame.removeAttribute("srcdoc");
         quizFrame.src = "about:blank";
@@ -558,8 +563,14 @@
             subjects.forEach(function (s) { existing[s.file.toLowerCase()] = true; });
             var added = 0;
             files.forEach(function (f) {
-              if (f.type === "file" && /\.html?$/i.test(f.name) && f.name.toLowerCase() !== "index.html") {
-                if (!existing[f.name.toLowerCase()]) {
+              var fname = f.name.toLowerCase();
+              if (
+                f.type === "file" &&
+                /\.html?$/i.test(fname) &&
+                fname !== "index.html" &&
+                !/backup|draft|test|copy|nhap/.test(fname)
+              ) {
+                if (!existing[fname]) {
                   subjects.push({
                     name: f.name.replace(/\.html?$/i, "").toUpperCase(),
                     file: f.name,
