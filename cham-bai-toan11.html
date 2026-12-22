@@ -296,8 +296,7 @@
       <div class="row" style="margin-top:10px;">
         <label for="modelSelect" style="font-size:.86rem;font-weight:700;">Model:</label>
         <select id="modelSelect" class="select model-select" aria-label="Chọn model Gemini">
-          <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (nhanh)</option>
-          <option value="gemini-2.5-flash">Gemini 2.5 Flash (chính xác hơn)</option>
+          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (nhanh)</option>
         </select>
       </div>
       <p class="hint">
@@ -468,8 +467,10 @@
       });
 
       var savedModel = localStorage.getItem(MODEL_KEY);
-      if (savedModel === "gemini-2.5-flash-lite" || savedModel === "gemini-2.5-flash") {
+      if (savedModel === "gemini-3.5-flash-lite") {
         modelSelect.value = savedModel;
+      } else {
+        localStorage.setItem(MODEL_KEY, "gemini-3.5-flash-lite");
       }
       modelSelect.addEventListener("change", function () {
         localStorage.setItem(MODEL_KEY, modelSelect.value);
@@ -738,7 +739,7 @@
           return { inline_data: { mime_type: img.mimeType, data: img.base64 } };
         });
 
-        var model = modelSelect.value || "gemini-2.5-flash-lite";
+        var model = modelSelect.value || "gemini-3.5-flash-lite";
         var url = "https://generativelanguage.googleapis.com/v1beta/models/" +
           encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
         var payload = JSON.stringify({
