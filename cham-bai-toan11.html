@@ -242,7 +242,7 @@
 <body>
   <header class="header">
     <div class="header-inner">
-      <h1>📐 Toán học 11 — Chấm bài bằng ảnh (Bản v5)</h1>
+      <h1>📐 Toán học 11 — Chấm bài bằng ảnh (Bản v6)</h1>
       <p>Hỗ trợ nhiều ảnh (đề + bài làm) • Bước đọc lại đề/OCR xác nhận trước khi chấm • MathJax sửa lỗi <code>aligned</code></p>
     </div>
   </header>
@@ -317,8 +317,10 @@
         </div>
 
         <div class="ocr-box" id="ocrBox">
-          <div style="font-weight:700; color:#065f46; margin-bottom:6px;">Bản đọc lại đề (sửa trực tiếp nếu AI đọc sai ký hiệu rồi bấm Chấm bài ngay):</div>
+          <div style="font-weight:700; color:#065f46; margin-bottom:6px;">Bản đọc lại đề (sửa text rồi kiểm tra khung căn công thức ngay dưới):</div>
           <textarea id="ocrText" class="textarea" style="min-height:70px;"></textarea>
+          <div style="font-size:0.82rem; font-weight:700; color:#0f172a; margin-top:10px; margin-bottom:4px;">Xem trước công thức đã căn chỉnh (MathJax):</div>
+          <div id="ocrPreview" class="result-box" style="margin-top:0;"></div>
         </div>
       </div>
     </section>
@@ -367,6 +369,7 @@
       var statusText = document.getElementById("statusText");
       var ocrBox = document.getElementById("ocrBox");
       var ocrText = document.getElementById("ocrText");
+      var ocrPreview = document.getElementById("ocrPreview");
       var errorBox = document.getElementById("errorBox");
       var resultBox = document.getElementById("resultBox");
       var emptyResultHint = document.getElementById("emptyResultHint");
@@ -492,7 +495,8 @@
       imgInputGallery.addEventListener("change", function (e) { addImageFiles(e.target.files); e.target.value = ""; });
       imgInputCamera.addEventListener("change", function (e) { addImageFiles(e.target.files); e.target.value = ""; });
 
-      function renderFormattedResult(raw) {
+      function renderHtmlToTarget(targetEl, raw) {
+        if (!targetEl) return;
         var text = (raw || "")
           .replace(/\r\n/g, "\n")
           .replace(/&/g, "&amp;")
@@ -520,7 +524,7 @@
           var trimmed = line.trim();
           if (/^MATHBLOCKTOKEN\d+ENDTOKEN$/.test(trimmed)) {
             if (inList) { html.push("</ul>"); inList = false; }
-            html.push("<div style='margin:8px 0;'>" + trimmed + "</div>");
+            html.push("<div style='margin:8px 0; text-align:center;'>" + trimmed + "</div>");
             return;
           }
           if (trimmed === "---") {
@@ -552,13 +556,31 @@
           return mathBlocks[Number(idx)];
         });
 
-        resultBox.innerHTML = finalHtml;
-        resultBox.classList.add("show");
+        targetEl.innerHTML = finalHtml;
+        targetEl.classList.add("show");
         if (window.MathJax && window.MathJax.typesetPromise) {
-          if (window.MathJax.typesetClear) MathJax.typesetClear([resultBox]);
-          MathJax.typesetPromise([resultBox]).catch(function () {});
+          if (window.MathJax.typesetClear) MathJax.typesetClear([targetEl]);
+          MathJax.typesetPromise([targetEl]).catch(function () {});
         }
       }
+
+      function renderFormattedResult(raw) {
+        renderHtmlToTarget(resultBox, raw);
+      }
+
+      function renderOcrPreview() {
+        var raw = (ocrText.value || "").trim();
+        if (!raw) {
+          if (ocrPreview) {
+            ocrPreview.classList.remove("show");
+            ocrPreview.innerHTML = "";
+          }
+          return;
+        }
+        renderHtmlToTarget(ocrPreview, raw);
+      }
+
+      ocrText.addEventListener("input", renderOcrPreview);
 
       function callGemini(parts, onDone, label) {
         var apiKey = apiKeyInput.value.trim() || localStorage.getItem(STORAGE_KEY) || "";
@@ -616,12 +638,13 @@
 
       btnOcrCheck.addEventListener("click", function () {
         var ocrPrompt = [{
-          text: "Hãy đọc chính xác đề bài Toán 11 (và tóm tắt ngắn gọn bài làm nếu có) từ các ảnh đính kèm. Chép lại công thức bằng LaTeX chuẩn. Nếu ký hiệu nào mờ/dễ nhầm (căn bậc 2/3, giới hạn, mũ, dấu), đánh dấu [MỜ?]. Không giải bài."
+          text: "Hãy đọc từng câu Toán 11 từ ảnh đính kèm. Mỗi câu tách thành 1 mục riêng (không trùng nhãn, bỏ qua dòng lý thuyết bị cắt cụt). Với mỗi câu ghi: [Nhãn] — Đọc thường: ... — Công thức: $$...$$ — Kiểm tra 0/0: OK hoặc [NGHI NGỜ ĐỀ]. Đánh dấu [MỜ?] nếu ký hiệu mờ. Không giải bài."
         }];
         callGemini(ocrPrompt, function (text) {
           ocrBox.classList.add("show");
           ocrText.value = text.trim();
-          statusText.textContent = "Đã đọc lại đề — hãy kiểm tra trước khi chấm.";
+          renderOcrPreview();
+          statusText.textContent = "Đã đọc lại đề — hãy kiểm tra khung căn công thức trước khi chấm.";
         }, "Đang đọc lại đề từ ảnh...");
       });
 
