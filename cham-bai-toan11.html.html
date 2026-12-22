@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Toán 11 — Chấm bài bằng ảnh (Bản v4 - Hướng dẫn, Prompt mới &amp; MathJax)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+    .header {
+      background: linear-gradient(135deg, #064e3b, #059669);
+      color: #fff;
+      padding: 16px;
+    }
+    .header-inner { max-width: 960px; margin: 0 auto; }
+    .header h1 { font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; }
+    .header p { font-size: 0.88rem; opacity: 0.92; }
+    .container { max-width: 960px; margin: 16px auto 0; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+    .input:focus, .textarea:focus, .select:focus { border-color: var(--primary); }
+    .textarea { min-height: 86px; resize: vertical; }
+    .key-wrap { display: flex; gap: 8px; flex-wrap: wrap; width: 100%; }
+    .key-wrap .input { flex: 1; min-width: 220px; }
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger-outline { background: #fff; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-danger-outline:hover { background: var(--danger-soft); }
+    .hint { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .chip-btn {
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip-btn:hover {
+      background: var(--primary-soft);
+      border-color: #6ee7b7;
+      color: var(--primary-dark);
+    }
+    .chip-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .upload-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      background: #f8fafc;
+      transition: border-color 0.15s;
+    }
+    .upload-zone:hover { border-color: var(--primary); }
+    .preview-wrap {
+      margin-top: 12px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .preview-wrap.show { display: flex; }
+    .preview-img {
+      max-width: 100%;
+      max-height: 420px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      object-fit: contain;
+      background: #fff;
+    }
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .badge-warn { background: var(--warning-soft); color: var(--warning); }
+    .result-box {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      overflow-x: auto;
+    }
+    .result-box.show { display: block; }
+    .result-box h3 {
+      font-size: 1.02rem;
+      color: #065f46;
+      margin: 14px 0 6px;
+    }
+    .result-box h3:first-child { margin-top: 0; }
+    .result-box hr {
+      margin: 12px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+    .result-box ul { margin: 6px 0 8px 20px; }
+    .result-box li { margin-bottom: 4px; }
+    .result-box mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+    .error-box {
+      display: none;
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .error-box.show { display: block; }
+    .status-text { font-size: 0.88rem; font-weight: 600; color: var(--primary-dark); }
+    .guide-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+    }
+    .guide-box ul { margin: 6px 0 10px 20px; }
+    .guide-box li { margin-bottom: 5px; }
+    .guide-box strong { color: #065f46; }
+    @media (max-width: 600px) {
+      .header { padding: 12px 14px; }
+      .header h1 { font-size: 1.05rem; }
+      .header p { font-size: 0.8rem; }
+      .card { padding: 13px; }
+      .result-box { padding: 12px; font-size: 0.92rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1>📐 Toán học 11 — Chấm bài bằng ảnh (Bản v4)</h1>
+      <p>MathJax sửa lỗi <code>aligned</code> • Prompt mới • Hướng dẫn sử dụng &amp; lưu ý an toàn</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. CẤU HÌNH API KEY -->
+    <section class="card">
+      <div class="card-title">
+        <span>1. API Key Gemini (tự nhập để dùng thử)</span>
+        <span class="badge badge-warn" id="keyStatus">Chưa lưu key</span>
+      </div>
+      <div class="key-wrap">
+        <input type="password" id="apiKeyInput" class="input" placeholder="Dán Gemini API Key của bạn vào đây" />
+        <button type="button" class="btn btn-primary" id="btnSaveKey">Lưu tạm</button>
+        <button type="button" class="btn btn-danger-outline" id="btnClearKey">Xóa key</button>
+      </div>
+      <p class="hint">
+        Key chỉ lưu trong <code>localStorage</code> trên máy này, không nhúng vào mã nguồn GitHub Pages.
+      </p>
+    </section>
+
+    <!-- 2. CHỌN / CHỤP ẢNH BÀI LÀM -->
+    <section class="card">
+      <div class="card-title">
+        <span>2. Tải hoặc chụp ảnh bài làm Toán</span>
+        <span class="badge" id="imgInfo">Chưa có ảnh</span>
+      </div>
+
+      <div class="upload-zone">
+        <div class="row" style="justify-content:center;">
+          <label class="btn btn-primary" for="imgInputGallery">📁 Chọn ảnh từ máy</label>
+          <input type="file" id="imgInputGallery" accept="image/*" style="display:none" />
+          <label class="btn btn-outline" for="imgInputCamera">📷 Chụp ảnh trực tiếp</label>
+          <input type="file" id="imgInputCamera" accept="image/*" capture="environment" style="display:none" />
+        </div>
+        <p class="hint">Hỗ trợ JPG, PNG, WebP. Ảnh tự thu gọn tối đa 1600px trước khi gửi để nhanh hơn.</p>
+      </div>
+
+      <div class="preview-wrap" id="previewWrap">
+        <img id="previewImg" class="preview-img" alt="Ảnh bài làm xem trước" />
+        <button type="button" class="btn btn-outline" id="btnRemoveImg">✖ Bỏ ảnh này</button>
+      </div>
+    </section>
+
+    <!-- 3. YÊU CẦU CHẤM -->
+    <section class="card">
+      <div class="card-title"><span>3. Yêu cầu chấm (đề bài + yêu cầu muốn AI làm)</span></div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <select id="modeSelect" class="select">
+          <option value="giai_thich_ky">Giải thích kỹ từng bước (dễ hiểu, vì sao làm vậy, nhắc công thức)</option>
+          <option value="cham_nhanh">Chấm nhanh (Đúng/Sai, lỗi chính, điểm ước lượng, đáp số cuối)</option>
+          <option value="tu_luan">Chấm tự luận chuẩn (4 mục gọn rõ)</option>
+          <option value="goi_y">Không cho điểm, chỉ gợi ý sửa chỗ sai</option>
+        </select>
+
+        <div>
+          <div class="hint" style="margin-top:0; margin-bottom:6px;">Chọn nhanh yêu cầu (bấm để chèn/bỏ vào ô bên dưới):</div>
+          <div class="quick-chips" id="quickChips">
+            <button type="button" class="chip-btn" data-text="Giải thích kỹ như giảng cho người mới học.">💡 Giải thích kỹ</button>
+            <button type="button" class="chip-btn" data-text="Chỉ cần chấm nhanh, không viết lại toàn bộ lời giải.">⚡ Chấm nhanh</button>
+            <button type="button" class="chip-btn" data-text="Giải thích vì sao thêm bớt hoặc chọn cách biến đổi này.">❓ Vì sao làm bước này</button>
+            <button type="button" class="chip-btn" data-text="Nhắc công thức/hằng đẳng thức đã áp dụng.">📌 Nhắc công thức</button>
+            <button type="button" class="chip-btn" data-text="Chỉ rõ lỗi sai hay gặp và cho 1 cách giải khác ngắn hơn.">⚠️ Lỗi &amp; cách khác</button>
+          </div>
+        </div>
+
+        <textarea id="extraPrompt" class="textarea" placeholder="Nhập đề bài (nếu ảnh thiếu) + yêu cầu cụ thể bạn muốn AI làm. VD: Đề: Tính lim_{x->2} (sqrt(x+2) - cbrt(3x+2))/(x-2). Yêu cầu: giải thích kỹ bước nhân liên hợp."></textarea>
+
+        <div class="row" style="justify-content:space-between;">
+          <div class="row">
+            <button type="button" class="btn btn-primary" id="btnGrade">✔ Chấm bài ngay</button>
+            <button type="button" class="btn btn-outline" id="btnMockTest">🧪 Chạy thử bài Toán 11 giả định</button>
+          </div>
+          <span class="status-text" id="statusText"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KẾT QUẢ -->
+    <section class="card">
+      <div class="card-title"><span>4. Kết quả chấm &amp; nhận xét</span></div>
+      <div class="error-box" id="errorBox"></div>
+      <div class="result-box" id="resultBox"></div>
+      <p class="hint" id="emptyResultHint">Chọn ảnh bài làm và bấm “Chấm bài ngay” (hoặc bấm “Chạy thử bài Toán 11 giả định” để xem kết quả mẫu).</p>
+    </section>
+
+    <!-- 5. HƯỚNG DẪN SỬ DỤNG & LƯU Ý -->
+    <section class="card">
+      <div class="card-title"><span>5. Hướng dẫn sử dụng &amp; lưu ý quan trọng</span></div>
+      <div class="guide-box">
+        <strong>Cách dùng nhanh</strong>
+        <ul>
+          <li><strong>Lưu key tạm</strong> ở mục 1 (dùng key của riêng bạn), tải/chụp ảnh bài làm ở mục 2, ghi đề + yêu cầu ở mục 3 rồi bấm <strong>Chấm bài ngay</strong>.</li>
+          <li>Dùng <strong>Chấm nhanh</strong> khi chỉ cần rà đáp án; chọn <strong>Giải thích kỹ</strong> ở những câu thực sự vướng.</li>
+        </ul>
+        <strong>Lưu ý bảo mật &amp; kỹ thuật</strong>
+        <ul>
+          <li><strong>Không nhúng API Key vào file HTML</strong> khi đẩy lên GitHub Pages; không dán key trên máy tính/điện thoại công cộng. Nếu lỡ lộ key, thu hồi ngay trong Google AI Studio.</li>
+          <li><strong>Hạn mức &amp; nhịp bấm:</strong> 3 đề Toán/ngày thường không quá tải so với hạn mức tham khảo (RPM/TPM/RPD), nhưng tránh bấm liên tục nhiều ảnh trong 1 phút để hạn chế lỗi quá tải tạm thời.</li>
+          <li><strong>Độ chính xác ảnh:</strong> chụp thẳng hàng, đủ sáng, không lóa; chữ viết tay mờ hoặc hình vẽ phức tạp AI có thể đọc nhầm nên vẫn cần đối chiếu lại.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "toan11_gemini_api_key";
+      var apiKeyInput = document.getElementById("apiKeyInput");
+      var keyStatus = document.getElementById("keyStatus");
+      var btnSaveKey = document.getElementById("btnSaveKey");
+      var btnClearKey = document.getElementById("btnClearKey");
+      var imgInputGallery = document.getElementById("imgInputGallery");
+      var imgInputCamera = document.getElementById("imgInputCamera");
+      var previewWrap = document.getElementById("previewWrap");
+      var previewImg = document.getElementById("previewImg");
+      var imgInfo = document.getElementById("imgInfo");
+      var btnRemoveImg = document.getElementById("btnRemoveImg");
+      var modeSelect = document.getElementById("modeSelect");
+      var quickChips = document.getElementById("quickChips");
+      var extraPrompt = document.getElementById("extraPrompt");
+      var btnGrade = document.getElementById("btnGrade");
+      var btnMockTest = document.getElementById("btnMockTest");
+      var statusText = document.getElementById("statusText");
+      var errorBox = document.getElementById("errorBox");
+      var resultBox = document.getElementById("resultBox");
+      var emptyResultHint = document.getElementById("emptyResultHint");
+
+      var currentImageBase64 = "";
+      var currentMimeType = "image/jpeg";
+
+      quickChips.addEventListener("click", function (e) {
+        var btn = e.target.closest(".chip-btn");
+        if (!btn) return;
+        var snippet = btn.getAttribute("data-text") || "";
+        if (!snippet) return;
+        var current = extraPrompt.value.trim();
+        if (current.indexOf(snippet) !== -1) {
+          extraPrompt.value = current.replace(snippet, "").replace(/\n{2,}/g, "\n").trim();
+          btn.classList.remove("active");
+        } else {
+          extraPrompt.value = current ? (current + "\n" + snippet) : snippet;
+          btn.classList.add("active");
+        }
+        extraPrompt.focus();
+      });
+
+      function updateKeyUI() {
+        var saved = localStorage.getItem(STORAGE_KEY) || "";
+        apiKeyInput.value = saved;
+        if (saved) {
+          keyStatus.textContent = "Đã lưu key tạm";
+          keyStatus.classList.remove("badge-warn");
+        } else {
+          keyStatus.textContent = "Chưa lưu key";
+          keyStatus.classList.add("badge-warn");
+        }
+      }
+
+      btnSaveKey.addEventListener("click", function () {
+        var val = apiKeyInput.value.trim();
+        if (!val) {
+          showError("Vui lòng nhập API Key trước khi lưu.");
+          return;
+        }
+        localStorage.setItem(STORAGE_KEY, val);
+        hideError();
+        updateKeyUI();
+      });
+
+      btnClearKey.addEventListener("click", function () {
+        localStorage.removeItem(STORAGE_KEY);
+        updateKeyUI();
+      });
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.add("show");
+      }
+      function hideError() {
+        errorBox.textContent = "";
+        errorBox.classList.remove("show");
+      }
+
+      // Giữ nguyên khối $$...$$ / \[...\] (kể cả aligned) và định dạng *nghiêng* + **đậm**
+      function renderFormattedResult(raw) {
+        var text = (raw || "")
+          .replace(/\r\n/g, "\n")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+
+        var mathBlocks = [];
+        text = text.replace(/(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\])/g, function (match) {
+          var token = "MATHBLOCKTOKEN" + mathBlocks.length + "ENDTOKEN";
+          mathBlocks.push(match);
+          return token;
+        });
+
+        function inlineFormat(str) {
+          return str
+            .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+            .replace(/(^|[^*])\*(?!\*)([^*]+?)\*(?!\*)/g, "$1<em>$2</em>");
+        }
+
+        var lines = text.split("\n");
+        var html = [];
+        var inList = false;
+
+        lines.forEach(function (line) {
+          var trimmed = line.trim();
+
+          if (/^MATHBLOCKTOKEN\d+ENDTOKEN$/.test(trimmed)) {
+            if (inList) { html.push("</ul>"); inList = false; }
+            html.push("<div style='margin:8px 0;'>" + trimmed + "</div>");
+            return;
+          }
+          if (trimmed === "---") {
+            if (inList) { html.push("</ul>"); inList = false; }
+            html.push("<hr>");
+            return;
+          }
+          if (/^#{1,4}\s+/.test(trimmed)) {
+            if (inList) { html.push("</ul>"); inList = false; }
+            html.push("<h3>" + inlineFormat(trimmed.replace(/^#{1,4}\s+/, "")) + "</h3>");
+            return;
+          }
+          if (/^[\*\-•]\s+/.test(trimmed)) {
+            if (!inList) { html.push("<ul>"); inList = true; }
+            html.push("<li>" + inlineFormat(trimmed.replace(/^[\*\-•]\s+/, "")) + "</li>");
+            return;
+          }
+          if (trimmed === "") {
+            if (inList) { html.push("</ul>"); inList = false; }
+            html.push("<div style='height:6px;'></div>");
+            return;
+          }
+          if (inList) {
+            html.push("</ul>");
+            inList = false;
+          }
+          html.push("<div>" + inlineFormat(line) + "</div>");
+        });
+        if (inList) html.push("</ul>");
+
+        var finalHtml = html.join("\n").replace(/MATHBLOCKTOKEN(\d+)ENDTOKEN/g, function (_, idx) {
+          return mathBlocks[Number(idx)];
+        });
+
+        resultBox.innerHTML = finalHtml;
+        resultBox.classList.add("show");
+
+        if (window.MathJax && window.MathJax.typesetPromise) {
+          if (window.MathJax.typesetClear) {
+            MathJax.typesetClear([resultBox]);
+          }
+          MathJax.typesetPromise([resultBox]).catch(function () {});
+        }
+      }
+
+      function handleImageFile(file) {
+        if (!file) return;
+        hideError();
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          var img = new Image();
+          img.onload = function () {
+            var maxSide = 1600;
+            var w = img.width;
+            var h = img.height;
+            if (w > maxSide || h > maxSide) {
+              var ratio = Math.min(maxSide / w, maxSide / h);
+              w = Math.round(w * ratio);
+              h = Math.round(h * ratio);
+            }
+            var canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            var ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            var dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+            currentMimeType = "image/jpeg";
+            currentImageBase64 = dataUrl.split(",")[1];
+            previewImg.src = dataUrl;
+            previewWrap.classList.add("show");
+            imgInfo.textContent = w + "×" + h + " px (đã nén)";
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      imgInputGallery.addEventListener("change", function (e) {
+        handleImageFile(e.target.files && e.target.files[0]);
+      });
+      imgInputCamera.addEventListener("change", function (e) {
+        handleImageFile(e.target.files && e.target.files[0]);
+      });
+
+      btnRemoveImg.addEventListener("click", function () {
+        currentImageBase64 = "";
+        previewImg.removeAttribute("src");
+        previewWrap.classList.remove("show");
+        imgInfo.textContent = "Chưa có ảnh";
+        imgInputGallery.value = "";
+        imgInputCamera.value = "";
+      });
+
+      // Chạy thử với 1 bài Toán 11 giả định (giới hạn có căn bậc 2 & căn bậc 3)
+      btnMockTest.addEventListener("click", function () {
+        hideError();
+        emptyResultHint.style.display = "none";
+        var mockSample =
+          "### 1. Đề bài giả định & Đánh giá\n" +
+          "* **Đề:** $\\lim_{x \\to 2} \\frac{\\sqrt{x+2} - \\sqrt[3]{3x+2}}{x-2}$ (dạng vô định $\\frac{0}{0}$).\n" +
+          "* **Kết quả:** **ĐÚNG** đáp số cuối cùng ($0$), nhưng phần biến đổi liên hợp bậc ba ở bài làm hơi rối.\n" +
+          "* **Điểm ước lượng:** **0.75 / 1.0**.\n" +
+          "---\n" +
+          "### 2. Giải thích kỹ từng bước\n" +
+          "* **Vì sao tách thành 2 phân thức?** Thay $x=2$ vào $\\sqrt{x+2}$ và $\\sqrt[3]{3x+2}$ đều bằng $2$, nên thêm bớt $2$ để khử dạng $\\frac{0}{0}$.\n" +
+          "* **Công thức dùng:** $a^2 - b^2 = (a-b)(a+b)$ và $a^3 - b^3 = (a-b)(a^2+ab+b^2)$.\n" +
+          "---\n" +
+          "### 3. Lời giải chuẩn gọn\n" +
+          "$$\\begin{aligned} L &= \\lim_{x \\to 2} \\left[ \\frac{\\sqrt{x+2}-2}{x-2} + \\frac{2-\\sqrt[3]{3x+2}}{x-2} \\right] \\\\ &= \\frac{1}{\\sqrt{4}+2} + \\frac{-3}{4 + 2\\cdot 2 + 4} = \\frac{1}{4} - \\frac{3}{12} = 0 \\end{aligned}$$\n" +
+          "*Lưu ý: nhớ kiểm tra kỹ dấu trừ khi khai triển $2^3 - (3x+2) = 6 - 3x = -3(x-2)$.*";
+        renderFormattedResult(mockSample);
+        statusText.textContent = "Đã chạy thử bài giả định.";
+      });
+
+      function buildPrompt() {
+        var mode = modeSelect.value;
+        var modeInstruction =
+          mode === "cham_nhanh"
+            ? "Chấm nhanh gọn: 1) Đúng/Sai, 2) Lỗi chính (nếu có), 3) Điểm ước lượng, 4) Đáp số cuối. Không viết lại toàn bộ lời giải nếu không cần."
+            : mode === "tu_luan"
+            ? "Chấm tự luận chuẩn đúng 4 mục gọn rõ: 1) Đúng/Sai, 2) Lỗi cụ thể, 3) Điểm ước lượng, 4) Lời giải chuẩn."
+            : mode === "goi_y"
+            ? "Không cho điểm, chỉ chỉ ra chỗ sai/thiếu và gợi ý cách sửa, không làm thay toàn bộ bài."
+            : "Chấm bài và giải thích kỹ từng bước: vì sao làm bước đó, nhắc công thức đã dùng, chỉ rõ lỗi sai/thiếu, trình bày lời giải chuẩn.";
+
+        var userReq = extraPrompt.value.trim();
+
+        return (
+          "Bạn là giáo viên Toán lớp 11. Trả lời bằng tiếng Việt rõ ràng, dùng LaTeX chuẩn ($...$ cùng dòng, $$...$$ dòng riêng).\n" +
+          "Chế độ: " + modeInstruction + "\n" +
+          "Không dùng \\begin{aligned} nếu không cần; nếu dùng thì bọc gọn trong $$...$$.\n" +
+          "Nếu chữ viết tay mờ hoặc không chắc chắn, nói rõ chỗ đó thay vì đoán bừa.\n" +
+          (userReq ? "Đề bài & yêu cầu cụ thể từ học sinh:\n" + userReq : "Đề bài & yêu cầu: đọc từ ảnh và chấm theo chế độ đã chọn.")
+        );
+      }
+
+      btnGrade.addEventListener("click", function () {
+        hideError();
+        var apiKey = apiKeyInput.value.trim() || localStorage.getItem(STORAGE_KEY) || "";
+        if (!apiKey) {
+          showError("Bạn chưa nhập API Key Gemini. Hãy dán key ở mục 1 (hoặc bấm 'Chạy thử bài Toán 11 giả định').");
+          return;
+        }
+        if (!currentImageBase64) {
+          showError("Bạn chưa chọn hoặc chụp ảnh bài làm.");
+          return;
+        }
+
+        var prompt = buildPrompt();
+        btnGrade.disabled = true;
+        statusText.textContent = "Đang gửi ảnh và chấm bài...";
+        emptyResultHint.style.display = "none";
+        resultBox.classList.remove("show");
+
+        var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + encodeURIComponent(apiKey);
+        fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: currentMimeType, data: currentImageBase64 } }
+              ]
+            }]
+          })
+        })
+          .then(function (res) {
+            return res.json().then(function (data) {
+              if (!res.ok) {
+                var msg = (data && data.error && data.error.message) ? data.error.message : ("HTTP " + res.status);
+                throw new Error(msg);
+              }
+              return data;
+            });
+          })
+          .then(function (data) {
+            var text =
+              data &&
+              data.candidates &&
+              data.candidates[0] &&
+              data.candidates[0].content &&
+              data.candidates[0].content.parts
+                ? data.candidates[0].content.parts.map(function (p) { return p.text || ""; }).join("\n")
+                : "Không nhận được nội dung phản hồi từ API.";
+            renderFormattedResult(text);
+            statusText.textContent = "Đã chấm xong.";
+          })
+          .catch(function (err) {
+            showError("Lỗi khi gọi Gemini API: " + err.message);
+            statusText.textContent = "";
+          })
+          .finally(function () {
+            btnGrade.disabled = false;
+          });
+      });
+
+      updateKeyUI();
+    })();
+  </script>
+</body>
+</html>
