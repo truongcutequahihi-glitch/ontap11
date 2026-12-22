@@ -101,7 +101,6 @@
     .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn-outline:hover { background: #f8fafc; }
-    .btn-outline:disabled, .btn-danger-outline:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-danger-outline { background: #fff; color: var(--danger); border: 1px solid #fecaca; }
     .btn-danger-outline:hover { background: var(--danger-soft); }
     .hint { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
@@ -131,35 +130,6 @@
       transition: border-color 0.15s;
     }
     .upload-zone:hover { border-color: var(--primary); }
-    .upload-zone.dragover { border-color: var(--primary); background: var(--primary-soft); }
-    .key-row { display: grid; grid-template-columns: minmax(220px, 1fr) auto auto auto; gap: 8px; }
-    .key-row .input { min-width: 0; }
-    .model-select { max-width: 260px; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .action-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .status-text { min-height: 24px; }
-    .status-text.loading::before {
-      content: "";
-      display: inline-block;
-      width: 12px;
-      height: 12px;
-      margin-right: 7px;
-      border: 2px solid #a7f3d0;
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      vertical-align: -2px;
-      animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .result-toolbar { display: none; gap: 8px; }
-    .result-toolbar.show { display: flex; }
-    .ocr-preview { margin-top: 0; }
-    .thumb-del { min-width: 28px; }
-    .key-row .input::-ms-reveal { display: none; }
-    @media (prefers-reduced-motion: reduce) {
-      .status-text.loading::before { animation: none; }
-    }
-    :focus-visible { outline: 3px solid rgba(5, 150, 105, 0.28); outline-offset: 2px; }
     .gallery-grid {
       margin-top: 12px;
       display: grid;
@@ -266,9 +236,6 @@
       .header p { font-size: 0.8rem; }
       .card { padding: 13px; }
       .result-box { padding: 12px; font-size: 0.92rem; }
-      .key-row { grid-template-columns: minmax(0, 1fr) auto; }
-      .key-row .input { grid-column: 1 / -1; }
-      .model-select { max-width: none; }
     }
   </style>
 </head>
@@ -287,7 +254,7 @@
         <span>1. API Key Gemini (tự nhập để dùng thử)</span>
         <span class="badge badge-warn" id="keyStatus">Chưa lưu key</span>
       </div>
-      <div class="key-row">
+      <div class="key-row" style="display:grid;grid-template-columns:minmax(220px,1fr) auto auto auto;gap:8px;">
         <input type="password" id="apiKeyInput" class="input" autocomplete="off" placeholder="Dán Gemini API Key của bạn vào đây" aria-label="Gemini API Key" />
         <button type="button" class="btn btn-outline" id="btnToggleKey" aria-label="Hiện hoặc ẩn API Key">Hiện</button>
         <button type="button" class="btn btn-primary" id="btnSaveKey">Lưu tạm</button>
@@ -295,7 +262,7 @@
       </div>
       <div class="row" style="margin-top:10px;">
         <label for="modelSelect" style="font-size:.86rem;font-weight:700;">Model:</label>
-        <select id="modelSelect" class="select model-select" aria-label="Chọn model Gemini">
+        <select id="modelSelect" class="select" style="max-width:280px;" aria-label="Chọn model Gemini">
           <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (nhanh)</option>
         </select>
       </div>
@@ -311,7 +278,7 @@
         <span class="badge" id="imgInfo">0 / 6 ảnh</span>
       </div>
 
-      <div class="upload-zone" id="uploadZone">
+      <div class="upload-zone">
         <div class="row" style="justify-content:center;">
           <label class="btn btn-primary" for="imgInputGallery">📁 Chọn nhiều ảnh từ máy</label>
           <input type="file" id="imgInputGallery" accept="image/*" multiple style="display:none" />
@@ -369,8 +336,8 @@
     <!-- 4. KẾT QUẢ -->
     <section class="card">
       <div class="card-title"><span>4. Kết quả chấm &amp; nhận xét</span></div>
-      <div class="error-box" id="errorBox" role="alert"></div>
-      <div class="result-toolbar" id="resultToolbar">
+      <div class="error-box" id="errorBox"></div>
+      <div class="row" id="resultToolbar" style="display:none;margin-bottom:8px;">
         <button type="button" class="btn btn-outline" id="btnCopyResult">Sao chép kết quả</button>
         <button type="button" class="btn btn-outline" id="btnDownloadResult">Tải kết quả (.txt)</button>
       </div>
@@ -395,19 +362,11 @@
   <script>
     (function () {
       var STORAGE_KEY = "toan11_gemini_api_key";
-      var MODEL_KEY = "toan11_gemini_model";
       var MAX_IMAGES = 6;
-      var MAX_FILE_SIZE = 15 * 1024 * 1024;
-      var activeController = null;
-      var busy = false;
-      var lastResultText = "";
       var apiKeyInput = document.getElementById("apiKeyInput");
       var keyStatus = document.getElementById("keyStatus");
       var btnSaveKey = document.getElementById("btnSaveKey");
       var btnClearKey = document.getElementById("btnClearKey");
-      var btnToggleKey = document.getElementById("btnToggleKey");
-      var modelSelect = document.getElementById("modelSelect");
-      var uploadZone = document.getElementById("uploadZone");
       var imgInputGallery = document.getElementById("imgInputGallery");
       var imgInputCamera = document.getElementById("imgInputCamera");
       var btnClearAllImgs = document.getElementById("btnClearAllImgs");
@@ -419,10 +378,6 @@
       var btnOcrCheck = document.getElementById("btnOcrCheck");
       var btnGrade = document.getElementById("btnGrade");
       var btnMockTest = document.getElementById("btnMockTest");
-      var btnCancel = document.getElementById("btnCancel");
-      var btnCopyResult = document.getElementById("btnCopyResult");
-      var btnDownloadResult = document.getElementById("btnDownloadResult");
-      var resultToolbar = document.getElementById("resultToolbar");
       var statusText = document.getElementById("statusText");
       var ocrBox = document.getElementById("ocrBox");
       var ocrText = document.getElementById("ocrText");
@@ -456,24 +411,6 @@
       btnClearKey.addEventListener("click", function () {
         localStorage.removeItem(STORAGE_KEY);
         updateKeyUI();
-        apiKeyInput.focus();
-      });
-
-      btnToggleKey.addEventListener("click", function () {
-        var showing = apiKeyInput.type === "text";
-        apiKeyInput.type = showing ? "password" : "text";
-        btnToggleKey.textContent = showing ? "Hiện" : "Ẩn";
-        btnToggleKey.setAttribute("aria-label", showing ? "Hiện API Key" : "Ẩn API Key");
-      });
-
-      var savedModel = localStorage.getItem(MODEL_KEY);
-      if (savedModel === "gemini-3.5-flash-lite") {
-        modelSelect.value = savedModel;
-      } else {
-        localStorage.setItem(MODEL_KEY, "gemini-3.5-flash-lite");
-      }
-      modelSelect.addEventListener("change", function () {
-        localStorage.setItem(MODEL_KEY, modelSelect.value);
       });
 
       quickChips.addEventListener("click", function (e) {
@@ -525,97 +462,50 @@
         imgInputGallery.value = "";
         imgInputCamera.value = "";
         renderGallery();
-        ocrBox.classList.remove("show");
-        ocrText.value = "";
-        ocrPreview.classList.remove("show");
-        ocrPreview.innerHTML = "";
       });
 
       function addImageFiles(fileList) {
         if (!fileList || !fileList.length) return;
         hideError();
         var files = Array.prototype.slice.call(fileList);
-        var accepted = files.filter(function (file) {
-          if (!/^image\/(jpeg|png|webp)$/i.test(file.type)) {
-            showError("Chỉ hỗ trợ ảnh JPG, PNG hoặc WebP.");
-            return false;
-          }
-          if (file.size > MAX_FILE_SIZE) {
-            showError("Ảnh “" + file.name + "” lớn hơn 15 MB.");
-            return false;
-          }
-          return true;
-        });
-        var remaining = MAX_IMAGES - images.length;
-        if (accepted.length > remaining) {
-          accepted = accepted.slice(0, remaining);
-          showError("Chỉ thêm tối đa " + MAX_IMAGES + " ảnh.");
-        }
-
-        Promise.all(accepted.map(function (file) {
-          return new Promise(function (resolve, reject) {
-            var reader = new FileReader();
-            reader.onerror = function () { reject(new Error("Không thể đọc ảnh: " + file.name)); };
-            reader.onload = function (e) {
-              var img = new Image();
-              img.onerror = function () { reject(new Error("Ảnh không hợp lệ: " + file.name)); };
-              img.onload = function () {
-                var maxSide = 2048;
-                var w = img.naturalWidth || img.width;
-                var h = img.naturalHeight || img.height;
-                if (w > maxSide || h > maxSide) {
-                  var ratio = Math.min(maxSide / w, maxSide / h);
-                  w = Math.round(w * ratio);
-                  h = Math.round(h * ratio);
-                }
-                var canvas = document.createElement("canvas");
-                canvas.width = w;
-                canvas.height = h;
-                var ctx = canvas.getContext("2d");
-                ctx.fillStyle = "#fff";
-                ctx.fillRect(0, 0, w, h);
-                ctx.drawImage(img, 0, 0, w, h);
-                var mimeType = /png/i.test(file.type) ? "image/png" : "image/jpeg";
-                var dataUrl = canvas.toDataURL(mimeType, mimeType === "image/jpeg" ? 0.92 : undefined);
-                resolve({
-                  name: file.name || "image.jpg",
-                  w: w,
-                  h: h,
-                  mimeType: mimeType,
-                  base64: dataUrl.split(",")[1],
-                  dataUrl: dataUrl
-                });
-              };
-              img.src = e.target.result;
+        files.forEach(function (file) {
+          if (images.length >= MAX_IMAGES) return;
+          var reader = new FileReader();
+          reader.onload = function (e) {
+            var img = new Image();
+            img.onload = function () {
+              if (images.length >= MAX_IMAGES) return;
+              var maxSide = 2048;
+              var w = img.width, h = img.height;
+              if (w > maxSide || h > maxSide) {
+                var ratio = Math.min(maxSide / w, maxSide / h);
+                w = Math.round(w * ratio);
+                h = Math.round(h * ratio);
+              }
+              var canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              var ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+              var dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+              images.push({
+                name: file.name || "image.jpg",
+                w: w,
+                h: h,
+                mimeType: "image/jpeg",
+                base64: dataUrl.split(",")[1],
+                dataUrl: dataUrl
+              });
+              renderGallery();
             };
-            reader.readAsDataURL(file);
-          });
-        })).then(function (newImages) {
-          var slots = MAX_IMAGES - images.length;
-          images = images.concat(newImages.slice(0, slots));
-          renderGallery();
-        }).catch(function (err) {
-          showError(err.message);
+            img.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
         });
       }
 
       imgInputGallery.addEventListener("change", function (e) { addImageFiles(e.target.files); e.target.value = ""; });
       imgInputCamera.addEventListener("change", function (e) { addImageFiles(e.target.files); e.target.value = ""; });
-      ["dragenter", "dragover"].forEach(function (type) {
-        uploadZone.addEventListener(type, function (e) {
-          e.preventDefault();
-          uploadZone.classList.add("dragover");
-        });
-      });
-      ["dragleave", "drop"].forEach(function (type) {
-        uploadZone.addEventListener(type, function (e) {
-          e.preventDefault();
-          uploadZone.classList.remove("dragover");
-        });
-      });
-      uploadZone.addEventListener("drop", function (e) {
-        addImageFiles(e.dataTransfer.files);
-      });
 
       function renderHtmlToTarget(targetEl, raw) {
         if (!targetEl) return;
@@ -626,7 +516,7 @@
           .replace(/>/g, "&gt;");
 
         var mathBlocks = [];
-        text = text.replace(/(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]+?\$)/g, function (match) {
+        text = text.replace(/(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\])/g, function (match) {
           var token = "MATHBLOCKTOKEN" + mathBlocks.length + "ENDTOKEN";
           mathBlocks.push(match);
           return token;
@@ -687,9 +577,7 @@
       }
 
       function renderFormattedResult(raw) {
-        lastResultText = raw || "";
         renderHtmlToTarget(resultBox, raw);
-        resultToolbar.classList.add("show");
       }
 
       function renderOcrPreview() {
@@ -706,6 +594,54 @@
 
       ocrText.addEventListener("input", renderOcrPreview);
 
+      var FIXED_MODEL = "gemini-3.5-flash-lite";
+      var MODEL_KEY = "toan11_gemini_model";
+      var modelSelect = document.getElementById("modelSelect");
+      var btnToggleKey = document.getElementById("btnToggleKey");
+      var btnCancel = document.getElementById("btnCancel");
+      var resultToolbar = document.getElementById("resultToolbar");
+      var btnCopyResult = document.getElementById("btnCopyResult");
+      var btnDownloadResult = document.getElementById("btnDownloadResult");
+      var activeController = null;
+      var busy = false;
+      var lastResultText = "";
+
+      localStorage.setItem(MODEL_KEY, FIXED_MODEL);
+      if (modelSelect) {
+        modelSelect.value = FIXED_MODEL;
+        modelSelect.addEventListener("change", function () {
+          modelSelect.value = FIXED_MODEL;
+          localStorage.setItem(MODEL_KEY, FIXED_MODEL);
+        });
+      }
+      if (btnToggleKey) {
+        btnToggleKey.addEventListener("click", function () {
+          var showing = apiKeyInput.type === "text";
+          apiKeyInput.type = showing ? "password" : "text";
+          btnToggleKey.textContent = showing ? "Hiện" : "Ẩn";
+        });
+      }
+      if (btnCopyResult) {
+        btnCopyResult.addEventListener("click", function () {
+          if (!lastResultText || !navigator.clipboard) return;
+          navigator.clipboard.writeText(lastResultText).then(function () {
+            statusText.textContent = "Đã sao chép kết quả.";
+          }).catch(function () {});
+        });
+      }
+      if (btnDownloadResult) {
+        btnDownloadResult.addEventListener("click", function () {
+          if (!lastResultText) return;
+          var blob = new Blob([lastResultText], { type: "text/plain;charset=utf-8" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "ket-qua-cham-toan11.txt";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        });
+      }
+
       function callGemini(parts, onDone, label) {
         var apiKey = apiKeyInput.value.trim() || localStorage.getItem(STORAGE_KEY) || "";
         if (!apiKey) {
@@ -717,7 +653,7 @@
           return;
         }
         if (busy) {
-          showError("Một yêu cầu đang chạy. Hãy hủy hoặc đợi yêu cầu hoàn tất.");
+          showError("Đang xử lý yêu cầu trước, hãy đợi hoặc bấm Hủy yêu cầu.");
           return;
         }
 
@@ -725,33 +661,30 @@
         busy = true;
         btnGrade.disabled = true;
         btnOcrCheck.disabled = true;
-        btnMockTest.disabled = true;
-        btnCancel.disabled = false;
+        if (btnCancel) btnCancel.disabled = false;
         statusText.textContent = label || "Đang xử lý...";
-        statusText.classList.add("loading");
+
         activeController = new AbortController();
-        var timeoutId = setTimeout(function () {
-          activeController.abort();
-        }, 90000);
+        var timedOut = false;
         var retryScheduled = false;
+        var timeoutId = setTimeout(function () {
+          timedOut = true;
+          if (activeController) activeController.abort();
+        }, 90000);
 
         var mediaParts = images.map(function (img) {
           return { inline_data: { mime_type: img.mimeType, data: img.base64 } };
         });
 
-        var model = modelSelect.value || "gemini-3.5-flash-lite";
-        var url = "https://generativelanguage.googleapis.com/v1beta/models/" +
-          encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
+        localStorage.setItem(MODEL_KEY, FIXED_MODEL);
+        if (modelSelect) modelSelect.value = FIXED_MODEL;
+        var url = "https://generativelanguage.googleapis.com/v1beta/models/" + FIXED_MODEL + ":generateContent?key=" + encodeURIComponent(apiKey);
         var payload = JSON.stringify({
           contents: [{ role: "user", parts: parts.concat(mediaParts) }],
-          generationConfig: {
-            temperature: 0.2,
-            topP: 0.8,
-            maxOutputTokens: 8192
-          }
+          generationConfig: { temperature: 0.2, topP: 0.8, maxOutputTokens: 8192 }
         });
 
-        function sendRequest(retryCount) {
+        function sendOnce(retryCount) {
           fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -774,20 +707,19 @@
               var text = candidate && candidate.content && candidate.content.parts
                 ? candidate.content.parts.map(function (p) { return p.text || ""; }).join("\n")
                 : "";
-              if (!text) {
-                var reason = candidate && candidate.finishReason ? " (" + candidate.finishReason + ")" : "";
-                throw new Error("Không nhận được nội dung hợp lệ" + reason);
-              }
+              if (!text) throw new Error("Không nhận được nội dung hợp lệ.");
+              lastResultText = text;
+              if (resultToolbar) resultToolbar.style.display = "flex";
               onDone(text);
             })
             .catch(function (err) {
               if (err.name === "AbortError") {
-                showError(activeController.signal.aborted ? "Yêu cầu đã bị hủy." : "Yêu cầu đã hết thời gian.");
+                showError(timedOut ? "Yêu cầu đã hết thời gian chờ (90s)." : "Yêu cầu đã bị hủy.");
                 statusText.textContent = "";
               } else if ((err.status === 429 || err.status >= 500) && retryCount < 1) {
-                statusText.textContent = "Máy chủ đang bận, đang thử lại...";
                 retryScheduled = true;
-                setTimeout(function () { sendRequest(retryCount + 1); }, 1800);
+                statusText.textContent = "Máy chủ đang bận, đang thử lại...";
+                setTimeout(function () { sendOnce(retryCount + 1); }, 1800);
                 return;
               } else {
                 showError("Lỗi gọi Gemini API: " + err.message);
@@ -795,20 +727,26 @@
               }
             })
             .finally(function () {
-              if (retryScheduled && retryCount === 0) return;
-              if (busy === false) return;
+              if (retryScheduled) {
+                retryScheduled = false;
+                return;
+              }
               clearTimeout(timeoutId);
               busy = false;
               activeController = null;
               btnGrade.disabled = false;
               btnOcrCheck.disabled = false;
-              btnMockTest.disabled = false;
-              btnCancel.disabled = true;
-              statusText.classList.remove("loading");
+              if (btnCancel) btnCancel.disabled = true;
             });
         }
 
-        sendRequest(0);
+        sendOnce(0);
+      }
+
+      if (btnCancel) {
+        btnCancel.addEventListener("click", function () {
+          if (activeController) activeController.abort();
+        });
       }
 
       btnOcrCheck.addEventListener("click", function () {
@@ -868,37 +806,6 @@
           "*Mẹo: bấm 'Đọc lại đề từ ảnh trước khi chấm' ở ảnh thật để tránh nhầm căn bậc 3.*";
         renderFormattedResult(mockSample);
         statusText.textContent = "Đã chạy thử bài giả định.";
-      });
-
-      btnCancel.addEventListener("click", function () {
-        if (activeController) activeController.abort();
-      });
-
-      btnCopyResult.addEventListener("click", function () {
-        if (!lastResultText) return;
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(lastResultText).then(function () {
-            statusText.textContent = "Đã sao chép kết quả.";
-            statusText.classList.remove("loading");
-          }).catch(function () {
-            showError("Trình duyệt không cho phép sao chép tự động.");
-          });
-        } else {
-          showError("Sao chép tự động không khả dụng trên trình duyệt này.");
-        }
-      });
-
-      btnDownloadResult.addEventListener("click", function () {
-        if (!lastResultText) return;
-        var blob = new Blob([lastResultText], { type: "text/plain;charset=utf-8" });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = "ket-qua-cham-toan11.txt";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
       });
 
       updateKeyUI();
