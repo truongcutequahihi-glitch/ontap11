@@ -60,6 +60,14 @@ window.DANH_SACH_MON = [
     color: "#059669"
   },
   {
+    name: "Toán 11 — Chấm bài ảnh (Demo)",
+    file: "cham-bai-toan11.html",
+    desc: "Chụp/tải ảnh bài làm • MathJax • Yêu cầu giải thích & chấm nhanh",
+    tag: "Demo",
+    icon: "📷",
+    color: "#047857"
+  },
+  {
     name: "Vật lí 11",
     file: "ly11.html",
     desc: "Đề ôn tập kiểm tra cuối học kì I",
