@@ -605,6 +605,9 @@
       var activeController = null;
       var busy = false;
       var lastResultText = "";
+      var requestSeq = 0;
+      var currentRequestId = 0;
+      var currentRequestKind = "";
 
       localStorage.setItem(MODEL_KEY, FIXED_MODEL);
       if (modelSelect) {
@@ -659,17 +662,23 @@
 
         hideError();
         busy = true;
+        requestSeq += 1;
+        var reqId = requestSeq;
+        currentRequestId = reqId;
+        currentRequestKind = (label && label.indexOf("đọc") !== -1) ? "ocr" : "grade";
         btnGrade.disabled = true;
         btnOcrCheck.disabled = true;
         if (btnCancel) btnCancel.disabled = false;
         statusText.textContent = label || "Đang xử lý...";
 
-        activeController = new AbortController();
+        var controller = new AbortController();
+        activeController = controller;
         var timedOut = false;
         var retryScheduled = false;
         var timeoutId = setTimeout(function () {
+          if (reqId !== currentRequestId) return;
           timedOut = true;
-          if (activeController) activeController.abort();
+          controller.abort();
         }, 90000);
 
         var mediaParts = images.map(function (img) {
@@ -689,7 +698,7 @@
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: payload,
-            signal: activeController.signal
+            signal: controller.signal
           })
             .then(function (res) {
               return res.json().catch(function () { return {}; }).then(function (data) {
@@ -703,23 +712,31 @@
               });
             })
             .then(function (data) {
+              if (reqId !== currentRequestId || controller.signal.aborted) return;
               var candidate = data && data.candidates && data.candidates[0];
               var text = candidate && candidate.content && candidate.content.parts
                 ? candidate.content.parts.map(function (p) { return p.text || ""; }).join("\n")
                 : "";
               if (!text) throw new Error("Không nhận được nội dung hợp lệ.");
               lastResultText = text;
-              if (resultToolbar) resultToolbar.style.display = "flex";
+              if (currentRequestKind === "grade" && resultToolbar) resultToolbar.style.display = "flex";
               onDone(text);
             })
             .catch(function (err) {
+              if (reqId !== currentRequestId || controller.signal.aborted) return;
               if (err.name === "AbortError") {
                 showError(timedOut ? "Yêu cầu đã hết thời gian chờ (90s)." : "Yêu cầu đã bị hủy.");
                 statusText.textContent = "";
               } else if ((err.status === 429 || err.status >= 500) && retryCount < 1) {
                 retryScheduled = true;
                 statusText.textContent = "Máy chủ đang bận, đang thử lại...";
-                setTimeout(function () { sendOnce(retryCount + 1); }, 1800);
+                setTimeout(function () {
+                  if (reqId !== currentRequestId || controller.signal.aborted) {
+                    clearTimeout(timeoutId);
+                    return;
+                  }
+                  sendOnce(retryCount + 1);
+                }, 1800);
                 return;
               } else {
                 showError("Lỗi gọi Gemini API: " + err.message);
@@ -732,20 +749,48 @@
                 return;
               }
               clearTimeout(timeoutId);
-              busy = false;
-              activeController = null;
-              btnGrade.disabled = false;
-              btnOcrCheck.disabled = false;
-              if (btnCancel) btnCancel.disabled = true;
+              if (reqId === currentRequestId) {
+                busy = false;
+                activeController = null;
+                currentRequestKind = "";
+                btnGrade.disabled = false;
+                btnOcrCheck.disabled = false;
+                if (btnCancel) btnCancel.disabled = true;
+              }
             });
         }
 
         sendOnce(0);
       }
 
+      function clearAiOutputs() {
+        lastResultText = "";
+        resultBox.innerHTML = "";
+        resultBox.classList.remove("show");
+        if (resultToolbar) resultToolbar.style.display = "none";
+        ocrText.value = "";
+        ocrPreview.innerHTML = "";
+        ocrPreview.classList.remove("show");
+        ocrBox.classList.remove("show");
+        emptyResultHint.style.display = "";
+      }
+
       if (btnCancel) {
         btnCancel.addEventListener("click", function () {
-          if (activeController) activeController.abort();
+          requestSeq += 1;
+          currentRequestId = requestSeq;
+          currentRequestKind = "";
+          if (activeController) {
+            activeController.abort();
+            activeController = null;
+          }
+          busy = false;
+          btnGrade.disabled = false;
+          btnOcrCheck.disabled = false;
+          btnCancel.disabled = true;
+          clearAiOutputs();
+          hideError();
+          statusText.textContent = "Đã hủy yêu cầu và xóa phần đọc lại đề / chấm chữa.";
         });
       }
 
