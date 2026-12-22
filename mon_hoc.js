@@ -1,5 +1,5 @@
-// Tùy chọn nếu up lên GitHub Pages (VD: "ten-tai-khoan/ten-kho"): để trống "" nếu chạy trên máy
-window.GITHUB_REPO = "";
+// Đã cấu hình sẵn repo GitHub của bạn để tự động nhận diện đề mới (để trống "" nếu chỉ chạy trên máy)
+window.GITHUB_REPO = "truongcutequahihi-glitch/ontap11";
 
 // Danh sách các môn học hiển thị trên trang chủ (chỉ cần thêm dòng mới vào đây)
 window.DANH_SACH_MON = [
@@ -38,7 +38,7 @@ window.DANH_SACH_MON = [
   {
     name: "Hóa học 11",
     file: "hoa11.html",
-    desc: "48 TN + 8 Đ/S + 14 Trả lời ngắn + 12 Tự luận",
+    desc: "36 TN + 8 Đúng/Sai + 8 Trả lời ngắn + 5 Tự luận",
     tag: "Hóa 11",
     icon: "⚗️",
     color: "#7c3aed"
