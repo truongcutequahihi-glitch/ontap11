@@ -14,6 +14,8 @@
       --primary: #0284c7;
       --primary-soft: #f0f9ff;
       --primary-dark: #0369a1;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
       --success: #16a34a;
       --success-soft: #f0fdf4;
       --danger: #dc2626;
@@ -24,6 +26,7 @@
       --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: clip; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
@@ -37,36 +40,18 @@
       padding: 18px 16px;
     }
     .header-inner { max-width: 1220px; margin: 0 auto; }
-    .header h1 { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+    .header h1 { font-size: 1.28rem; font-weight: 700; margin-bottom: 4px; }
     .header p { font-size: 0.88rem; opacity: 0.92; }
 
-    .tabs {
-      max-width: 1220px;
-      margin: 16px auto 0;
-      padding: 0 16px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
     .container { max-width: 1220px; margin: 16px auto 0; padding: 0 16px; }
-    .section-pane { display: none; }
-    .section-pane.active { display: block; }
+    .container, .quiz-layout, .quiz-layout > *, .toolbar, .toolbar-group, .section-divider, .q-card, .essay-section-wrap, .essay-card {
+      max-width: 100%;
+      min-width: 0;
+    }
+    .section-divider, .q-title, .q-meta, .essay-guide, .essay-answer {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
 
     .toolbar {
       background: var(--card);
@@ -110,7 +95,9 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
+      text-decoration: none;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
@@ -127,10 +114,6 @@
       gap: 18px;
       align-items: start;
     }
-    @media (max-width: 920px) {
-      .quiz-layout { grid-template-columns: 1fr; }
-      .sidebar { order: -1; position: static !important; }
-    }
     .sidebar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -139,6 +122,7 @@
       box-shadow: var(--shadow);
       position: sticky;
       top: 16px;
+      scroll-margin-top: 14px;
     }
     .sidebar-header {
       display: flex;
@@ -230,7 +214,7 @@
       gap: 12px;
       margin-bottom: 10px;
     }
-    .score-big { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .score-big { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
     .stats-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .stat-pill { padding: 5px 11px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; }
     .stat-correct { background: var(--success-soft); color: var(--success); }
@@ -240,10 +224,13 @@
     .filter-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       padding-top: 12px;
       border-top: 1px solid var(--border);
     }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-btn {
       padding: 6px 12px;
       border-radius: 20px;
@@ -263,6 +250,11 @@
       border-radius: 10px;
       font-weight: 700;
       border-left: 5px solid var(--primary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
     .q-card {
       background: var(--card);
@@ -271,7 +263,9 @@
       padding: 16px 18px;
       box-shadow: var(--shadow);
       scroll-margin-top: 18px;
+      transition: box-shadow 0.25s;
     }
+    .q-card.flash-focus { box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.35); }
     .q-card.state-correct { border-left: 5px solid var(--success); }
     .q-card.state-wrong { border-left: 5px solid var(--danger); }
     .q-card.state-skip { border-left: 5px solid var(--warning); }
@@ -312,10 +306,22 @@
     .option-item.selected { border-color: var(--primary); background: var(--primary-soft); }
     .option-item.opt-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
     .option-item.opt-wrong { border-color: var(--danger); background: var(--danger-soft); }
-    .option-item input { margin-top: 4px; accent-color: var(--primary); }
+    .option-item input { margin-top: 4px; accent-color: var(--primary); flex-shrink: 0; }
     .option-item.disabled { cursor: default; }
-    .option-letter { font-weight: 700; min-width: 20px; }
+    .option-letter { font-weight: 700; min-width: 20px; flex-shrink: 0; }
+    .option-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
     .option-tag { margin-left: auto; font-size: 0.78rem; font-weight: 700; white-space: nowrap; padding-left: 8px; }
+
+    .explain-box {
+      margin-top: 11px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      font-size: 0.88rem;
+      color: #1e3a8a;
+    }
+    .explain-box strong { color: #1d4ed8; }
 
     /* Đúng / Sai */
     .tf-list { display: flex; flex-direction: column; gap: 9px; }
@@ -331,9 +337,9 @@
     }
     .tf-row.tf-ok { border-color: var(--success); background: var(--success-soft); }
     .tf-row.tf-err { border-color: var(--danger); background: var(--danger-soft); }
-    .tf-text { flex: 1; font-size: 0.94rem; }
+    .tf-text { flex: 1; min-width: 0; font-size: 0.94rem; overflow-wrap: anywhere; }
     .tf-text strong { color: var(--primary); margin-right: 4px; }
-    .tf-btns { display: flex; gap: 6px; shrink: 0; }
+    .tf-btns { display: flex; gap: 6px; flex-shrink: 0; }
     .tf-btn {
       padding: 6px 12px;
       border-radius: 7px;
@@ -350,45 +356,135 @@
     .tf-feedback { font-size: 0.8rem; font-weight: 700; margin-top: 4px; }
     .tf-feedback.ok { color: var(--success); }
     .tf-feedback.err { color: var(--danger); }
-    @media (max-width: 600px) {
-      .tf-row { flex-direction: column; align-items: stretch; }
-      .tf-btns { justify-content: flex-end; }
-    }
+    .tf-explain { font-size: 0.84rem; color: #1e3a8a; margin-top: 3px; }
 
     /* Tự luận */
-    .essay-card {
+    .essay-section-wrap {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
-      margin-bottom: 15px;
       box-shadow: var(--shadow);
+      margin-top: 22px;
+      scroll-margin-top: 16px;
+    }
+    .essay-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
     }
     .essay-textarea {
       width: 100%;
-      min-height: 90px;
+      min-height: 88px;
       margin: 10px 0;
       padding: 11px;
       border-radius: 8px;
       border: 1px solid var(--border);
       font-family: inherit;
       font-size: 0.94rem;
+      background: #fff;
       resize: vertical;
     }
+    .essay-btns { display: flex; flex-wrap: wrap; gap: 8px; }
     .essay-guide {
       display: none;
       margin-top: 10px;
-      padding: 13px;
-      background: var(--success-soft);
-      border: 1px solid #bbf7d0;
-      border-radius: 10px;
-      font-size: 0.92rem;
+      padding: 11px 13px;
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--blue);
+      border-radius: 9px;
+      font-size: 0.9rem;
+      color: #1e3a8a;
     }
     .essay-guide.show { display: block; }
-    .essay-guide ul { padding-left: 18px; margin-top: 6px; }
-    .essay-guide li { margin-bottom: 5px; }
+    .essay-answer {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: var(--success-soft);
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid var(--success);
+      border-radius: 9px;
+      font-size: 0.92rem;
+    }
+    .essay-answer.show { display: block; }
+    .essay-answer ul { padding-left: 18px; margin-top: 6px; }
+    .essay-answer li { margin-bottom: 5px; }
 
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.08);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mobile-dock-info {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .mobile-dock-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mobile-dock-btns .btn {
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      min-height: 36px;
+    }
     .hidden { display: none !important; }
+
+    @media (max-width: 920px) {
+      body { padding-bottom: 86px; }
+      .quiz-layout { grid-template-columns: 1fr; }
+      .sidebar { order: -1; position: static !important; }
+      .nav-grid { max-height: 190px !important; }
+      .mobile-dock { display: flex; }
+    }
+    @media (max-width: 768px) {
+      .header { padding: 14px; }
+      .header h1 { font-size: 1.08rem; line-height: 1.35; }
+      .header p { font-size: 0.82rem; }
+      .container { padding: 0 12px; }
+      .toolbar-group { width: 100%; }
+      select.part-select, .essay-textarea { font-size: 16px; }
+      select.part-select { width: 100%; }
+      .btn { min-height: 40px; }
+      .q-card, .essay-section-wrap { padding: 14px; }
+      .score-big { font-size: 1.35rem; }
+    }
+    @media (max-width: 600px) {
+      .tf-row { flex-direction: column; align-items: stretch; }
+      .tf-btns { justify-content: flex-end; }
+      .tf-btn { min-height: 38px; padding: 8px 14px; }
+      .option-item { flex-wrap: wrap; }
+      .option-tag {
+        flex-basis: 100%;
+        margin-left: 0;
+        padding-left: 28px;
+        margin-top: 2px;
+        white-space: normal;
+      }
+    }
+    @media (max-width: 420px) {
+      .nav-grid { grid-template-columns: repeat(4, 1fr); }
+      .nav-item { height: 38px; font-size: 0.82rem; }
+    }
   </style>
 </head>
 <body>
@@ -399,14 +495,8 @@
     </div>
   </header>
 
-  <div class="tabs">
-    <button class="tab-btn active" id="tabQuizBtn" type="button">Phần I &amp; II: Trắc nghiệm + Đúng/Sai (32 câu)</button>
-    <button class="tab-btn" id="tabEssayBtn" type="button">Phần III: 6 Câu Tự luận</button>
-  </div>
-
   <main class="container">
-    <!-- TAB 1: TRẮC NGHIỆM + ĐÚNG/SAI -->
-    <section id="quizSection" class="section-pane active">
+    <section id="quizSection">
       <div class="toolbar">
         <div class="toolbar-group">
           <select id="partSelect" class="part-select">
@@ -422,6 +512,7 @@
           </label>
         </div>
         <div class="toolbar-group">
+          <a class="btn btn-outline" href="#phan-iii-tu-luan">📝 Xuống Phần III: 6 Câu Tự luận</a>
           <button class="btn btn-primary" id="btnApplyRestart" type="button">↻ Tạo đề mới / Làm lại</button>
         </div>
       </div>
@@ -429,7 +520,7 @@
       <div id="resultCard" class="result-card">
         <div class="result-top">
           <div>
-            <div style="font-size: 0.82rem; color: var(--muted); font-weight: 700;">KẾT QUẢ BÀI LÀM</div>
+            <div style="font-size: 0.82rem; color: var(--muted); font-weight: 700;">KẾT QUẢ BÀI LÀM (PHẦN I &amp; II)</div>
             <div class="score-big" id="scoreText">0.00 / 10 điểm</div>
           </div>
           <div class="stats-row">
@@ -440,16 +531,19 @@
         </div>
         <div class="part-breakdown" id="partBreakdown"></div>
         <div class="filter-row">
-          <button class="filter-btn active" data-filter="all" type="button">Tất cả</button>
-          <button class="filter-btn" data-filter="wrong" type="button">Chỉ xem câu sai / chưa trọn vẹn</button>
-          <button class="filter-btn" data-filter="correct" type="button">Chỉ xem câu đúng hoàn toàn</button>
-          <button class="filter-btn" data-filter="skip" type="button">Câu bỏ trống</button>
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all" type="button">Tất cả</button>
+            <button class="filter-btn" data-filter="wrong" type="button">Chỉ xem câu sai / chưa trọn vẹn</button>
+            <button class="filter-btn" data-filter="correct" type="button">Chỉ xem câu đúng hoàn toàn</button>
+            <button class="filter-btn" data-filter="skip" type="button">Câu bỏ trống</button>
+          </div>
+          <button class="btn btn-outline" id="btnToggleExplains" type="button">💡 Ẩn giải thích</button>
         </div>
       </div>
 
       <div class="quiz-layout">
         <div id="questionsContainer" class="questions-list"></div>
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebarBox">
           <div class="sidebar-header">
             <strong>Danh sách câu hỏi</strong>
             <span class="timer-badge" id="timerDisplay">00:00</span>
@@ -466,268 +560,295 @@
           <div class="sidebar-actions">
             <button class="btn btn-success" id="btnSubmit" type="button">✔ Nộp bài &amp; Chấm điểm</button>
             <button class="btn btn-outline" id="btnScrollUnanswered" type="button">↓ Đến câu chưa làm</button>
+            <a class="btn btn-outline" href="#phan-iii-tu-luan">📝 Xuống Phần III Tự luận</a>
             <button class="btn btn-danger-outline" id="btnRestartSide" type="button">↻ Làm lại bài</button>
           </div>
         </aside>
       </div>
-    </section>
 
-    <!-- TAB 2: TỰ LUẬN -->
-    <section id="essaySection" class="section-pane">
-      <div class="toolbar">
-        <div>
-          <strong>Phần III: 6 Câu hỏi Tự luận ôn tập</strong>
-          <div style="font-size: 0.86rem; color: var(--muted);">
-            Tự viết dàn ý trả lời vào khung, sau đó bấm xem gợi ý ôn tập từ đề cương để đối chiếu.
+      <!-- PHẦN III: 6 CÂU TỰ LUẬN (HIỂN THỊ TRỰC TIẾP BÊN DƯỚI) -->
+      <section class="essay-section-wrap" id="phan-iii-tu-luan">
+        <div class="section-divider" style="margin-bottom:14px;">
+          <span>PHẦN III: CÂU HỎI TỰ LUẬN (6 CÂU) &amp; ĐÁP ÁN ÔN TẬP</span>
+          <div class="toolbar-group" style="gap:8px;">
+            <button class="btn btn-outline" id="btnToggleAllEssays" type="button" style="padding:5px 11px;font-size:0.82rem;">📖 Hiện tất cả gợi ý &amp; đáp án</button>
+            <button class="btn btn-danger-outline" id="btnClearEssayDrafts" type="button" style="padding:5px 11px;font-size:0.82rem;">Xóa nháp</button>
           </div>
         </div>
-        <button class="btn btn-outline" id="btnToggleAllEssays" type="button">Hiện tất cả gợi ý</button>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">
+          Tự viết câu trả lời vào khung nháp (tự động lưu), sau đó bấm <strong>Gợi ý từ đề cương</strong> hoặc <strong>Xem đáp án chi tiết</strong> để đối chiếu.
+        </p>
+        <div id="essayContainer"></div>
+      </section>
+
+      <div class="mobile-dock" id="mobileDock">
+        <span class="mobile-dock-info" id="mobileDockStatus">00:00 • 0/32</span>
+        <div class="mobile-dock-btns">
+          <button type="button" class="btn btn-outline" id="btnMobileDockNav">Bảng câu</button>
+          <button type="button" class="btn btn-success" id="btnMobileDockAction">✔ Nộp bài</button>
+        </div>
       </div>
-      <div id="essayContainer"></div>
     </section>
   </main>
 
   <script>
     (function () {
-      // PHẦN I: 24 câu trắc nghiệm [nhãn, câu hỏi, chỉ số đáp án đúng (0..3), [4 lựa chọn]]
+      // PHẦN I: 24 câu trắc nghiệm [nhãn, câu hỏi, chỉ số đáp án đúng (0..3), [4 lựa chọn], giải thích]
       var P1_RAW = [
         ["I.1", "Thiết bị nào sau đây thuộc bộ nhớ trong của máy tính?", 1, [
           "Máy in.", "RAM.", "Bàn phím.", "Máy chiếu."
-        ]],
+        ], "RAM là bộ nhớ trong dùng để lưu dữ liệu và chương trình đang chạy; các thiết bị còn lại là thiết bị ngoại vi."],
         ["I.2", "Thiết bị nào sau đây là thiết bị ra của máy tính?", 2, [
           "Chuột.", "Máy quét.", "Màn hình.", "Bàn phím."
-        ]],
+        ], "Màn hình xuất thông tin hiển thị ra cho người dùng (thiết bị ra); chuột, máy quét và bàn phím là thiết bị vào."],
         ["I.3", "Dịch vụ nào sau đây cung cấp không gian lưu trữ tệp tin trực tuyến?", 3, [
           "Calculator.", "Paint.", "Notepad.", "Dropbox."
-        ]],
+        ], "Dropbox là dịch vụ lưu trữ đám mây trực tuyến; 3 phần mềm còn lại là tiện ích ngoại tuyến trên Windows."],
         ["I.4", "Lan chia sẻ tệp văn bản trên Google Drive, muốn các bạn đọc và góp ý nhưng không trực tiếp sửa nội dung. Lan cần cấp quyền nào?", 0, [
           "Quyền nhận xét.", "Quyền chỉnh sửa.", "Quyền sở hữu.", "Quyền xem."
-        ]],
+        ], "Quyền nhận xét (Commenter) cho phép người nhận xem và thêm góp ý/bình luận mà không sửa trực tiếp văn bản gốc."],
         ["I.5", "Hành vi nào sau đây là một biểu hiện của bắt nạt trực tuyến?", 1, [
           "Góp ý lịch sự trong nhóm học tập.",
           "Liên tục đăng bình luận xúc phạm, lan truyền ảnh chế giễu một bạn.",
           "Chia sẻ tài liệu ôn tập cho cả lớp.",
           "Báo cáo bài đăng vi phạm cho quản trị viên."
-        ]],
+        ], "Liên tục xúc phạm, chế giễu người khác trên môi trường mạng là hành vi bắt nạt trực tuyến."],
         ["I.6", "Vì sao không nên cung cấp mã OTP của tài khoản ngân hàng cho người lạ qua điện thoại hoặc tin nhắn?", 2, [
           "Vì mã OTP làm chậm kết nối mạng của điện thoại.",
           "Vì mã OTP chỉ có tác dụng sau một năm kể từ khi được gửi.",
           "Vì kẻ xấu có thể dùng mã đó để xác nhận giao dịch thay mình.",
           "Vì mã OTP không liên quan đến việc bảo mật tài khoản."
-        ]],
+        ], "Mã OTP là mật khẩu dùng một lần để xác thực giao dịch; nếu lộ cho kẻ xấu, chúng có thể thực hiện giao dịch chiếm đoạt tiền."],
         ["I.7", "Phần mềm quản lý điểm của trường sử dụng MySQL để lưu trữ và quản lý dữ liệu. Nhận định nào đúng về vai trò của hai phần mềm?", 1, [
           "Cả hai phần mềm đều là Hệ quản trị CSDL.",
           "Phần mềm quản lý điểm là Phần mềm ứng dụng, MySQL là Hệ quản trị CSDL.",
           "Phần mềm quản lý điểm là Hệ quản trị CSDL, MySQL là CSDL.",
           "Cả hai đều là Phần mềm ứng dụng."
-        ]],
+        ], "MySQL là Hệ quản trị CSDL (DBMS), còn phần mềm quản lý điểm giao tiếp với người dùng cuối là Phần mềm ứng dụng."],
         ["I.8", "Trong mô hình cơ sở dữ liệu quan hệ, dữ liệu được tổ chức dưới dạng nào?", 1, [
           "Một tệp hình ảnh.",
           "Các bảng gồm hàng và cột.",
           "Một danh sách các câu lệnh SQL.",
           "Các tệp văn bản không có cấu trúc."
-        ]],
+        ], "CSDL quan hệ tổ chức dữ liệu dưới dạng các bảng (table) gồm hàng (bản ghi) và cột (trường)."],
         ["I.9", "Một cửa hàng ghi thông tin khách hàng vào từng phiếu bán hàng làm thông tin bị lặp lại. Phương án nào khắc phục hiệu quả nhất?", 1, [
           "Xóa cột số điện thoại khỏi tất cả các phiếu bán hàng.",
           "Lưu thông tin khách hàng một lần trong bảng riêng, phiếu bán hàng chỉ lưu mã khách.",
           "Sao chép toàn bộ phiếu bán hàng sang tệp khác.",
           "Tiếp tục ghi đầy đủ thông tin khách vào từng phiếu."
-        ]],
+        ], "Tách thông tin khách hàng sang bảng riêng và liên kết bằng mã khách giúp loại bỏ dư thừa và đảm bảo tính nhất quán."],
         ["I.10", "Cho bảng PHONG(maphong, sophong, tang). Nhận định nào đúng về khóa của bảng?", 2, [
           "Chỉ sophong là khóa của bảng.",
           "Cặp (sophong, tang) là khóa chính của bảng.",
           "Maphong và cặp (sophong, tang) đều là khóa; maphong là khóa chính.",
           "Tang là khóa vì mỗi phòng chỉ nằm ở một tầng."
-        ]],
+        ], "Cả maphong lẫn cặp (sophong, tang) đều xác định duy nhất một phòng (đều là khóa), trong đó maphong gọn nhất được chọn làm khóa chính."],
         ["I.11", "Trong SQL, kiểu dữ liệu nào lưu xâu ký tự có độ dài thay đổi, không vượt quá n ký tự?", 1, [
           "BOOLEAN.", "VARCHAR(n).", "INTEGER.", "DATE."
-        ]],
+        ], "VARCHAR(n) lưu xâu có độ dài thay đổi tối đa n ký tự; INTEGER lưu số nguyên, DATE lưu ngày, BOOLEAN lưu logic."],
         ["I.12", "Cho bảng SANPHAM (masp, tensp, soluong). Câu lệnh UPDATE SANPHAM SET soluong = 20 WHERE masp = 'SP01'; thực hiện công việc nào?", 3, [
           "Thêm sản phẩm mới mã SP01 với số lượng 20.",
           "Thay đổi số lượng của tất cả sản phẩm thành 20.",
           "Xóa sản phẩm có mã SP01.",
           "Thay đổi số lượng của sản phẩm có mã SP01 thành 20."
-        ]],
+        ], "UPDATE ... SET ... WHERE masp = 'SP01' chỉ cập nhật lại giá trị soluong = 20 cho dòng có masp = 'SP01'."],
         ["I.13", "Một trường học lưu thông tin học sinh ở nhiều tệp rời rạc nên thường xảy ra trùng lặp và khó tìm kiếm. Giải pháp nào phù hợp nhất?", 2, [
           "Đổi tên các tệp mỗi ngày.",
           "Tạo thêm nhiều bản sao của từng tệp.",
           "Tổ chức dữ liệu trong một cơ sở dữ liệu để quản lý tập trung.",
           "Chuyển toàn bộ dữ liệu thành hình ảnh."
-        ]],
+        ], "Quản lý dữ liệu tập trung bằng một cơ sở dữ liệu khắc phục tình trạng trùng lặp, thiếu đồng bộ và hỗ trợ tìm kiếm nhanh."],
         ["I.14", "Thành phần nào sau đây là một thiết bị nằm bên trong máy tính?", 2, [
           "Bàn phím.", "Máy chiếu.", "CPU.", "Chuột."
-        ]],
+        ], "CPU (bộ xử lý trung tâm) gắn trên bo mạch chính bên trong thùng máy; 3 thiết bị còn lại là thiết bị ngoại vi."],
         ["I.15", "Vì sao không nên dùng cùng một mật khẩu cho nhiều tài khoản trực tuyến?", 3, [
           "Vì mật khẩu chỉ có thể sử dụng một lần.",
           "Vì mỗi tài khoản bắt buộc phải dùng một bàn phím khác nhau.",
           "Vì trình duyệt không cho phép dùng lại mật khẩu.",
           "Vì nếu một tài khoản bị lộ mật khẩu thì các tài khoản khác cũng có nguy cơ bị truy cập trái phép."
-        ]],
+        ], "Dùng chung một mật khẩu tạo hiệu ứng dây chuyền: lộ ở một trang sẽ kéo theo nguy cơ bị chiếm các tài khoản khác."],
         ["I.16", "Thiết bị nào sau đây là thiết bị vào thông dụng của máy tính?", 1, [
           "Máy in.", "Bàn phím.", "Loa.", "Máy chiếu."
-        ]],
-        ["I.17", "Khi chủ sở hữu đặt quyền ‘Chỉ xem’ cho một tệp được chia sẻ trên Google Drive, người nhận liên kết có thể làm gì?", 0, [
+        ], "Bàn phím là thiết bị vào; máy in, loa và máy chiếu đều là thiết bị ra."],
+        ["I.17", "Khi chủ sở hữu đặt quyền \"Chỉ xem\" cho một tệp được chia sẻ trên Google Drive, người nhận liên kết có thể làm gì?", 0, [
           "Xem nội dung tệp nhưng không chỉnh sửa tệp.",
           "Xóa tệp khỏi tài khoản của chủ sở hữu.",
           "Chỉnh sửa nội dung và ghi đè lên tệp gốc.",
           "Thay đổi quyền chia sẻ của tệp."
-        ]],
+        ], "Quyền \"Chỉ xem\" chỉ cho phép đọc nội dung, không được sửa, xóa hay thay đổi quyền chia sẻ."],
         ["I.18", "Hành vi nào sau đây có thể gây nguy hại cho người khác trên Internet?", 0, [
           "Phát tán thông tin sai lệch về người khác.",
           "Báo cáo nội dung vi phạm.",
           "Trao đổi ý kiến lịch sự trong nhóm lớp.",
           "Chia sẻ tài liệu học tập đã được phép công bố."
-        ]],
+        ], "Phát tán thông tin sai lệch (tin giả, vu khống) gây tổn hại uy tín và tinh thần của người khác."],
         ["I.19", "Cho bảng THIETBI (matb, tentb, tinhtrang). Câu lệnh DELETE FROM THIETBI WHERE tinhtrang = 'Hong'; thực hiện công việc gì?", 1, [
           "Xóa trường tinhtrang.",
           "Xóa các bản ghi có tinhtrang bằng Hong.",
           "Đổi tình trạng mọi thiết bị thành Hong.",
           "Xóa toàn bộ dữ liệu trong bảng."
-        ]],
+        ], "DELETE FROM ... WHERE chỉ xóa các bản ghi thỏa điều kiện tinhtrang = 'Hong', không xóa cột hay xóa hết bảng."],
         ["I.20", "Kiểu dữ liệu nào phù hợp để lưu một giá trị là số nguyên trong cơ sở dữ liệu?", 1, [
           "DATE.", "INTEGER.", "CHAR.", "BOOLEAN."
-        ]],
+        ], "INTEGER dùng để lưu các giá trị số nguyên."],
         ["I.21", "Trong một bảng của CSDL quan hệ, một hàng mô tả một đối tượng cụ thể được gọi là gì?", 2, [
           "Trường.", "Tên bảng.", "Bản ghi.", "Kiểu dữ liệu."
-        ]],
+        ], "Trong bảng CSDL quan hệ, mỗi hàng là một bản ghi (record), mỗi cột là một trường (field)."],
         ["I.22", "Bảng HOCSINH có các trường MAHS, HOTEN, NGAYSINH; MAHS không trùng nhau ở mọi học sinh. Nhận định nào phù hợp nhất?", 2, [
           "HOTEN bắt buộc là khóa chính.",
           "Cả ba trường đều không thể dùng làm khóa.",
           "MAHS được chọn làm khóa chính.",
           "NGAYSINH luôn là khóa chính."
-        ]],
+        ], "MAHS là duy nhất ở mọi học sinh (không trùng lặp) nên được chọn làm khóa chính."],
         ["I.23", "Một trung tâm thể thao lưu danh sách hội viên theo từng môn làm thông tin cá nhân bị lặp lại. Cách tổ chức nào giúp chỉ cần cập nhật địa chỉ hội viên tại một nơi?", 1, [
           "Sao chép toàn bộ các tệp vào một tệp tổng hợp.",
           "Lưu hồ sơ hội viên riêng, danh sách đăng ký chỉ lưu mã hội viên để liên kết.",
           "Gộp các tệp nhưng giữ nguyên thông tin lặp lại.",
           "Yêu cầu hội viên đăng ký lại khi đổi địa chỉ."
-        ]],
+        ], "Lưu hồ sơ hội viên trong 1 bảng duy nhất và dùng mã hội viên liên kết giúp sửa địa chỉ một lần được đồng bộ cho mọi môn."],
         ["I.24", "Dịch vụ lưu trữ trực tuyến Google Drive cung cấp chức năng chính nào?", 1, [
           "Chỉnh sửa video chuyên nghiệp.",
           "Lưu trữ, quản lý và chia sẻ tệp tin trực tuyến.",
           "Soạn thảo lập trình C++.",
           "Cài đặt hệ điều hành máy tính."
-        ]]
+        ], "Google Drive là dịch vụ lưu trữ đám mây dùng để lưu, quản lý và chia sẻ tệp trực tuyến."]
       ];
 
-      // PHẦN II: 8 câu Đúng / Sai [nhãn, câu dẫn, [[ý, true/false], ...]]
+      // PHẦN II: 8 câu Đúng / Sai [nhãn, câu dẫn, [[ý, true/false, giải thích], ...]]
       var P2_RAW = [
         ["II.1", "Cho bảng HOCSINH(MAHS, HOTEN, LOP) trong CSDL quan hệ. Mỗi học sinh có một MAHS duy nhất:", [
-          ["Mỗi hàng của bảng HOCSINH biểu diễn một bản ghi.", true],
-          ["HOTEN và LOP là các trường (thuộc tính) của bảng.", true],
-          ["MAHS phù hợp để chọn làm khóa chính vì giá trị của nó xác định duy nhất mỗi bản ghi.", true],
-          ["Mọi trường của một bảng đều là khóa chính của bảng đó.", false]
+          ["Mỗi hàng của bảng HOCSINH biểu diễn một bản ghi.", true, "Đúng: mỗi hàng chứa toàn bộ thông tin của một học sinh (một bản ghi)."],
+          ["HOTEN và LOP là các trường (thuộc tính) của bảng.", true, "Đúng: các cột của bảng là các trường (thuộc tính)."],
+          ["MAHS phù hợp để chọn làm khóa chính vì giá trị của nó xác định duy nhất mỗi bản ghi.", true, "Đúng: MAHS là duy nhất, không trùng lặp."],
+          ["Mọi trường của một bảng đều là khóa chính của bảng đó.", false, "Sai: HOTEN và LOP có thể trùng nhau nên không thể là khóa chính."]
         ]],
         ["II.2", "Xét việc lưu trữ và khai thác dữ liệu bằng ngôn ngữ truy vấn có cấu trúc SQL:", [
-          ["INTEGER là một kiểu dữ liệu dùng cho dữ liệu số nguyên trong cơ sở dữ liệu.", true],
-          ["SELECT là từ khóa thường được dùng khi truy xuất dữ liệu từ các bảng.", true],
-          ["Lệnh UPDATE có thể dùng để thay đổi dữ liệu của các bản ghi thỏa mãn một điều kiện xác định.", true],
-          ["Câu lệnh SELECT * FROM HOCSINH WHERE LOP = '11A1'; dùng để truy xuất các bản ghi học sinh thuộc lớp 11A1.", true]
+          ["INTEGER là một kiểu dữ liệu dùng cho dữ liệu số nguyên trong cơ sở dữ liệu.", true, "Đúng: INTEGER lưu số nguyên."],
+          ["SELECT là từ khóa thường được dùng khi truy xuất dữ liệu từ các bảng.", true, "Đúng: SELECT ... FROM ... dùng để truy vấn lấy dữ liệu."],
+          ["Lệnh UPDATE có thể dùng để thay đổi dữ liệu của các bản ghi thỏa mãn một điều kiện xác định.", true, "Đúng: UPDATE ... SET ... WHERE <điều_kiện>."],
+          ["Câu lệnh SELECT * FROM HOCSINH WHERE LOP = '11A1'; dùng để truy xuất các bản ghi học sinh thuộc lớp 11A1.", true, "Đúng: dấu * lấy tất cả các cột của những học sinh lớp 11A1."]
         ]],
         ["II.3", "Trong giờ thực hành, nhóm Hùng tìm hiểu máy tính có CPU, RAM 8 GB và SSD 256 GB; mở chương trình, lưu kết quả và tìm hiểu phép cộng nhị phân:", [
-          ["CPU là thành phần nằm bên trong máy tính thực hiện các lệnh của chương trình.", true],
-          ["Nếu nhóm tắt nguồn máy tính khi dữ liệu chưa lưu vào SSD mà chỉ nằm trong RAM thì dữ liệu trong RAM sẽ mất.", true],
-          ["Nếu cần lưu tệp 6 GB vào SSD chỉ còn 4 GB trống, nâng RAM từ 8 GB lên 16 GB sẽ giúp lưu được tệp mà không cần giải phóng SSD.", false],
-          ["Kết quả phép cộng hai số nhị phân 1011 (11) và 110 (6) là 10011 (17).", false]
+          ["CPU là thành phần nằm bên trong máy tính thực hiện các lệnh của chương trình.", true, "Đúng: CPU xử lý các lệnh tính toán và điều khiển."],
+          ["Nếu nhóm tắt nguồn máy tính khi dữ liệu chưa lưu vào SSD mà chỉ nằm trong RAM thì dữ liệu trong RAM sẽ mất.", true, "Đúng: RAM là bộ nhớ khả biến, mất dữ liệu khi ngắt điện."],
+          ["Nếu cần lưu tệp 6 GB vào SSD chỉ còn 4 GB trống, nâng RAM từ 8 GB lên 16 GB sẽ giúp lưu được tệp mà không cần giải phóng SSD.", false, "Sai: muốn lưu tệp lâu dài phải đủ dung lượng bộ nhớ ngoài (SSD), nâng RAM không tăng dung lượng ổ cứng."],
+          ["Kết quả phép cộng hai số nhị phân 1011 (11) và 110 (6) là 10011 (17).", false, "Sai: 1011₂ (11) + 110₂ (6) = 10001₂ (17); còn 10011₂ có giá trị bằng 19."]
         ]],
         ["II.4", "Nam thấy cửa sổ thông báo máy tính bị nhiễm virus nghiêm trọng, yêu cầu gọi số điện thoại trên màn hình và thanh toán ngay để được hỗ trợ:", [
-          ["Tình huống có dấu hiệu lừa đảo hỗ trợ kỹ thuật trực tuyến.", true],
-          ["Nguyên tắc ‘Kiểm tra ngay!’ yêu cầu xác minh độ tin cậy của nguồn thông báo.", true],
-          ["Nam nên thanh toán ngay vì thông báo xuất hiện trực tiếp trên màn hình máy tính.", false],
-          ["Nam nên sử dụng phần mềm quét virus đáng tin cậy đã cài đặt để kiểm tra máy tính.", true]
+          ["Tình huống có dấu hiệu lừa đảo hỗ trợ kỹ thuật trực tuyến.", true, "Đúng: cảnh báo giả mạo ép gọi số lạ/trả tiền là lừa đảo hỗ trợ kỹ thuật."],
+          ["Nguyên tắc 'Kiểm tra ngay!' yêu cầu xác minh độ tin cậy của nguồn thông báo.", true, "Đúng: cần kiểm tra nguồn gốc thay vì tin ngay thông báo lạ."],
+          ["Nam nên thanh toán ngay vì thông báo xuất hiện trực tiếp trên màn hình máy tính.", false, "Sai: trình duyệt web hoặc quảng cáo độc hại dễ giả lập cửa sổ cảnh báo trên màn hình."],
+          ["Nam nên sử dụng phần mềm quét virus đáng tin cậy đã cài đặt để kiểm tra máy tính.", true, "Đúng: luôn kiểm tra bằng công cụ bảo mật chính thống đã cài trên máy."]
         ]],
         ["II.5", "Ban tổ chức hội thao trường dùng bảng VANDONGVIEN(mavdv, hoten, noidung, thanhtich). Mỗi vận động viên có một mã mavdv duy nhất:", [
-          ["Mã mavdv là trường phù hợp nhất để chọn làm khóa chính của bảng VANDONGVIEN.", true],
-          ["thanhtich và hoten là các trường (thuộc tính) dữ liệu của bảng.", true],
-          ["Kiểu dữ liệu BOOLEAN là phù hợp nhất để lưu giá trị thành tích thi đấu.", false],
-          ["Mỗi bản ghi (hàng) trong bảng lưu trữ toàn bộ thông tin của một vận động viên cụ thể.", true]
+          ["Mã mavdv là trường phù hợp nhất để chọn làm khóa chính của bảng VANDONGVIEN.", true, "Đúng: mavdv xác định duy nhất từng vận động viên."],
+          ["thanhtich và hoten là các trường (thuộc tính) dữ liệu của bảng.", true, "Đúng: mỗi cột của bảng là một trường."],
+          ["Kiểu dữ liệu BOOLEAN là phù hợp nhất để lưu trữ giá trị thành tích thi đấu.", false, "Sai: BOOLEAN chỉ lưu Đúng/Sai; thành tích thi đấu cần kiểu số (INTEGER/REAL) hoặc xâu ký tự."],
+          ["Mỗi bản ghi (hàng) trong bảng lưu trữ toàn bộ thông tin của một vận động viên cụ thể.", true, "Đúng: mỗi hàng là một bản ghi ứng với 1 vận động viên."]
         ]],
         ["II.6", "Xét các câu lệnh và kiểu dữ liệu trong ngôn ngữ truy vấn có cấu trúc SQL:", [
-          ["VARCHAR(n) là kiểu dữ liệu dùng để lưu xâu ký tự có độ dài cố định n ký tự.", false],
-          ["Từ khóa INSERT INTO được sử dụng để thêm các bản ghi mới vào bảng dữ liệu.", true],
-          ["Câu lệnh DELETE FROM SANPHAM; sẽ xóa toàn bộ các bản ghi trong bảng SANPHAM.", true],
-          ["Lệnh UPDATE HOCSINH SET LOP = '11A2' WHERE MAHS = 'HS05'; chỉ thay đổi tên lớp của học sinh có mã HS05.", true]
+          ["VARCHAR(n) là kiểu dữ liệu dùng để lưu xâu ký tự có độ dài cố định n ký tự.", false, "Sai: VARCHAR(n) có độ dài thay đổi (tối đa n); CHAR(n) mới có độ dài cố định n ký tự."],
+          ["Từ khóa INSERT INTO được sử dụng để thêm các bản ghi mới vào bảng dữ liệu.", true, "Đúng: INSERT INTO <bảng> VALUES (...) thêm bản ghi mới."],
+          ["Câu lệnh DELETE FROM SANPHAM; sẽ xóa toàn bộ các bản ghi trong bảng SANPHAM.", true, "Đúng: DELETE FROM thiếu mệnh đề WHERE sẽ xóa sạch các dòng dữ liệu trong bảng."],
+          ["Lệnh UPDATE HOCSINH SET LOP = '11A2' WHERE MAHS = 'HS05'; chỉ thay đổi tên lớp của học sinh có mã HS05.", true, "Đúng: điều kiện WHERE MAHS = 'HS05' giới hạn cập nhật đúng 1 học sinh."]
         ]],
         ["II.7", "Một nhóm học sinh mở thùng máy để quan sát các thành phần như CPU, RAM, SSD và bo mạch chính:", [
-          ["Bo mạch chính là nơi kết nối tất cả các thành phần phần cứng của máy tính lại với nhau.", true],
-          ["RAM duy trì toàn bộ dữ liệu lưu trữ bên trong ngay cả khi máy tính bị ngắt nguồn điện.", false],
-          ["SSD là loại bộ nhớ ngoài dùng để lưu trữ dữ liệu lâu dài không bị mất khi ngắt điện.", true],
-          ["Phép toán logic (1 OR 0) AND (NOT 0) cho kết quả giá trị bằng 1.", true]
+          ["Bo mạch chính là nơi kết nối tất cả các thành phần phần cứng của máy tính lại với nhau.", true, "Đúng: bo mạch chính (Mainboard) liên kết CPU, RAM, ổ cứng và các thiết bị khác."],
+          ["RAM duy trì toàn bộ dữ liệu lưu trữ bên trong ngay cả khi máy tính bị ngắt nguồn điện.", false, "Sai: dữ liệu trên RAM sẽ mất khi mất điện."],
+          ["SSD là loại bộ nhớ ngoài dùng để lưu trữ dữ liệu lâu dài không bị mất khi ngắt điện.", true, "Đúng: ổ cứng SSD lưu trữ bền vững khi tắt máy."],
+          ["Phép toán logic (1 OR 0) AND (NOT 0) cho kết quả giá trị bằng 1.", true, "Đúng: (1 OR 0) = 1; (NOT 0) = 1 ⇒ 1 AND 1 = 1."]
         ]],
         ["II.8", "Mai nhận được tin nhắn từ tài khoản mạng xã hội có ảnh đại diện giống bạn cùng lớp, yêu cầu chuyển tiền gấp vào một tài khoản ngân hàng lạ:", [
-          ["Tin nhắn trên có dấu hiệu lừa đảo giả mạo tài khoản người quen trực tuyến.", true],
-          ["Mai áp dụng nguyên tắc ‘Hãy chậm lại!’ để bình tĩnh xem xét, tránh quyết định vội vàng do áp lực.", true],
-          ["Mai nên thực hiện chuyển tiền ngay lập tức để giúp bạn mà không cần xác minh.", false],
-          ["Mai nên gọi điện thoại trực tiếp hoặc gặp mặt bạn để xác nhận lại thông tin trước khi xử lý.", true]
+          ["Tin nhắn trên có dấu hiệu lừa đảo giả mạo tài khoản người quen trực tuyến.", true, "Đúng: đây là kịch bản lừa đảo giả mạo hoặc chiếm tài khoản để mượn tiền."],
+          ["Mai áp dụng nguyên tắc 'Hãy chậm lại!' để bình tĩnh xem xét, tránh quyết định vội vàng do áp lực.", true, "Đúng: giữ bình tĩnh trước các yêu cầu chuyển tiền khẩn cấp."],
+          ["Mai nên thực hiện chuyển tiền ngay lập tức để giúp bạn mà không cần xác minh.", false, "Sai: không chuyển tiền khi chưa kiểm chứng trực tiếp."],
+          ["Mai nên gọi điện thoại trực tiếp hoặc gặp mặt bạn để xác nhận lại thông tin trước khi xử lý.", true, "Đúng: xác minh qua kênh liên lạc tin cậy khác (gọi thoại, gặp trực tiếp)."]
         ]]
       ];
 
-      // PHẦN III: 6 câu Tự luận
+      // PHẦN III: 6 câu Tự luận (kèm gợi ý có sẵn trong Phần C đề cương + đáp án tham khảo chi tiết)
       var ESSAYS = [
         {
           id: 1,
           q: "Câu 1. Trình bày khái niệm Cơ sở dữ liệu (CSDL) trong tin học và nêu tên 4 tính chất đặc trưng cơ bản của một cơ sở dữ liệu.",
-          guide: [
+          hintFromPdf: "Ôn tập định nghĩa CSDL (tập hợp dữ liệu có liên quan, lưu trữ có tổ chức) và ghi nhớ 4 tính chất: Tính cấu trúc, Tính chia sẻ, Tính an toàn & bảo mật, Tính hạn chế dư thừa và nhất quán dữ liệu.",
+          answer: [
             "Khái niệm CSDL: Là một tập hợp các dữ liệu có liên quan với nhau, được lưu trữ một cách có tổ chức trên hệ thống máy tính.",
-            "4 tính chất cơ bản: (1) Tính cấu trúc, (2) Tính không dư thừa (hạn chế dư thừa và đảm bảo nhất quán dữ liệu), (3) Tính chia sẻ, (4) Tính an toàn và bảo mật thông tin."
+            "4 tính chất đặc trưng cơ bản:",
+            "1) Tính cấu trúc: Dữ liệu được lưu trữ theo một cấu trúc xác định (ví dụ bảng gồm các hàng và cột).",
+            "2) Tính không dư thừa (hạn chế dư thừa và đảm bảo nhất quán): Tránh lưu lặp lại thông tin giống nhau gây mâu thuẫn khi cập nhật.",
+            "3) Tính chia sẻ: Nhiều người dùng và nhiều phần mềm/ứng dụng có thể khai thác dữ liệu đồng thời.",
+            "4) Tính an toàn và bảo mật: Có cơ chế phân quyền truy cập, bảo vệ dữ liệu và sao lưu phục hồi."
           ]
         },
         {
           id: 2,
           q: "Câu 2. Trình bày ưu điểm nổi bật của việc tổ chức dữ liệu dưới dạng CSDL so với việc lưu trữ bằng các tệp rời rạc.",
-          guide: [
-            "Hạn chế tối đa sự lặp lại và dư thừa dữ liệu.",
-            "Đảm bảo tính nhất quán dữ liệu khi thêm, sửa hoặc xóa thông tin.",
-            "Cho phép nhiều người dùng/ứng dụng truy xuất, chia sẻ dữ liệu đồng thời một cách nhanh chóng.",
-            "Dễ dàng kiểm soát an toàn dữ liệu và phân quyền truy cập bảo mật."
+          hintFromPdf: "Tập trung phân tích 4 ưu điểm chính của CSDL tập trung so với lưu tệp rời rạc: Tránh lặp lại/dư thừa thông tin, đảm bảo tính nhất quán khi sửa đổi, khả năng chia sẻ đồng thời cho nhiều người dùng và bảo mật phân quyền an toàn.",
+          answer: [
+            "1) Tránh lặp lại và hạn chế dư thừa thông tin: Dữ liệu được tổ chức tập trung, không phải ghi lại nhiều lần ở nhiều tệp khác nhau.",
+            "2) Đảm bảo tính nhất quán khi sửa đổi: Khi cập nhật, bổ sung hay xóa dữ liệu chỉ cần sửa một nơi, tránh sai lệch giữa các tệp.",
+            "3) Khả năng chia sẻ đồng thời: Nhiều người dùng và ứng dụng có thể cùng truy xuất, tìm kiếm, thống kê nhanh chóng.",
+            "4) Bảo mật và phân quyền an toàn: Dễ kiểm soát quyền xem/sửa của từng người dùng và sao lưu dự phòng hiệu quả."
           ]
         },
         {
           id: 3,
           q: "Câu 3. Trong CSDL quản lý học sinh của trường, xét bảng HOCSINH(MAHS, HOTEN, NGAYSINH, MALOP):\na) Hãy chọn trường phù hợp nhất để chọn làm khóa chính (Primary Key) và giải thích lý do.\nb) Giải thích vai trò của trường MALOP khi làm khóa ngoài (Foreign Key) liên kết với bảng LOP(MALOP, TENLOP).",
-          guide: [
+          hintFromPdf: "Quy tắc xác định khóa: Khóa chính phải là trường chứa giá trị duy nhất (không trùng lặp ở bất kỳ bản ghi nào). Khóa ngoài là trường liên kết trỏ sang khóa chính của bảng khác nhằm tạo mối quan hệ giữa 2 bảng mà không cần lặp lại thông tin mô tả chi tiết.",
+          answer: [
             "a) Trường phù hợp nhất làm khóa chính là MAHS, vì mỗi học sinh chỉ có một mã duy nhất không trùng lặp ở bất kỳ bản ghi nào (còn HOTEN, NGAYSINH, MALOP đều có thể trùng).",
-            "b) Trường MALOP đóng vai trò khóa ngoài liên kết sang khóa chính MALOP của bảng LOP, giúp xác định học sinh thuộc lớp nào mà không cần lặp lại tên lớp hoặc các thông tin mô tả của lớp trong bảng HOCSINH, đảm bảo tính toàn vẹn tham chiếu."
+            "b) Trường MALOP đóng vai trò khóa ngoài liên kết sang khóa chính MALOP của bảng LOP, giúp xác định học sinh thuộc lớp nào mà không cần lặp lại tên lớp (TENLOP) trong bảng HOCSINH, đồng thời đảm bảo tính nhất quán (toàn vẹn tham chiếu) khi cập nhật dữ liệu."
           ]
         },
         {
           id: 4,
           q: "Câu 4. Trong CSDL thư viện trường, xét bảng SACH(MASACH, TENSACH, TACGIA, MALOAI):\na) Trong các trường trên, trường nào phù hợp nhất làm khóa chính (Primary Key)? Giải thích ngắn gọn lý do.\nb) Giải thích vai trò của trường MALOAI khi đóng vai trò là khóa ngoài (Foreign Key) để liên kết với bảng LOAISACH(MALOAI, TENLOAI).",
-          guide: [
+          hintFromPdf: "Quy tắc xác định khóa: Khóa chính phải là trường chứa giá trị duy nhất (không trùng lặp ở bất kỳ bản ghi nào). Khóa ngoài là trường liên kết trỏ sang khóa chính của bảng khác nhằm tạo mối quan hệ giữa 2 bảng mà không cần lặp lại thông tin mô tả chi tiết.",
+          answer: [
             "a) Trường phù hợp nhất làm khóa chính là MASACH, vì mỗi đầu/cuốn sách được cấp một mã định danh duy nhất, không trùng lặp giữa các bản ghi (trong khi TENSACH, TACGIA, MALOAI có thể trùng nhau).",
-            "b) Trường MALOAI làm khóa ngoài liên kết tới khóa chính MALOAI của bảng LOAISACH nhằm liên kết thông tin loại sách giữa hai bảng, tránh lặp lại tên loại sách trong bảng SACH và đảm bảo dữ liệu đồng bộ khi cập nhật."
+            "b) Trường MALOAI làm khóa ngoài liên kết tới khóa chính MALOAI của bảng LOAISACH nhằm liên kết thông tin loại sách giữa hai bảng, tránh lặp lại tên loại sách (TENLOAI) trong bảng SACH và đảm bảo dữ liệu đồng bộ khi cập nhật."
           ]
         },
         {
           id: 5,
           q: "Câu 5. Một học sinh cần sử dụng máy tính xách tay để thực hiện các nhiệm vụ:\n(1) Kết nối máy tính với máy chiếu ở hội trường để trình báo cáo;\n(2) Sao chép ảnh từ máy ảnh kỹ thuật số vào máy tính;\n(3) Kết nối tai nghe không dây.\na) Hãy đề xuất chuẩn/phương thức kết nối phù hợp nhất cho từng nhiệm vụ trên.\nb) Khi cắm dây kết nối sang máy chiếu nhưng màn hình máy chiếu báo \"No Signal\", em hãy nêu các bước kiểm tra và xử lý sự cố.",
-          guide: [
-            "a) Đề xuất chuẩn kết nối: (1) Máy tính với máy chiếu -> HDMI (hoặc VGA); (2) Máy ảnh kỹ thuật số với máy tính -> Cáp USB (hoặc đầu đọc thẻ nhớ qua cổng USB); (3) Tai nghe không dây -> Bluetooth.",
-            "b) Các bước xử lý khi máy chiếu báo 'No Signal': (1) Kiểm tra và cắm chặt lại hai đầu dây cáp kết nối; (2) Kiểm tra nguồn tín hiệu đầu vào (Input/Source) trên máy chiếu đúng với cổng đang cắm (HDMI/VGA); (3) Kiểm tra chế độ xuất màn hình trên laptop (nhấn Windows + P, chọn Duplicate hoặc Extend)."
+          hintFromPdf: "Phân biệt cổng/chuẩn kết nối: Máy chiếu/TV -> HDMI (hình + tiếng); Máy ảnh/điện thoại cắm cáp -> USB; Tai nghe/loa không dây -> Bluetooth. Khi gặp sự cố No Signal hoặc mất tiếng Bluetooth: Nêu đầy đủ 3 bước kiểm tra (Cắm chặt cáp/Bật Pairing mode -> Nguồn tín hiệu/Output device -> Chế độ chiếu Duplicate-Extend/Thao tác ngắt ghép nối lại).",
+          answer: [
+            "a) Đề xuất chuẩn kết nối: (1) Máy tính với máy chiếu -> HDMI (truyền cả hình ảnh và âm thanh; hoặc VGA nếu dùng máy chiếu cũ); (2) Máy ảnh kỹ thuật số với máy tính -> Cáp USB (hoặc đầu đọc thẻ nhớ qua cổng USB); (3) Tai nghe không dây -> Bluetooth.",
+            "b) Các bước kiểm tra và xử lý khi máy chiếu báo \"No Signal\":",
+            "- Bước 1: Kiểm tra và cắm chặt lại hai đầu dây cáp kết nối (thử cổng/dây khác nếu nghi lỏng hoặc hỏng cáp).",
+            "- Bước 2: Kiểm tra nguồn tín hiệu đầu vào (Input/Source) trên máy chiếu đã chọn đúng cổng đang cắm (HDMI/VGA) chưa.",
+            "- Bước 3: Kiểm tra chế độ xuất màn hình trên laptop (nhấn Windows + P, chọn Duplicate hoặc Extend)."
           ]
         },
         {
           id: 6,
           q: "Câu 6. Bạn Nam thực hiện các công việc:\n(1) Truyền tệp video bài tập từ điện thoại sang máy tính bằng cáp;\n(2) Phát trực tiếp cả hình ảnh chất lượng cao và âm thanh từ máy tính lên TV lớn ở phòng họp;\n(3) Mở nhạc nền qua một loa di động không dây.\na) Hãy đề xuất chuẩn/phương thức kết nối phù hợp nhất cho từng công việc của Nam.\nb) Khi đã bật Bluetooth trên máy tính nhưng loa di động không phát ra âm thanh, em hãy nêu các bước kiểm tra và xử lý sự cố này.",
-          guide: [
-            "a) Đề xuất chuẩn kết nối: (1) Điện thoại sang máy tính bằng cáp -> Cáp USB (USB-C / USB); (2) Hình ảnh chất lượng cao và âm thanh lên TV lớn -> HDMI; (3) Loa di động không dây -> Bluetooth.",
-            "b) Các bước xử lý khi loa Bluetooth không phát âm thanh: (1) Kiểm tra loa đã bật nguồn và bật chế độ ghép nối (Pairing mode) chưa; (2) Kiểm tra thiết bị đầu ra âm thanh (Output device) trên máy tính đã chọn đúng tên loa Bluetooth chưa và tăng âm lượng trên cả máy tính lẫn loa; (3) Nếu vẫn lỗi, thực hiện ngắt kết nối/xóa ghép nối (Unpair/Forget) và ghép nối lại."
+          hintFromPdf: "Phân biệt cổng/chuẩn kết nối: Máy chiếu/TV -> HDMI (hình + tiếng); Máy ảnh/điện thoại cắm cáp -> USB; Tai nghe/loa không dây -> Bluetooth. Khi gặp sự cố No Signal hoặc mất tiếng Bluetooth: Nêu đầy đủ 3 bước kiểm tra (Cắm chặt cáp/Bật Pairing mode -> Nguồn tín hiệu/Output device -> Chế độ chiếu Duplicate-Extend/Thao tác ngắt ghép nối lại).",
+          answer: [
+            "a) Đề xuất chuẩn kết nối: (1) Điện thoại sang máy tính bằng cáp -> Cáp USB (USB-C / USB); (2) Hình ảnh chất lượng cao và âm thanh từ máy tính lên TV lớn -> HDMI; (3) Loa di động không dây -> Bluetooth.",
+            "b) Các bước kiểm tra và xử lý khi loa Bluetooth không phát âm thanh:",
+            "- Bước 1: Kiểm tra loa đã bật nguồn, còn pin và đã bật chế độ ghép nối (Pairing mode) / kết nối đúng với máy tính chưa.",
+            "- Bước 2: Kiểm tra thiết bị đầu ra âm thanh (Output device) trên máy tính đã chọn đúng tên loa Bluetooth chưa, bỏ tắt tiếng (Mute) và tăng âm lượng trên cả máy tính lẫn loa.",
+            "- Bước 3: Nếu vẫn lỗi, thực hiện ngắt kết nối/xóa ghép nối (Disconnect/Remove/Forget) rồi bật lại Bluetooth để ghép nối lại."
           ]
         }
       ];
 
       var LETTERS = ["A", "B", "C", "D"];
       var TF_LETTERS = ["a", "b", "c", "d"];
+      var DRAFT_STORAGE = "tin11_essay_drafts_v1";
       var activeQuestions = [];
       var isSubmitted = false;
+      var showExplains = true;
       var currentFilter = "all";
       var timerSeconds = 0;
       var timerInterval = null;
 
-      var tabQuizBtn = document.getElementById("tabQuizBtn");
-      var tabEssayBtn = document.getElementById("tabEssayBtn");
-      var quizSection = document.getElementById("quizSection");
-      var essaySection = document.getElementById("essaySection");
+      var mobileDockStatus = document.getElementById("mobileDockStatus");
+      var btnMobileDockNav = document.getElementById("btnMobileDockNav");
+      var btnMobileDockAction = document.getElementById("btnMobileDockAction");
 
       var partSelect = document.getElementById("partSelect");
       var shuffleQuestionsChk = document.getElementById("shuffleQuestions");
@@ -736,7 +857,9 @@
       var btnRestartSide = document.getElementById("btnRestartSide");
       var btnSubmit = document.getElementById("btnSubmit");
       var btnScrollUnanswered = document.getElementById("btnScrollUnanswered");
+      var btnToggleExplains = document.getElementById("btnToggleExplains");
       var questionsContainer = document.getElementById("questionsContainer");
+      var sidebarBox = document.getElementById("sidebarBox");
       var navGrid = document.getElementById("navGrid");
       var legendBox = document.getElementById("legendBox");
       var answeredCountText = document.getElementById("answeredCountText");
@@ -752,20 +875,26 @@
 
       var essayContainer = document.getElementById("essayContainer");
       var btnToggleAllEssays = document.getElementById("btnToggleAllEssays");
+      var btnClearEssayDrafts = document.getElementById("btnClearEssayDrafts");
       var allEssaysShown = false;
 
-      tabQuizBtn.addEventListener("click", function () {
-        tabQuizBtn.classList.add("active");
-        tabEssayBtn.classList.remove("active");
-        quizSection.classList.add("active");
-        essaySection.classList.remove("active");
-      });
-      tabEssayBtn.addEventListener("click", function () {
-        tabEssayBtn.classList.add("active");
-        tabQuizBtn.classList.remove("active");
-        essaySection.classList.add("active");
-        quizSection.classList.remove("active");
-      });
+      function escapeHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function loadDrafts() {
+        try {
+          var raw = localStorage.getItem(DRAFT_STORAGE);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) { return {}; }
+      }
+      function saveDrafts(obj) {
+        try { localStorage.setItem(DRAFT_STORAGE, JSON.stringify(obj)); } catch (e) {}
+      }
 
       function shuffleArray(arr) {
         var copy = arr.slice();
@@ -776,6 +905,34 @@
           copy[j] = tmp;
         }
         return copy;
+      }
+
+      function countDoneQuestions() {
+        var done = 0;
+        activeQuestions.forEach(function (qObj) {
+          if (isQuestionDone(qObj) === "full") done++;
+        });
+        return done;
+      }
+
+      function formatDuration(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? "0" + m : "" + m) + ":" + (s < 10 ? "0" + s : "" + s);
+      }
+
+      function updateMobileDock() {
+        if (!mobileDockStatus || !btnMobileDockAction) return;
+        var total = activeQuestions.length;
+        var done = countDoneQuestions();
+        mobileDockStatus.textContent = formatDuration(timerSeconds) + " • " + done + "/" + total;
+        if (isSubmitted) {
+          btnMobileDockAction.textContent = "📊 Kết quả";
+          btnMobileDockAction.className = "btn btn-primary";
+        } else {
+          btnMobileDockAction.textContent = "✔ Nộp bài";
+          btnMobileDockAction.className = "btn btn-success";
+        }
       }
 
       function startTimer() {
@@ -796,13 +953,14 @@
       }
 
       function updateTimerUI() {
-        var m = Math.floor(timerSeconds / 60);
-        var s = timerSeconds % 60;
-        timerDisplay.textContent = (m < 10 ? "0" + m : "" + m) + ":" + (s < 10 ? "0" + s : "" + s);
+        timerDisplay.textContent = formatDuration(timerSeconds);
+        updateMobileDock();
       }
 
       function initQuiz() {
         isSubmitted = false;
+        showExplains = true;
+        btnToggleExplains.textContent = "💡 Ẩn giải thích";
         currentFilter = "all";
         resultCard.classList.remove("show");
         btnSubmit.classList.remove("hidden");
@@ -831,6 +989,7 @@
               origLabel: item[0],
               q: item[1],
               options: opts,
+              explain: item[4] || "",
               userChoice: null
             });
           });
@@ -841,7 +1000,7 @@
           if (doShuffleQ) list2 = shuffleArray(list2);
           list2.forEach(function (item) {
             var stmts = item[2].map(function (pair) {
-              return { text: pair[0], isTrue: pair[1], userVal: null };
+              return { text: pair[0], isTrue: pair[1], explain: pair[2] || "", userVal: null };
             });
             if (doShuffleOpt) stmts = shuffleArray(stmts);
             activeQuestions.push({
@@ -870,7 +1029,7 @@
         var cnt = 0;
         qObj.statements.forEach(function (s) { if (s.userVal !== null) cnt++; });
         if (cnt === 0) return "none";
-        return cnt === 4 ? "full" : "partial";
+        return cnt === qObj.statements.length ? "full" : "partial";
       }
 
       function evaluateQuestion(qObj) {
@@ -889,8 +1048,8 @@
         if (answered === 0) return { status: "skip", score: 0, max: 1, correctCount: 0 };
         var ptsMap = [0, 0.1, 0.25, 0.5, 1.0];
         return {
-          status: correct === 4 ? "correct" : "wrong",
-          score: ptsMap[correct],
+          status: correct === qObj.statements.length ? "correct" : "wrong",
+          score: ptsMap[correct] || 0,
           max: 1,
           correctCount: correct
         };
@@ -994,6 +1153,7 @@
               lSpan.className = "option-letter";
               lSpan.textContent = LETTERS[oIdx] + ".";
               var tSpan = document.createElement("span");
+              tSpan.className = "option-text";
               tSpan.textContent = opt.text;
               label.appendChild(radio);
               label.appendChild(lSpan);
@@ -1007,6 +1167,12 @@
               optsList.appendChild(label);
             });
             card.appendChild(optsList);
+            if (isSubmitted && showExplains && qObj.explain) {
+              var exp = document.createElement("div");
+              exp.className = "explain-box";
+              exp.innerHTML = "<strong>💡 Giải thích:</strong> " + escapeHtml(qObj.explain);
+              card.appendChild(exp);
+            }
           } else {
             var tfList = document.createElement("div");
             tfList.className = "tf-list";
@@ -1037,6 +1203,12 @@
                   fb.textContent = "✗ Sai (Đáp án: " + (stmt.isTrue ? "Đúng" : "Sai") + ")";
                 }
                 textWrap.appendChild(fb);
+                if (showExplains && stmt.explain) {
+                  var te = document.createElement("div");
+                  te.className = "tf-explain";
+                  te.textContent = "💡 " + stmt.explain;
+                  textWrap.appendChild(te);
+                }
               }
 
               var btns = document.createElement("div");
@@ -1105,7 +1277,11 @@
               setFilter("all");
               el = document.getElementById("q-card-" + qObj.idx);
             }
-            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+            if (el) {
+              el.scrollIntoView({ behavior: "smooth", block: "start" });
+              el.classList.add("flash-focus");
+              setTimeout(function () { el.classList.remove("flash-focus"); }, 900);
+            }
           });
           navGrid.appendChild(btn);
           updateNavButton(qObj.idx);
@@ -1131,14 +1307,12 @@
 
       function updateProgress() {
         var total = activeQuestions.length;
-        var done = 0;
-        activeQuestions.forEach(function (qObj) {
-          if (isQuestionDone(qObj) === "full") done++;
-        });
+        var done = countDoneQuestions();
         var pct = total > 0 ? Math.round((done / total) * 100) : 0;
         answeredCountText.textContent = "Đã làm: " + done + " / " + total;
         percentText.textContent = pct + "%";
         progressBar.style.width = pct + "%";
+        updateMobileDock();
       }
 
       function updateLegend() {
@@ -1155,6 +1329,12 @@
         }
         renderQuestions();
       }
+
+      btnToggleExplains.addEventListener("click", function () {
+        showExplains = !showExplains;
+        btnToggleExplains.textContent = showExplains ? "💡 Ẩn giải thích" : "💡 Hiện giải thích";
+        renderQuestions();
+      });
 
       btnSubmit.addEventListener("click", function () {
         var notFull = 0;
@@ -1185,7 +1365,7 @@
             p1Tot++;
             if (ev.status === "correct") p1Ok++;
           } else {
-            p2TotStmt += 4;
+            p2TotStmt += qObj.statements.length;
             p2OkStmt += ev.correctCount;
           }
         });
@@ -1199,6 +1379,7 @@
         var partsInfo = [];
         if (p1Tot > 0) partsInfo.push("Phần I: " + p1Ok + "/" + p1Tot + " câu");
         if (p2TotStmt > 0) partsInfo.push("Phần II: " + p2OkStmt + "/" + p2TotStmt + " ý");
+        partsInfo.push("Thời gian: " + formatDuration(timerSeconds));
         partBreakdown.textContent = "Chi tiết từng phần: " + partsInfo.join("  •  ");
 
         resultCard.classList.add("show");
@@ -1207,6 +1388,7 @@
         renderQuestions();
         for (var j = 0; j < activeQuestions.length; j++) updateNavButton(j);
         updateLegend();
+        updateMobileDock();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
@@ -1214,11 +1396,24 @@
         for (var i = 0; i < activeQuestions.length; i++) {
           if (isQuestionDone(activeQuestions[i]) !== "full") {
             var el = document.getElementById("q-card-" + i);
-            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (el) {
+              if (el.classList.contains("hidden")) { setFilter("all"); el = document.getElementById("q-card-" + i); }
+              el.scrollIntoView({ behavior: "smooth", block: "center" });
+              el.classList.add("flash-focus");
+              setTimeout((function (target) { return function () { target.classList.remove("flash-focus"); }; })(el), 900);
+            }
             return;
           }
         }
         alert("Tuyệt vời! Bạn đã hoàn thành tất cả các câu hỏi.");
+      });
+
+      btnMobileDockNav.addEventListener("click", function () {
+        if (sidebarBox) sidebarBox.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      btnMobileDockAction.addEventListener("click", function () {
+        if (!isSubmitted) btnSubmit.click();
+        else window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
       var filterBtns = document.querySelectorAll(".filter-btn");
@@ -1236,8 +1431,9 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
-      // Render Phần III Tự luận
+      // Render Phần III Tự luận ngay bên dưới
       function renderEssays() {
+        var drafts = loadDrafts();
         essayContainer.innerHTML = "";
         ESSAYS.forEach(function (item) {
           var card = document.createElement("div");
@@ -1245,7 +1441,7 @@
 
           var meta = document.createElement("div");
           meta.className = "q-meta";
-          meta.innerHTML = '<span class="q-badge">Tự luận • Câu ' + item.id + '</span>';
+          meta.innerHTML = '<span class="q-badge">Phần III (Tự luận) • Câu ' + item.id + '</span>';
           card.appendChild(meta);
 
           var qDiv = document.createElement("div");
@@ -1255,28 +1451,54 @@
 
           var ta = document.createElement("textarea");
           ta.className = "essay-textarea";
-          ta.placeholder = "Gõ nháp dàn ý câu trả lời của em tại đây...";
+          ta.placeholder = "Gõ nháp bài làm của em tại đây...";
+          ta.value = drafts[item.id] || "";
+          ta.addEventListener("input", function () {
+            var cur = loadDrafts();
+            cur[item.id] = ta.value;
+            saveDrafts(cur);
+          });
           card.appendChild(ta);
 
-          var toggleBtn = document.createElement("button");
-          toggleBtn.type = "button";
-          toggleBtn.className = "btn btn-outline";
-          toggleBtn.textContent = "Xem gợi ý trả lời";
+          var btnRow = document.createElement("div");
+          btnRow.className = "essay-btns";
+
+          var guideBtn = document.createElement("button");
+          guideBtn.type = "button";
+          guideBtn.className = "btn btn-outline toggle-guide-btn";
+          guideBtn.textContent = "📌 Gợi ý trong đề";
+
+          var ansBtn = document.createElement("button");
+          ansBtn.type = "button";
+          ansBtn.className = "btn btn-outline toggle-ans-btn";
+          ansBtn.textContent = "✅ Xem đáp án chi tiết";
+
+          btnRow.appendChild(guideBtn);
+          btnRow.appendChild(ansBtn);
+          card.appendChild(btnRow);
 
           var guideBox = document.createElement("div");
           guideBox.className = "essay-guide";
-          var html = "<strong>Gợi ý trả lời trọng tâm:</strong><ul>";
-          item.guide.forEach(function (g) { html += "<li>" + g + "</li>"; });
-          html += "</ul>";
-          guideBox.innerHTML = html;
+          guideBox.innerHTML = "<strong>📌 Gợi ý định hướng trong đề (Phần C):</strong><br/>" + escapeHtml(item.hintFromPdf);
 
-          toggleBtn.addEventListener("click", function () {
+          var ansBox = document.createElement("div");
+          ansBox.className = "essay-answer";
+          var html = "<strong>✅ Đáp án tham khảo chi tiết:</strong><ul>";
+          item.answer.forEach(function (g) { html += "<li>" + escapeHtml(g) + "</li>"; });
+          html += "</ul>";
+          ansBox.innerHTML = html;
+
+          guideBtn.addEventListener("click", function () {
             var show = guideBox.classList.toggle("show");
-            toggleBtn.textContent = show ? "Ẩn gợi ý trả lời" : "Xem gợi ý trả lời";
+            guideBtn.textContent = show ? "Ẩn gợi ý đề" : "📌 Gợi ý trong đề";
+          });
+          ansBtn.addEventListener("click", function () {
+            var show = ansBox.classList.toggle("show");
+            ansBtn.textContent = show ? "Ẩn đáp án chi tiết" : "✅ Xem đáp án chi tiết";
           });
 
-          card.appendChild(toggleBtn);
           card.appendChild(guideBox);
+          card.appendChild(ansBox);
           essayContainer.appendChild(card);
         });
       }
@@ -1284,12 +1506,24 @@
       btnToggleAllEssays.addEventListener("click", function () {
         allEssaysShown = !allEssaysShown;
         var guides = essayContainer.querySelectorAll(".essay-guide");
-        var btns = essayContainer.querySelectorAll(".essay-card .btn");
+        var answers = essayContainer.querySelectorAll(".essay-answer");
+        var gBtns = essayContainer.querySelectorAll(".toggle-guide-btn");
+        var aBtns = essayContainer.querySelectorAll(".toggle-ans-btn");
         for (var i = 0; i < guides.length; i++) {
           guides[i].classList.toggle("show", allEssaysShown);
-          if (btns[i]) btns[i].textContent = allEssaysShown ? "Ẩn gợi ý trả lời" : "Xem gợi ý trả lời";
+          if (gBtns[i]) gBtns[i].textContent = allEssaysShown ? "Ẩn gợi ý đề" : "📌 Gợi ý trong đề";
         }
-        btnToggleAllEssays.textContent = allEssaysShown ? "Ẩn tất cả gợi ý" : "Hiện tất cả gợi ý";
+        for (var j = 0; j < answers.length; j++) {
+          answers[j].classList.toggle("show", allEssaysShown);
+          if (aBtns[j]) aBtns[j].textContent = allEssaysShown ? "Ẩn đáp án chi tiết" : "✅ Xem đáp án chi tiết";
+        }
+        btnToggleAllEssays.textContent = allEssaysShown ? "📕 Ẩn tất cả gợi ý & đáp án" : "📖 Hiện tất cả gợi ý & đáp án";
+      });
+
+      btnClearEssayDrafts.addEventListener("click", function () {
+        if (!window.confirm("Xóa toàn bộ nháp tự luận đã lưu?")) return;
+        saveDrafts({});
+        essayContainer.querySelectorAll(".essay-textarea").forEach(function (ta) { ta.value = ""; });
       });
 
       initQuiz();
