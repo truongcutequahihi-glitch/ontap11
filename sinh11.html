@@ -534,6 +534,9 @@
       font-size: 0.92rem;
     }
     .essay-guide.show { display: block; }
+    .essay-guide-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .essay-guide-alt { border-left: 4px solid #2563eb; background: #f8fbff; }
+    .guide-note { color: #475569; font-size: .9rem; margin: 7px 0 10px; }
     .essay-guide ol, .essay-guide ul { margin: 6px 0 0 20px; }
     .essay-guide li { margin-bottom: 5px; }
 
@@ -1140,22 +1143,22 @@
             ]]
           ],
           p3: [
-            ["III.1", "Xét trong hệ tuần hoàn ở người, cho các loại mạch máu sau: động mạch chủ, động mạch phổi, tĩnh mạch chủ, tĩnh mạch phổi. Có bao nhiêu loại mạch chứa máu giàu O₂? Đó là những loại mạch nào?",
-              "Chỉ nhập số lượng (tối đa 5 kí tự)", "2", "2 loại mạch: động mạch chủ (từ thất trái đi) và tĩnh mạch phổi (từ phổi về nhĩ trái)."],
-            ["III.2", "Xét trong hệ tuần hoàn ở người, cho các vị trí trong tim sau: Tâm thất trái, tâm nhĩ trái, tâm thất phải, tâm nhĩ phải. Có bao nhiêu vị trí chứa máu giàu O₂?",
-              "Chỉ nhập số lượng (tối đa 5 kí tự)", "2", "2 vị trí thuộc nửa tim bên trái: tâm nhĩ trái và tâm thất trái."],
-            ["III.3", "Cho các chỉ tiêu sau về hoạt động của hệ mạch trong hệ tuần hoàn: vận tốc máu, huyết áp, tổng tiết diện mạch, tiết diện mạch. Có bao nhiêu chỉ tiêu đạt giá trị cao nhất ở động mạch, mao mạch, tĩnh mạch, đó là những chỉ tiêu nào cho riêng từng loại mạch?",
-              "Nhập 3 số theo thứ tự ĐM, MM, TM cách nhau dấu phẩy (VD: 2,1,1)", "2,1,1", "Động mạch: 2 (huyết áp, vận tốc máu); Mao mạch: 1 (tổng tiết diện); Tĩnh mạch: 1 (tiết diện của một mạch lớn điển hình)."],
-            ["III.4", "Cho các chất sau: ATP, NADPH, AMP, O₂, H₂O, ADP, NADP⁺. Có bao nhiêu chất là nguyên liệu trong pha sáng của quá trình quang hợp? Đó là những chất nào?",
-              "Chỉ nhập số lượng (tối đa 5 kí tự)", "3", "3 nguyên liệu: H₂O, ADP và NADP⁺."],
-            ["III.5", "Cho các chất sau: chất hữu cơ, CO₂, ATP, NADPH, NADP⁺, ADP. Có bao nhiêu chất là sản phẩm của pha tối? Đó là những chất nào?",
-              "Chỉ nhập số lượng (tối đa 5 kí tự)", "3", "3 sản phẩm: chất hữu cơ, NADP⁺ và ADP."],
+            ["III.1", "Xét các loại mạch máu trong hệ tuần hoàn ở người: (1) Động mạch chủ; (2) Động mạch phổi; (3) Tĩnh mạch chủ; (4) Tĩnh mạch phổi. Có bao nhiêu loại mạch chứa máu giàu O₂? Nhập các số thứ tự tương ứng theo thứ tự tăng dần.",
+              "Nhập các số thứ tự đúng, không dùng dấu phẩy (VD: 14)", "14", "Có 2 loại: (1) động mạch chủ và (4) tĩnh mạch phổi. Nhập 14."],
+            ["III.2", "Xét trong hệ tuần hoàn ở người, cho các vị trí trong tim sau: tâm thất trái, tâm nhĩ trái, tâm thất phải, tâm nhĩ phải. Có bao nhiêu vị trí chứa máu giàu O₂?",
+              "Chỉ nhập số lượng", "2", "Có 2 vị trí chứa máu giàu O₂: tâm thất trái và tâm nhĩ trái."],
+            ["III.3", "Xét 3 loại mạch: động mạch, mao mạch và tĩnh mạch. Theo đề cương, hãy cho biết số chỉ tiêu có giá trị cao nhất ở từng loại mạch. Nhập lần lượt số lượng tương ứng với động mạch – mao mạch – tĩnh mạch.",
+              "Nhập 3 số theo thứ tự ĐM – MM – TM. Có thể nhập 211 hoặc 2,1,1.", "2,1,1", "Theo đề cương: động mạch có 2 chỉ tiêu (huyết áp, vận tốc máu); mao mạch có 1 (tổng tiết diện); tĩnh mạch có 1 (tiết diện của một mạch lớn điển hình). Có thể nhập 211 hoặc 2,1,1."],
+            ["III.4", "Cho các chất: (1) ATP; (2) NADPH; (3) AMP; (4) O₂; (5) H₂O; (6) ADP; (7) NADP⁺. Có bao nhiêu chất là nguyên liệu trong pha sáng của quá trình quang hợp? Nhập các số thứ tự tương ứng theo thứ tự tăng dần.",
+              "Nhập các số thứ tự đúng, không dùng dấu phẩy (VD: 567)", "567", "Có 3 chất: (5) H₂O, (6) ADP và (7) NADP⁺. Nhập 567."],
+            ["III.5", "Cho các chất: (1) Chất hữu cơ; (2) CO₂; (3) ATP; (4) NADPH; (5) NADP⁺; (6) ADP. Có bao nhiêu chất là sản phẩm của pha tối? Nhập các số thứ tự tương ứng theo thứ tự tăng dần.",
+              "Nhập các số thứ tự đúng, không dùng dấu phẩy (VD: 156)", "156", "Có 3 chất theo đáp án đề cương: (1) chất hữu cơ, (5) NADP⁺ và (6) ADP. Nhập 156."],
             ["III.6", "Trong 3 nhóm thực vật C₃, C₄, CAM. Có mấy nhóm thực vật có quá trình cố định CO₂ 2 lần?",
               "Chỉ nhập số lượng (tối đa 5 kí tự)", "2", "2 nhóm: C₄ và CAM."],
-            ["III.7", "Khi nói về hô hấp ở động vật có phổi, có bao nhiêu phát biểu đúng? Đó là những phát biểu nào?\n1. Phổi chim có cấu tạo và hoạt động khác so với phổi người và Thú.\n2. Phổi chim thông với hệ thống túi khí và không có phế nang.\n3. Phổi chim cả khi hít vào và khi thở ra đều có không khí giàu O₂.\n4. Không khí giàu CO₂ đi qua phổi theo một chiều, liên tục và không có khí cặn.",
-              "Chỉ nhập số lượng phát biểu đúng", "3", "3 phát biểu đúng: 1, 2, 3 (Ý 4 sai vì không khí đi qua phổi là không khí giàu O₂)."],
-            ["III.8", "Khi giải thích đặc điểm thích nghi của phương thức trao đổi khí với môi trường của cá chép, có bao nhiêu phát biểu đúng? Đó là những phát biểu nào?\n1. Khi cá hít vào, dòng nước chảy qua mang mang theo máu giàu CO₂, khi cá thở ra, dòng máu giàu O₂ được đẩy ra ngoài.\n2. Miệng và nắp mang cùng tham gia hoạt động hô hấp\n3. Cách sắp xếp của các mao mạch trên mang giúp dòng nước qua mang chảy song song cùng chiều với dòng máu\n4. Hoạt động của miệng và nắp mang làm cho một lượng nước được đẩy qua đẩy lại tiếp xúc với mang nhiều lần giúp cá có thể lấy được 80% lượng oxi có trong nước",
-              "Chỉ nhập số lượng phát biểu đúng", "1", "Chỉ có ý 2 đúng (Ý 1 sai khái niệm nước/máu; Ý 3 phải là ngược chiều; Ý 4 nước chảy 1 chiều)."]
+            ["III.7", "Khi nói về hô hấp ở động vật có phổi, xét các phát biểu: (1) Phổi chim có cấu tạo và hoạt động khác so với phổi người và thú. (2) Phổi chim thông với hệ thống túi khí và không có phế nang. (3) Phổi chim cả khi hít vào và khi thở ra đều có không khí giàu O₂. (4) Không khí giàu CO₂ đi qua phổi theo một chiều, liên tục và không có khí cặn. Có bao nhiêu phát biểu đúng? Nhập các số thứ tự tương ứng theo thứ tự tăng dần.",
+              "Nhập các số thứ tự đúng, không dùng dấu phẩy (VD: 123)", "123", "Có 3 phát biểu đúng: (1), (2), (3). Phát biểu (4) sai theo đáp án đề cương. Nhập 123."],
+            ["III.8", "Khi giải thích đặc điểm thích nghi của phương thức trao đổi khí với môi trường của cá chép, xét các phát biểu: (1) Khi cá hít vào, dòng nước chảy qua mang mang theo máu giàu CO₂, khi cá thở ra, dòng máu giàu O₂ được đẩy ra ngoài. (2) Miệng và nắp mang cùng tham gia hoạt động hô hấp. (3) Các mao mạch trên mang giúp dòng nước qua mang chảy song song cùng chiều với dòng máu. (4) Hoạt động của miệng và nắp mang làm cho một lượng nước được đẩy qua đẩy lại tiếp xúc với mang nhiều lần giúp cá có thể lấy được 80% lượng oxi có trong nước. Có bao nhiêu phát biểu đúng? Nhập các số thứ tự tương ứng theo thứ tự tăng dần.",
+              "Nhập các số thứ tự đúng, không dùng dấu phẩy (VD: 2)", "2", "Chỉ có phát biểu (2) đúng theo đáp án đề cương. Nhập 2."]
           ],
           essay: [
             {
@@ -1167,6 +1170,12 @@
                 "Cố định CO₂ theo hai giai đoạn với sự tham gia của hai loại tế bào khác nhau (thực vật C₄) hoặc hai thời điểm khác nhau (thực vật CAM).",
                 "Ở giai đoạn thứ nhất, CO₂ được cố định bởi hợp chất phosphoenolpyruvate và hình thành hợp chất 4 carbon (oxaloacetate), sau đó oxaloacetate được chuyển hoá thành malate.",
                 "Ở giai đoạn thứ hai, malate được chuyển hoá thành pyruvate đồng thời giải phóng CO₂, CO₂ được cố định và chuyển hoá thành hợp chất hữu cơ theo chu trình Calvin."
+              ],
+              guide2: [
+                "Thực vật CAM thích nghi với môi trường khô hạn nhờ điều chỉnh thời gian trao đổi khí: khí khổng mở vào ban đêm khi nhiệt độ thường thấp và độ ẩm cao hơn, giúp hạn chế mất nước; ban ngày khí khổng đóng để giảm thoát hơi nước.",
+                "Ban đêm, CO₂ đi vào lá và được PEP carboxylase cố định thành hợp chất 4 carbon (qua oxaloacetate), sau đó chuyển thành malate và được dự trữ.",
+                "Ban ngày, malate được phân giải, giải phóng CO₂ ngay trong tế bào. CO₂ này đi vào chu trình Calvin để tổng hợp chất hữu cơ khi khí khổng vẫn đóng.",
+                "Nhờ tách biệt quá trình cố định CO₂ ban đầu và chu trình Calvin theo thời gian, thực vật CAM vừa có thể quang hợp vừa giảm thất thoát nước, phù hợp với nơi khô hạn."
               ]
             },
             {
@@ -1176,6 +1185,12 @@
               guide: [
                 "Cây có điểm bù ánh sáng thấp có khả năng quang hợp ở cường độ ánh sáng thấp, còn cây có điểm bù ánh sáng cao có khả năng quang hợp ở cường độ ánh sáng cao → Trong trồng trọt, người ta thường trồng xen canh các cây có điểm bù ánh sáng thấp với cây có điểm bù ánh sáng cao để tận dụng tối đa nguồn ánh sáng, chất dinh dưỡng trên một diện tích trồng trọt mà vẫn đảm bảo năng suất do cây có điểm bù ánh sáng cao sẽ ở phía tầng trên còn cây có điểm bù ánh sáng thấp sẽ ở tầng dưới.",
                 "Ví dụ: Trồng xen giữa ngô có điểm bù ánh sáng cao với đậu đỗ có điểm bù ánh sáng thấp."
+              ],
+              guide2: [
+                "Điểm bù ánh sáng là cường độ ánh sáng tại đó cường độ quang hợp bằng cường độ hô hấp. Cây có điểm bù thấp có thể duy trì cân bằng carbon ở nơi ánh sáng yếu; cây có điểm bù cao cần ánh sáng mạnh hơn để đạt cân bằng.",
+                "Khi trồng xen, cây ưa sáng/điểm bù cao thường được bố trí ở tầng trên, còn cây chịu bóng/điểm bù thấp có thể sinh trưởng ở tầng dưới, nơi nhận ít ánh sáng hơn.",
+                "Cách bố trí này giúp khai thác ánh sáng ở nhiều tầng tán, sử dụng hiệu quả diện tích canh tác và hạn chế cạnh tranh ánh sáng.",
+                "Ví dụ theo đề cương: trồng xen ngô (điểm bù ánh sáng cao) với đậu đỗ (điểm bù ánh sáng thấp)."
               ]
             },
             {
@@ -1185,6 +1200,11 @@
               guide: [
                 "Khi nuôi tôm, cá với mật độ cao sẽ dễ xảy ra tình trạng thiếu oxygen cung cấp cho hô hấp của tôm, cá do nồng độ oxygen tan trong nước thấp trong khi mật độ tôm, cá cao và diện tích ao hồ có hạn.",
                 "Bởi vậy, nuôi tôm, cá thường sử dụng máy sục khí có tác dụng làm tăng nồng độ oxygen tan trong nước, giúp tôm, cá hô hấp tốt, nhờ đó, sinh trưởng khỏe mạnh."
+              ],
+              guide2: [
+                "Khi nuôi tôm, cá với mật độ cao, nhiều cá thể cùng tiêu thụ oxygen hòa tan để hô hấp. Trong ao có diện tích và lượng nước hữu hạn, oxygen có thể bị tiêu hao nhanh hơn tốc độ khuếch tán tự nhiên từ không khí vào nước.",
+                "Máy sục khí làm tăng sự tiếp xúc giữa nước và không khí, thúc đẩy oxygen từ không khí hòa tan vào nước và góp phần đảo trộn nước.",
+                "Nhờ nồng độ oxygen hòa tan được cải thiện, tôm cá có đủ oxygen cho hô hấp hiếu khí, giảm nguy cơ thiếu oxygen và hỗ trợ sinh trưởng."
               ]
             },
             {
@@ -1196,6 +1216,12 @@
                 "Tăng cường sức đề kháng như: bổ sung đầy đủ chất dinh dưỡng cho cơ thể, nghỉ ngơi hợp lí, tiêm phòng vaccine, tập thể dục,…",
                 "Ngăn cản sự phát triển của mầm bệnh như giữ vệ sinh môi trường, tạo sự thông thoáng không khí, kiểm soát độ ẩm, trồng cây xanh,…",
                 "Giảm sự lây lan nguồn bệnh như hạn chế tiếp xúc với người bệnh, sử dụng khẩu trang đúng cách, hạn chế tập trung nơi đông người, che miệng và mũi khi ho hay hắt hơi,…"
+              ],
+              guide2: [
+                "Không hút thuốc lá, tránh khói thuốc, bụi và khí độc; đeo khẩu trang phù hợp khi ở môi trường ô nhiễm và giữ không gian sống thông thoáng.",
+                "Giữ vệ sinh cá nhân và môi trường: rửa tay, che miệng khi ho hoặc hắt hơi, vệ sinh nơi ở và hạn chế tiếp xúc gần khi mắc bệnh lây qua đường hô hấp.",
+                "Tiêm vaccine theo khuyến cáo, ăn uống đủ chất, ngủ đủ và vận động thường xuyên để hỗ trợ sức khỏe chung.",
+                "Tránh tự ý lạm dụng thuốc hoặc dung dịch sát khuẩn đường hô hấp; sử dụng sản phẩm vệ sinh mũi họng theo hướng dẫn phù hợp."
               ]
             },
             {
@@ -1208,6 +1234,12 @@
                 "Giữ trọng lượng cơ thể ổn định.",
                 "Không sử dụng thuốc lá và các chất kích thích như rượu bia.",
                 "Giữ tâm trạng vui vẻ, thoải mái, tránh stress."
+              ],
+              guide2: [
+                "Ăn uống cân đối, đa dạng; tăng rau xanh, trái cây, ngũ cốc nguyên hạt và các nguồn đạm phù hợp; hạn chế muối, chất béo bão hòa và thực phẩm chế biến sẵn.",
+                "Hoạt động thể lực đều đặn, phù hợp với thể trạng; duy trì cân nặng hợp lý và tránh ngồi liên tục trong thời gian dài.",
+                "Không hút thuốc, tránh khói thuốc; hạn chế hoặc không sử dụng rượu bia và các chất kích thích có hại.",
+                "Ngủ đủ, quản lý căng thẳng và khám sức khỏe định kỳ; theo dõi huyết áp, đường huyết và mỡ máu khi có chỉ định hoặc nguy cơ."
               ]
             },
             {
@@ -1217,6 +1249,11 @@
               guide: [
                 "Luyện tập thể dục thể thao đều đặn giúp cơ tim phát triển, thành tim dày, buồng tim dãn rộng hơn và co mạnh hơn dẫn đến tăng thể tích tâm thu.",
                 "Kết quả nhịp tim khi nghỉ ngơi giảm nhưng lưu lượng tim vẫn giữ nguyên đảm bảo khả năng cung cấp máu cho cơ thể."
+              ],
+              guide2: [
+                "Tập luyện đều đặn làm cơ tim thích nghi: khả năng co bóp và hiệu quả bơm máu được cải thiện, nên thể tích máu tống ra mỗi lần tim co (thể tích tâm thu) thường tăng.",
+                "Khi nghỉ ngơi, cơ thể vẫn cần một lượng máu nhất định mỗi phút. Vì mỗi nhịp tim bơm được nhiều máu hơn, tim có thể đập ít lần hơn mà vẫn đáp ứng nhu cầu tuần hoàn.",
+                "Do đó, nhịp tim lúc nghỉ của người tập luyện thường xuyên có thể thấp hơn trước khi tập luyện. Đây thường là một thích nghi sinh lý, nếu không kèm triệu chứng bất thường."
               ]
             },
             {
@@ -1226,6 +1263,12 @@
               guide: [
                 "Mối liên quan giữa nhịp tim và kích thước cơ thể động vật: Nhịp tim tỉ lệ nghịch với khối lượng cơ thể.",
                 "Nhịp tim khác nhau ở các loài động vật vì: Đặc điểm cấu tạo cũng như việc thực hiện các hoạt động sống (trao đổi chất và năng lượng, cảm ứng, sinh trưởng và phát triển, sinh sản,…) ở các loài là khác nhau, dẫn đến nhu cầu về sự vận chuyển các chất trong cơ thể là khác nhau. Kết quả dẫn đến nhịp tim khác nhau ở các loài động vật. Nhịp tim thường tỉ lệ nghịch với khối lượng cơ thể vì càng xa tim thì áp lực máu càng nhỏ → cơ thể lớn thì máu về tim càng chậm → nhịp tim càng chậm."
+              ],
+              guide2: [
+                "Nhìn chung, ở nhiều nhóm động vật, kích thước hoặc khối lượng cơ thể càng lớn thì nhịp tim thường càng thấp; động vật nhỏ thường có nhịp tim nhanh hơn.",
+                "Động vật nhỏ thường có cường độ trao đổi chất tính trên một đơn vị khối lượng cao hơn, nên nhu cầu vận chuyển oxygen và chất dinh dưỡng tương đối lớn, đòi hỏi tim đập nhanh hơn.",
+                "Ở động vật lớn, mỗi nhịp tim thường bơm được lượng máu lớn hơn, vì vậy nhịp tim có thể thấp hơn mà vẫn đáp ứng nhu cầu của cơ thể.",
+                "Nhịp tim còn phụ thuộc vào loài, mức độ hoạt động, nhiệt độ môi trường, trạng thái sinh lý và đặc điểm cấu tạo – hoạt động của hệ tuần hoàn."
               ]
             }
           ]
@@ -1522,7 +1565,7 @@
       }
 
       function updateEssayToggleAllBtn() {
-        btnToggleAllEssayGuides.textContent = allEssaysExpanded ? "📕 Thu gọn tất cả đáp án" : "📖 Mở tất cả đáp án";
+        btnToggleAllEssayGuides.textContent = allEssaysExpanded ? "📕 Thu gọn tất cả gợi ý" : "📖 Mở tất cả gợi ý";
       }
 
       function renderEssaySection(exLabel, essayList, isMock) {
@@ -1542,15 +1585,21 @@
           div.className = "essay-item";
           var gId = "eguide-" + currentExamKey + "-" + idx;
           var guideItems = (item.guide || []).map(function (g) { return "<li>" + escapeHtml(g) + "</li>"; }).join("");
+          var guide2Items = (item.guide2 || []).map(function (g) { return "<li>" + escapeHtml(g) + "</li>"; }).join("");
           var originBadge = item.originNote ? '<span class="q-sub-tag">' + escapeHtml(item.originNote) + '</span>' : '';
+          var g2Id = gId + "-alt";
           div.innerHTML =
             '<div class="essay-head">' +
               '<div class="essay-title-wrap"><strong>' + escapeHtml(item.title) + '</strong>' + originBadge + '</div>' +
-              '<button type="button" class="btn btn-outline toggle-essay-guide" data-target="' + gId + '">Xem đáp án chi tiết</button>' +
             '</div>' +
             (item.bodyHtml || "") +
-            '<textarea class="essay-draft" data-draft-key="' + escapeHtml(draftKey) + '" placeholder="Gõ nháp dàn ý trả lời của em tại đây (tự động lưu)...">' + escapeHtml(drafts[draftKey] || "") + '</textarea>' +
-            '<div class="essay-guide" id="' + gId + '"><strong>Đáp án tham khảo từ đề cương:</strong><ul>' + guideItems + '</ul></div>';
+            '<textarea class="essay-draft" data-draft-key="' + escapeHtml(draftKey) + '" placeholder="Gõ bài trả lời hoặc dàn ý của em tại đây (tự động lưu)...">' + escapeHtml(drafts[draftKey] || "") + '</textarea>' +
+            '<div class="essay-guide-actions">' +
+              '<button type="button" class="btn btn-outline toggle-essay-guide" data-target="' + gId + '">Gợi ý 1 · Đáp án theo PDF</button>' +
+              '<button type="button" class="btn btn-outline toggle-essay-guide" data-target="' + g2Id + '">Gợi ý 2 · Cách trả lời khác</button>' +
+            '</div>' +
+            '<div class="essay-guide" id="' + gId + '"><strong>Gợi ý 1 – Nội dung theo đề cương PDF:</strong><ul>' + guideItems + '</ul></div>' +
+            '<div class="essay-guide essay-guide-alt" id="' + g2Id + '"><strong>Gợi ý 2 – Cách diễn đạt tham khảo:</strong><p class="guide-note">Đây là một cách triển khai khác do ChatGPT biên soạn. Bài tự luận có thể có nhiều cách trình bày; học sinh không bắt buộc viết giống nguyên văn gợi ý này. Khi ôn thi theo trường, ưu tiên các ý kiến thức trong Gợi ý 1 và hướng dẫn của giáo viên.</p><ul>' + guide2Items + '</ul></div>';
           essayListContainer.appendChild(div);
         });
 
@@ -1567,7 +1616,7 @@
             var el = document.getElementById(btn.getAttribute("data-target"));
             if (!el) return;
             var open = el.classList.toggle("show");
-            btn.textContent = open ? "Ẩn đáp án" : "Xem đáp án chi tiết";
+            btn.textContent = open ? "Ẩn " + (btn.getAttribute("data-target").endsWith("-alt") ? "Gợi ý 2" : "Gợi ý 1") : (btn.getAttribute("data-target").endsWith("-alt") ? "Gợi ý 2 · Cách trả lời khác" : "Gợi ý 1 · Đáp án theo PDF");
           });
         });
       }
@@ -1579,7 +1628,7 @@
           g.classList.toggle("show", allEssaysExpanded);
         });
         essayListContainer.querySelectorAll(".toggle-essay-guide").forEach(function (btn) {
-          btn.textContent = allEssaysExpanded ? "Ẩn đáp án" : "Xem đáp án chi tiết";
+          btn.textContent = allEssaysExpanded ? "Ẩn " + (btn.getAttribute("data-target").endsWith("-alt") ? "Gợi ý 2" : "Gợi ý 1") : (btn.getAttribute("data-target").endsWith("-alt") ? "Gợi ý 2 · Cách trả lời khác" : "Gợi ý 1 · Đáp án theo PDF");
         });
       });
 
@@ -1830,7 +1879,9 @@
         var w3 = isMock ? 0.5 : 1;
         var u = normalizeShortAnswer(q.userText);
         if (!u) return { status: "skip", score: 0, max: w3 };
-        var ok3 = u === normalizeShortAnswer(q.answer);
+        var ok3 = (q.origLabel === "III.3")
+          ? (u.replace(/,/g, "") === "211")
+          : u === normalizeShortAnswer(q.answer);
         return { status: ok3 ? "correct" : "wrong", score: ok3 ? w3 : 0, max: w3 };
       }
 
