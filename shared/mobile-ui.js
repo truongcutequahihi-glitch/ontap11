@@ -1,5 +1,5 @@
 /* ONTAP11 SHARED MOBILE UI
-   Tự nhận diện cấu trúc trang môn học phổ biến.
+   Tự nhận diện cấu trúc trang môn học phổ biến và tích hợp sidebar vào thanh ngang.
    Không thay đổi đáp án, dữ liệu câu hỏi hoặc thuật toán chấm điểm.
 */
 (function () {
@@ -19,7 +19,7 @@
     // Trang không có bảng điều hướng câu hỏi: không can thiệp.
     if (!layout || !sidebar) return;
 
-        // Trang đã có hệ thống điều hướng điện thoại riêng
+    // Trang đã có hệ thống điều hướng điện thoại riêng (#btnMobileDockNav)
     // thì không khởi tạo thêm giao diện trùng lặp.
     if (document.querySelector("#btnMobileDockNav")) return;
 
@@ -36,7 +36,7 @@
     let dock = document.querySelector(dockSelector);
     let navButton = document.querySelector(".shared-mobile-nav-button");
 
-    // Nếu trang đã có mobile dock, chỉ bổ sung nút Bảng câu.
+    // Nếu trang đã có mobile dock, chỉ bổ sung nút Bảng câu vào thanh ngang.
     if (dock) {
       const buttonGroup = dock.querySelector(".mobile-dock-btns") || dock;
       if (!navButton) {
@@ -47,10 +47,10 @@
         buttonGroup.insertBefore(navButton, buttonGroup.firstChild);
       }
     } else {
-      // Trang chưa có dock: tạo dock tối giản và gọi nút nộp bài sẵn có.
+      // Trang chưa có dock: tạo thanh ngang dưới cùng và tích hợp nút mở bảng câu + nộp bài.
       dock = document.createElement("div");
       dock.className = "shared-mobile-dock";
-      dock.innerHTML = '<button type="button" class="shared-mobile-nav-button">☷ Mở bảng câu hỏi</button>';
+      dock.innerHTML = '<button type="button" class="shared-mobile-nav-button">☷ Bảng câu</button>';
       document.body.appendChild(dock);
       navButton = dock.querySelector(".shared-mobile-nav-button");
     }
@@ -103,12 +103,12 @@
       window.setTimeout(onViewportChange, 150);
     });
 
-    // Nếu có nút nộp bài sẵn, dock dùng chung không tạo logic chấm điểm mới.
+    // Nếu có nút nộp bài sẵn, thêm nút gọi nhanh ngay trên thanh ngang.
     const submitButton = document.querySelector(submitSelector);
     if (dock.classList.contains("shared-mobile-dock") && submitButton) {
       const submitProxy = document.createElement("button");
       submitProxy.type = "button";
-      submitProxy.className = "shared-mobile-nav-button";
+      submitProxy.className = "shared-mobile-nav-button shared-mobile-submit-button";
       submitProxy.textContent = "✓ Nộp bài";
       submitProxy.addEventListener("click", function () {
         submitButton.click();

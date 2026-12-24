@@ -1,10 +1,11 @@
 /* ONTAP11 SHARED MOBILE UI
    Chỉ hoạt động khi body có class="shared-mobile-ui".
-   Không thay đổi giao diện desktop.
+   Tích hợp bảng câu hỏi (sidebar) vào thanh ngang dưới cùng trên điện thoại,
+   không làm thay đổi giao diện desktop.
 */
 @media (max-width: 920px) {
   body.shared-mobile-ui {
-    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
     overflow-x: hidden;
   }
 
@@ -13,13 +14,14 @@
     min-width: 0;
   }
 
+  /* Ẩn sidebar đứng ở trên đầu, biến thành bảng trượt phía trên thanh ngang */
   body.shared-mobile-ui .quiz-layout > .sidebar {
     position: fixed !important;
     z-index: 1002 !important;
     left: 10px !important;
     right: 10px !important;
     top: auto !important;
-    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
     order: 0 !important;
     max-height: min(72dvh, 620px) !important;
     overflow-y: auto !important;
@@ -29,7 +31,7 @@
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translateY(14px);
+    transform: translateY(16px);
     transition: opacity .18s ease, transform .18s ease, visibility .18s;
     box-shadow: 0 16px 48px rgba(15, 23, 42, .24) !important;
   }
@@ -58,6 +60,7 @@
     pointer-events: auto;
   }
 
+  /* Thanh ngang cố định dưới cùng (tích hợp nút Bảng câu & Nộp bài) */
   body.shared-mobile-ui .mobile-dock,
   body.shared-mobile-ui .shared-mobile-dock {
     position: fixed !important;
@@ -65,13 +68,13 @@
     right: 0 !important;
     bottom: 0 !important;
     z-index: 1003 !important;
-    min-height: 62px;
+    min-height: 60px;
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
     display: flex !important;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    background: var(--card, rgba(255,255,255,.97));
+    background: var(--card, rgba(255, 255, 255, .97));
     border-top: 1px solid var(--border, #e2e8f0);
     box-shadow: 0 -4px 18px rgba(15, 23, 42, .10);
     backdrop-filter: blur(12px);
@@ -80,7 +83,7 @@
 
   body.shared-mobile-ui .shared-mobile-nav-button {
     min-height: 40px;
-    padding: 8px 13px;
+    padding: 8px 14px;
     border: 1px solid var(--border, #cbd5e1);
     border-radius: 10px;
     background: var(--card, #fff);
@@ -90,14 +93,17 @@
     font-weight: 700;
     cursor: pointer;
     touch-action: manipulation;
+    white-space: nowrap;
   }
 
   body.shared-mobile-ui .shared-mobile-dock .shared-mobile-nav-button {
     flex: 1;
   }
 
-  body.shared-mobile-ui .mobile-dock .shared-mobile-nav-button {
-    white-space: nowrap;
+  body.shared-mobile-ui .shared-mobile-submit-button {
+    background: var(--primary, #0f766e);
+    color: #fff;
+    border-color: transparent;
   }
 
   body.shared-mobile-ui .nav-grid {
