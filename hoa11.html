@@ -39,6 +39,7 @@
       --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: clip; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
@@ -52,9 +53,25 @@
       padding: 18px 16px;
     }
     .header-inner { max-width: 1220px; margin: 0 auto; }
-    .header h1 { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+    .header h1 { font-size: 1.28rem; font-weight: 700; margin-bottom: 4px; }
     .header p { font-size: 0.88rem; opacity: 0.92; }
     .container { max-width: 1220px; margin: 16px auto 0; padding: 0 16px; }
+    .container, .quiz-layout, .quiz-layout > *, .toolbar, .toolbar-group, .section-divider, .q-card, .essay-card, .essay-item, .sub-grader-box {
+      max-width: 100%;
+      min-width: 0;
+    }
+    .section-divider, .q-title, .q-meta, .essay-head, .essay-item, .essay-guide {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 4px 0;
+    }
 
     /* Thanh chọn Đề ôn tập Hóa 11 / 2 / 3 */
     .exam-switcher {
@@ -121,6 +138,7 @@
       user-select: none;
     }
     .checkbox-label input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+    .checkbox-label.is-muted { opacity: 0.65; }
     select.part-select {
       padding: 8px 10px;
       border-radius: 8px;
@@ -139,17 +157,41 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
+      text-decoration: none;
     }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
     .btn-success { background: var(--success); color: #fff; }
-    .btn-success:hover { background: #15803d; }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { background: #f8fafc; }
+    .btn-outline:hover:not(:disabled) { background: #f8fafc; }
+    .btn-mock-active { box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.25); }
     .quick-chip.active { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary); font-weight: 700; }
     .btn-danger-outline { background: #fff; color: var(--danger); border: 1px solid #fecaca; }
-    .btn-danger-outline:hover { background: var(--danger-soft); }
+    .btn-danger-outline:hover:not(:disabled) { background: var(--danger-soft); }
+
+    .mode-banner {
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mode-banner.mock-mode {
+      background: var(--success-soft);
+      border-color: #bbf7d0;
+      color: #14532d;
+    }
 
     .empty-exam-box {
       background: var(--card);
@@ -182,10 +224,6 @@
       gap: 18px;
       align-items: start;
     }
-    @media (max-width: 920px) {
-      .quiz-layout { grid-template-columns: 1fr; }
-      .sidebar { order: -1; position: static !important; }
-    }
     .sidebar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -194,6 +232,7 @@
       box-shadow: var(--shadow);
       position: sticky;
       top: 16px;
+      scroll-margin-top: 14px;
     }
     .sidebar-header {
       display: flex;
@@ -237,11 +276,12 @@
     }
     .nav-item {
       height: 34px;
+      padding: 0 2px;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
       border-radius: 7px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -266,6 +306,7 @@
     .dot-correct { background: var(--success); }
     .dot-wrong { background: var(--danger); }
     .sidebar-actions { display: flex; flex-direction: column; gap: 8px; }
+
     .result-card {
       background: var(--card);
       border: 2px solid var(--primary);
@@ -284,7 +325,7 @@
       gap: 12px;
       margin-bottom: 12px;
     }
-    .score-big { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .score-big { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
     .stats-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .stat-pill { padding: 5px 11px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; }
     .stat-correct { background: var(--success-soft); color: var(--success); }
@@ -319,6 +360,11 @@
       border-radius: 10px;
       font-weight: 700;
       border-left: 5px solid var(--primary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
     .q-card {
       background: var(--card);
@@ -327,7 +373,9 @@
       padding: 16px 18px;
       box-shadow: var(--shadow);
       scroll-margin-top: 18px;
+      transition: box-shadow 0.25s;
     }
+    .q-card.flash-focus { box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.35); }
     .q-card.state-correct { border-left: 5px solid var(--success); }
     .q-card.state-wrong { border-left: 5px solid var(--danger); }
     .q-card.state-skip { border-left: 5px solid var(--warning); }
@@ -346,6 +394,15 @@
       background: var(--primary-soft);
       padding: 3px 10px;
       border-radius: 20px;
+    }
+    .q-sub-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
     }
     .q-status { font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
     .status-correct { background: var(--success-soft); color: var(--success); }
@@ -368,9 +425,10 @@
     .option-item.selected { border-color: var(--primary); background: var(--primary-soft); }
     .option-item.opt-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
     .option-item.opt-wrong { border-color: var(--danger); background: var(--danger-soft); }
-    .option-item input { margin-top: 4px; accent-color: var(--primary); }
+    .option-item input { margin-top: 4px; accent-color: var(--primary); flex-shrink: 0; }
     .option-item.disabled { cursor: default; }
-    .option-letter { font-weight: 700; min-width: 20px; }
+    .option-letter { font-weight: 700; min-width: 20px; flex-shrink: 0; }
+    .option-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
     .option-tag { margin-left: auto; font-size: 0.78rem; font-weight: 700; white-space: nowrap; padding-left: 8px; }
 
     .explain-box {
@@ -397,7 +455,7 @@
     }
     .tf-row.tf-ok { border-color: var(--success); background: var(--success-soft); }
     .tf-row.tf-err { border-color: var(--danger); background: var(--danger-soft); }
-    .tf-text { flex: 1; font-size: 0.94rem; }
+    .tf-text { flex: 1; min-width: 0; font-size: 0.94rem; overflow-wrap: anywhere; }
     .tf-text strong { color: var(--primary); margin-right: 4px; }
     .tf-btns { display: flex; gap: 6px; flex-shrink: 0; }
     .tf-btn {
@@ -417,10 +475,6 @@
     .tf-feedback.ok { color: var(--success); }
     .tf-feedback.err { color: var(--danger); }
     .tf-explain { font-size: 0.84rem; color: #1e3a8a; margin-top: 3px; }
-    @media (max-width: 600px) {
-      .tf-row { flex-direction: column; align-items: stretch; }
-      .tf-btns { justify-content: flex-end; }
-    }
 
     .short-box { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
     .short-input {
@@ -428,7 +482,7 @@
       padding: 10px 12px;
       font-size: 1.08rem;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
       text-align: center;
       border: 2px solid var(--border);
       border-radius: 9px;
@@ -455,6 +509,7 @@
       padding: 18px;
       box-shadow: var(--shadow);
       margin-top: 18px;
+      scroll-margin-top: 18px;
     }
     .essay-item {
       border: 1px solid var(--border);
@@ -471,6 +526,12 @@
       flex-wrap: wrap;
       margin-bottom: 8px;
     }
+    .essay-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
     .essay-guide {
       display: none;
       margin-top: 10px;
@@ -483,7 +544,18 @@
     }
     .essay-guide.show { display: block; }
     .essay-guide ol { margin: 6px 0 0 20px; }
-    .essay-guide li { margin-bottom: 4px; }
+    .essay-guide li { margin-bottom: 5px; }
+    .struct-pre {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      margin: 4px 0 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.25;
+      overflow-x: auto;
+    }
     .sub-grader-box {
       margin-top: 14px;
       border: 2px dashed #93c5fd;
@@ -535,6 +607,18 @@
       overflow-x: auto;
     }
     .result-box.show { display: block; }
+    .result-box table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      font-size: 0.88rem;
+    }
+    .result-box th, .result-box td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+    }
+    .result-box th { background: #f8fafc; font-weight: 700; }
     .error-box {
       display: none;
       margin-top: 10px;
@@ -555,38 +639,117 @@
       background: var(--blue-soft);
       color: var(--blue);
     }
-    @media (max-width: 640px) {
-      .key-row { grid-template-columns: 1fr; }
-    }
     .diagram-box {
       margin: 10px 0 12px;
-      padding: 10px;
+      padding: 10px 12px;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 10px;
-      display: inline-flex;
+      display: flex;
+      width: 100%;
+      max-width: 480px;
       flex-direction: column;
       align-items: center;
       gap: 6px;
     }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
     .diagram-caption {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
       text-align: center;
     }
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.08);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mobile-dock-info {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .mobile-dock-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mobile-dock-btns .btn {
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      min-height: 36px;
+    }
     .hidden { display: none !important; }
+
+    @media (max-width: 920px) {
+      body { padding-bottom: 86px; }
+      .quiz-layout { grid-template-columns: 1fr; }
+      .sidebar { order: -1; position: static !important; }
+      .nav-grid { max-height: 190px !important; }
+      .mobile-dock { display: flex; }
+    }
+    @media (max-width: 768px) {
+      .header { padding: 14px; }
+      .header h1 { font-size: 1.08rem; line-height: 1.35; }
+      .header p { font-size: 0.82rem; }
+      .container { padding: 0 12px; }
+      .exam-tabs { width: 100%; }
+      .exam-tab { flex: 1 1 auto; text-align: center; padding: 8px 10px; font-size: 0.84rem; }
+      .toolbar-group { width: 100%; }
+      select.part-select, .input, .textarea, .short-input { font-size: 16px; }
+      select.part-select { width: 100%; }
+      .btn { min-height: 40px; }
+      .q-card, .essay-card { padding: 14px; }
+      .score-big { font-size: 1.35rem; }
+    }
+    @media (max-width: 640px) {
+      .key-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .tf-row { flex-direction: column; align-items: stretch; }
+      .tf-btns { justify-content: flex-end; }
+      .tf-btn { min-height: 38px; padding: 8px 14px; }
+      .option-item { flex-wrap: wrap; }
+      .option-tag {
+        flex-basis: 100%;
+        margin-left: 0;
+        padding-left: 28px;
+        margin-top: 2px;
+        white-space: normal;
+      }
+    }
+    @media (max-width: 420px) {
+      .nav-grid { grid-template-columns: repeat(4, 1fr); }
+      .nav-item { height: 38px; font-size: 0.78rem; }
+      .short-input { width: 100%; max-width: 210px; }
+    }
   </style>
 </head>
 <body>
   <header class="header">
     <div class="header-inner">
-      <h1 id="mainTitle">ÔN TẬP CUỐI HỌC KÌ I — HÓA HỌC LỚP 11 (2026 - 2027) • ĐỀ MINH HỌA 1</h1>
+      <h1 id="mainTitle">ÔN TẬP CUỐI HỌC KÌ I — HÓA HỌC LỚP 11 (2026 - 2027) • ĐỀ ÔN TẬP HÓA 11</h1>
       <p id="mainSubtitle">Trường THPT Lào Cai • Chương 1–3 • 36 Phần I + 8 Phần II + 10 Phần III + 5 Phần IV Tự luận</p>
     </div>
   </header>
 
   <main class="container">
-    <!-- BỘ CHUYỂN ĐỀ MINH HỌA 1 / 2 / 3 -->
     <div class="exam-switcher">
       <div class="exam-tabs" id="examTabs">
         <button type="button" class="exam-tab active" data-exam="exam1">Đề ôn tập Hóa 11</button>
@@ -603,9 +766,9 @@
           <option value="1">Phần I: Trắc nghiệm nhiều lựa chọn (36 câu)</option>
           <option value="2">Phần II: Trắc nghiệm Đúng / Sai (8 câu - 32 ý)</option>
           <option value="3">Phần III: Câu hỏi Trả lời ngắn (10 câu)</option>
-          <option value="mock">🎯 Thi thử ngẫu nhiên (3đ TN + 2đ Đ/S + 2đ TLN + 3đ TL)</option>
+          <option value="mock">🎯 Thi thử ngẫu nhiên (12 TN: 3đ + 2 Đ/S: 2đ + 4 TLN: 2đ + 3 TL: 3đ)</option>
         </select>
-        <label class="checkbox-label">
+        <label class="checkbox-label" id="shuffleQuestionsWrap">
           <input type="checkbox" id="shuffleQuestions" /> Đảo câu hỏi
         </label>
         <label class="checkbox-label">
@@ -613,25 +776,20 @@
         </label>
       </div>
       <div class="toolbar-group">
-        <button class="btn btn-success" id="btnQuickMock" type="button">🎯 Thi thử</button>
+        <button class="btn btn-success" id="btnQuickMock" type="button">🎯 Thi thử (12-2-4-3)</button>
         <button class="btn btn-primary" id="btnApplyRestart" type="button">↻ Tạo đề mới / Làm lại</button>
       </div>
     </div>
 
-    <!-- KHUNG BỎ TRỐNG CHO ĐỀ MINH HỌA 2 / 3 -->
     <section class="empty-exam-box hidden" id="emptyExamBox">
       <h2 id="emptyExamTitle">Đề minh họa 2 — Khung bỏ trống</h2>
       <p>Mục này đã được tạo sẵn khung chờ. Khi có đề mới, bạn chỉ cần dán dữ liệu vào đúng slot tương ứng trong <code>window.EXAM_REGISTRY</code>.</p>
-      <div class="code-hint" id="emptyCodeHint">window.EXAM_REGISTRY.exam2 = {
-  label: "Đề minh họa 2",
-  p1: [ /* Phần I: [mã, câu hỏi, đáp ánIdx, [A,B,C,D], giải thích] */ ],
-  p2: [ /* Phần II: [mã, câu hỏi, [[ý, đúngSai, giải thích], ...]] */ ],
-  p3: [ /* Phần III: [mã, câu hỏi, gợi ý, đáp án, giải thích] */ ],
-  essay: [ /* Phần IV: { title, bodyHtml, guide: ["..."] } */ ]
-};</div>
+      <div class="code-hint" id="emptyCodeHint"></div>
     </section>
 
     <div id="quizSection">
+      <div class="mode-banner" id="modeBanner"></div>
+
       <div id="resultCard" class="result-card">
         <div class="result-top">
           <div>
@@ -641,7 +799,7 @@
           <div class="stats-row">
             <span class="stat-pill stat-correct" id="statCorrect">Đúng hoàn toàn: 0</span>
             <span class="stat-pill stat-wrong" id="statWrong">Có lỗi sai: 0</span>
-            <span class="stat-pill stat-skip" id="statSkip">Chưa làm: 0</span>
+            <span class="stat-pill stat-skip" id="statSkip">Bỏ trống: 0</span>
           </div>
         </div>
         <div class="part-breakdown" id="partBreakdown"></div>
@@ -658,13 +816,13 @@
 
       <div class="quiz-layout">
         <div id="questionsContainer" class="questions-list"></div>
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebarBox">
           <div class="sidebar-header">
             <strong>Danh sách câu hỏi</strong>
             <span class="timer-badge" id="timerDisplay">00:00</span>
           </div>
           <div class="progress-info">
-            <span id="answeredCountText">Đã làm: 0 / 18</span>
+            <span id="answeredCountText">Đã làm: 0 / 54</span>
             <span id="percentText">0%</span>
           </div>
           <div class="progress-bar-bg">
@@ -675,19 +833,19 @@
           <div class="sidebar-actions">
             <button class="btn btn-success" id="btnSubmit" type="button">✔ Nộp bài &amp; Chấm điểm</button>
             <button class="btn btn-outline" id="btnScrollUnanswered" type="button">↓ Đến câu chưa làm</button>
+            <a class="btn btn-outline" href="#phan-iv-tu-luan">📝 Xuống Phần IV Tự luận</a>
             <button class="btn btn-danger-outline" id="btnRestartSide" type="button">↻ Làm lại bài</button>
           </div>
         </aside>
       </div>
 
-      <!-- PHẦN IV: TỰ LUẬN -->
       <section class="essay-card" id="phan-iv-tu-luan">
-        <div class="section-divider" style="margin-bottom:14px;" id="essayDivider">
-          ĐỀ MINH HỌA 1 — PHẦN IV: TỰ LUẬN (3,0 ĐIỂM)
+        <div class="section-divider" style="margin-bottom:14px;">
+          <span id="essayDividerText">ĐỀ ÔN TẬP HÓA 11 — PHẦN IV: TỰ LUẬN (5 CÂU)</span>
+          <button type="button" class="btn btn-outline" id="btnToggleAllEssayGuides" style="padding:5px 11px;font-size:0.8rem;">📖 Mở tất cả hướng dẫn</button>
         </div>
         <div id="essayListContainer"></div>
 
-        <!-- MỤC CON Ô RIÊNG: CHẤM BÀI TỰ LUẬN BẰNG ẢNH -->
         <div class="sub-grader-box" id="chua-bai-hoi-dap">
           <div class="essay-head">
             <strong style="color:#1e3a8a;" id="graderTitle">🧩 Mục con: Hỏi đáp &amp; Chữa bài theo đề (Đề ôn tập Hóa 11)</strong>
@@ -706,10 +864,10 @@
             <span class="status-text" id="imgCount">0 / 6 ảnh</span>
           </div>
           <div class="gallery-grid" id="galleryGrid"></div>
-          <textarea id="extraNote" class="textarea" style="margin-top:10px;" placeholder="Nhập yêu cầu chữa bài hoặc ghi chú (ví dụ: hướng dẫn làm câu 3 tự luận và câu 4 trả lời ngắn)..."></textarea>
+          <textarea id="extraNote" class="textarea" style="margin-top:10px;" placeholder="Nhập yêu cầu chữa bài hoặc ghi chú (ví dụ: hướng dẫn làm câu 2 tự luận và câu 4 trả lời ngắn)..."></textarea>
           <div class="row" style="margin-top:8px;gap:6px;" id="quickPromptChips">
-            <button type="button" class="btn btn-outline quick-chip" data-prompt="Hướng dẫn từng bước làm câu 3 tự luận và câu 4 trả lời ngắn (III.4), chưa cần chốt đáp số cuối.">Gợi ý Câu 3 TL &amp; III.4</button>
-            <button type="button" class="btn btn-outline quick-chip" data-prompt="Chữa chi tiết Phần IV Tự luận (Câu 1, 2, 3) và chỉ ra lỗi hay gặp.">Chữa toàn bộ Tự luận</button>
+            <button type="button" class="btn btn-outline quick-chip" data-prompt="Hướng dẫn từng bước làm Câu 2 và Câu 3 Phần IV Tự luận đang hiển thị (chưa cần chốt đáp số cuối).">Gợi ý Câu 2 &amp; 3 TL</button>
+            <button type="button" class="btn btn-outline quick-chip" data-prompt="Chữa chi tiết các câu Phần IV Tự luận đang hiển thị và chỉ ra lỗi hay gặp.">Chữa Phần IV Tự luận</button>
             <button type="button" class="btn btn-outline quick-chip" data-prompt="Giải thích các câu trắc nghiệm dễ nhầm ở Phần I và Phần II.">Mẹo Phần I &amp; II</button>
           </div>
           <div class="row" style="margin-top:10px;">
@@ -721,811 +879,645 @@
           <div class="result-box" id="resultBox"></div>
         </div>
       </section>
+
+      <div class="mobile-dock" id="mobileDock">
+        <span class="mobile-dock-info" id="mobileDockStatus">00:00 • 0/54</span>
+        <div class="mobile-dock-btns">
+          <button type="button" class="btn btn-outline" id="btnMobileDockNav">Bảng câu</button>
+          <button type="button" class="btn btn-success" id="btnMobileDockAction">✔ Nộp bài</button>
+        </div>
+      </div>
     </div>
   </main>
 
   <script>
     (function () {
       window.EXAM_REGISTRY = {
-      "exam1": {
-            "label": "Đề ôn tập Hóa 11",
-            "subtitle": "Trường THPT Lào Cai • Chương 1–3 • 36 câu Phần I + 8 câu Phần II (Đ/S) + 10 câu Phần III (TLN) + 5 câu Phần IV Tự luận",
-            "p1": [
-                  [
-                        "I.1",
-                        "Đặc điểm nào sau đây là của phản ứng thuận nghịch?",
-                        1,
-                        [
-                              "Phản ứng chỉ xảy ra theo một chiều từ chất tham gia tạo thành sản phẩm.",
-                              "Trong cùng điều kiện, phản ứng xảy ra đồng thời theo hai chiều ngược nhau.",
-                              "Tại thời điểm cân bằng, phản ứng dừng lại hoàn toàn.",
-                              "Hiệu suất của phản ứng thuận nghịch luôn đạt 100%."
-                        ],
-                        "Phản ứng thuận nghịch xảy ra đồng thời theo hai chiều thuận và nghịch trong cùng điều kiện."
-                  ],
-                  [
-                        "I.2",
-                        "Biểu thức tính hằng số cân bằng KC của phản ứng: 2SO₂(g) + O₂(g) ⇌ 2SO₃(g) là",
-                        2,
-                        [
-                              "KC = [SO₃] / ([SO₂].[O₂]).",
-                              "KC = ([SO₂]².[O₂]) / [SO₃]².",
-                              "KC = [SO₃]² / ([SO₂]².[O₂]).",
-                              "KC = 2[SO₃] / (2[SO₂].[O₂])."
-                        ],
-                        "Tích nồng độ sản phẩm (mũ hệ số) chia tích nồng độ chất tham gia (mũ hệ số): KC = [SO₃]² / ([SO₂]².[O₂])."
-                  ],
-                  [
-                        "I.3",
-                        "Cho cân bằng hóa học: N₂(g) + 3H₂(g) ⇌ 2NH₃(g) có ΔrH°298 = -91,8 kJ. Cân bằng chuyển dịch theo chiều thuận khi",
-                        2,
-                        [
-                              "tăng nhiệt độ của hệ phản ứng.",
-                              "giảm áp suất chung của hệ.",
-                              "tăng nồng độ khí N₂ và H₂.",
-                              "thêm chất xúc tác bột sắt (Fe)."
-                        ],
-                        "Theo nguyên lí Le Chatelier, tăng nồng độ chất tham gia (N₂, H₂) làm cân bằng chuyển dịch theo chiều thuận."
-                  ],
-                  [
-                        "I.4",
-                        "Chất nào sau đây thuộc loại chất điện li mạnh?",
-                        2,
-                        [
-                              "CH₃COOH.",
-                              "H₂O.",
-                              "NaCl.",
-                              "HF."
-                        ],
-                        "NaCl là muối tan nên điện li hoàn toàn trong nước thành Na⁺ và Cl⁻."
-                  ],
-                  [
-                        "I.5",
-                        "Theo thuyết Brønsted – Lowry, ion hoặc phân tử nào sau đây đóng vai trò là base khi tan trong nước?",
-                        1,
-                        [
-                              "NH₄⁺.",
-                              "CO₃²⁻.",
-                              "HCl.",
-                              "HSO₄⁻."
-                        ],
-                        "CO₃²⁻ nhận proton (H⁺) từ nước tạo HCO₃⁻ và OH⁻ nên là base theo Brønsted – Lowry."
-                  ],
-                  [
-                        "I.6",
-                        "Một dung dịch có nồng độ ion [H⁺] = 10⁻³ M. Giá trị pH của dung dịch này ở 25°C là",
-                        0,
-                        [
-                              "3.",
-                              "11.",
-                              "4.",
-                              "10."
-                        ],
-                        "pH = -log[H⁺] = -log(10⁻³) = 3."
-                  ],
-                  [
-                        "I.7",
-                        "Dung dịch nào sau đây làm quỳ tím chuyển sang màu xanh?",
-                        2,
-                        [
-                              "H₂SO₄.",
-                              "NaNO₃.",
-                              "KOH.",
-                              "NH₄Cl."
-                        ],
-                        "KOH là base mạnh nên môi trường kiềm, làm quỳ tím hóa xanh."
-                  ],
-                  [
-                        "I.8",
-                        "Trong phép chuẩn độ dung dịch NaOH chưa biết nồng độ bằng dung dịch chuẩn HCl 0,1 M với chất chỉ thị phenolphthalein, tại điểm tương đương dung dịch trong bình tam giác chuyển từ",
-                        0,
-                        [
-                              "không màu sang màu hồng nhạt.",
-                              "màu hồng sang không màu.",
-                              "màu xanh sang màu đỏ.",
-                              "màu vàng sang màu da cam."
-                        ],
-                        "Theo đáp án bạn chốt: A (không màu sang màu hồng nhạt)."
-                  ],
-                  [
-                        "I.9",
-                        "Ở điều kiện thường, đơn chất nitrogen khá trơ về mặt hóa học do nguyên nhân chính nào sau đây?",
-                        2,
-                        [
-                              "Nguyên tử nitrogen có độ âm điện lớn.",
-                              "Phân tử N₂ không phân cực.",
-                              "Phân tử N₂ chứa liên kết ba bền vững có năng lượng liên kết lớn.",
-                              "Nitrogen là chất khí không màu, không mùi."
-                        ],
-                        "Liên kết ba N≡N có năng lượng liên kết rất lớn (~945 kJ/mol) nên rất khó bị phá vỡ ở nhiệt độ thường."
-                  ],
-                  [
-                        "I.10",
-                        "Trong phản ứng: N₂(g) + 3H₂(g) → 2NH₃(g) (t°, xt, p), nguyên tố nitrogen thể hiện",
-                        1,
-                        [
-                              "tính khử.",
-                              "tính oxi hóa.",
-                              "tính acid.",
-                              "tính base."
-                        ],
-                        "Số oxi hóa của N giảm từ 0 xuống -3 nên N₂ đóng vai trò chất oxi hóa."
-                  ],
-                  [
-                        "I.11",
-                        "Khí NH₃ tan rất nhiều trong nước chủ yếu là do",
-                        2,
-                        [
-                              "NH₃ có phân tử khối nhỏ hơn không khí.",
-                              "NH₃ phản ứng hoàn toàn với nước tạo kết tủa.",
-                              "phân tử NH₃ phân cực và tạo được liên kết hydrogen với phân tử nước.",
-                              "NH₃ là chất khí có mùi khai đặc trưng."
-                        ],
-                        "NH₃ là phân tử phân cực và tạo liên kết hydrogen bền với H₂O."
-                  ],
-                  [
-                        "I.12",
-                        "Để nhận biết ion ammonium (NH₄⁺) trong dung dịch phân đạm ammonium nitrate, người ta thường cho dung dịch muối này tác dụng với dung dịch kiềm (như NaOH) và đun nhẹ. Hiện tượng quan sát được là",
-                        1,
-                        [
-                              "xuất hiện kết tủa màu trắng.",
-                              "có khí không màu, mùi khai thoát ra làm xanh giấy quỳ tím ẩm.",
-                              "dung dịch chuyển sang màu vàng nâu.",
-                              "có khí màu nâu đỏ thoát ra."
-                        ],
-                        "NH₄⁺ + OH⁻ → NH₃↑ + H₂O; khí NH₃ có mùi khai và làm xanh quỳ tím ẩm."
-                  ],
-                  [
-                        "I.13",
-                        "Nguyên nhân chính gây ra hiện tượng phú dưỡng ở các ao, hồ nước tù đọng là do",
-                        0,
-                        [
-                              "sự tích tụ quá mức các nguyên tố dinh dưỡng như nitrogen và phosphorus.",
-                              "nước hồ bị nhiễm kim loại nặng từ các nhà máy luyện kim.",
-                              "lượng khí CO₂ hòa tan trong nước quá thấp.",
-                              "nhiệt độ nước hồ giảm mạnh vào mùa đông."
-                        ],
-                        "Dư thừa hợp chất N và P (từ phân bón, nước thải) làm tảo, rong rêu phát triển bùng nổ gây phú dưỡng."
-                  ],
-                  [
-                        "I.14",
-                        "Dung dịch HNO₃ đặc, nguội không phản ứng được với kim loại nào sau đây?",
-                        2,
-                        [
-                              "Cu.",
-                              "Ag.",
-                              "Fe.",
-                              "Zn."
-                        ],
-                        "Fe, Al, Cr bị thụ động hóa trong HNO₃ đặc, nguội."
-                  ],
-                  [
-                        "I.15",
-                        "Khí nào sau đây có màu nâu đỏ, độc và là một trong những tác nhân gây mưa acid?",
-                        2,
-                        [
-                              "N₂O.",
-                              "NO.",
-                              "NO₂.",
-                              "NH₃."
-                        ],
-                        "NO₂ là khí màu nâu đỏ, độc và góp phần tạo HNO₃ gây mưa acid."
-                  ],
-                  [
-                        "I.16",
-                        "Trong các số oxi hóa của lưu huỳnh (-2, 0, +4, +6), đơn chất lưu huỳnh (S) có thể thể hiện",
-                        2,
-                        [
-                              "chỉ tính khử.",
-                              "chỉ tính oxi hóa.",
-                              "cả tính oxi hóa và tính khử.",
-                              "không có tính oxi hóa, không có tính khử."
-                        ],
-                        "S có số oxi hóa 0 (trung gian giữa -2 và +4/+6) nên vừa có tính oxi hóa vừa có tính khử."
-                  ],
-                  [
-                        "I.17",
-                        "Khí SO₂ đóng vai trò là chất khử trong phản ứng hóa học nào sau đây?",
-                        2,
-                        [
-                              "SO₂ + 2NaOH → Na₂SO₃ + H₂O.",
-                              "SO₂ + 2H₂S → 3S + 2H₂O.",
-                              "SO₂ + Br₂ + 2H₂O → H₂SO₄ + 2HBr.",
-                              "SO₂ + CaO → CaSO₃."
-                        ],
-                        "Trong phản ứng với Br₂, số oxi hóa của S tăng từ +4 lên +6 nên SO₂ là chất khử."
-                  ],
-                  [
-                        "I.18",
-                        "Khi bị bỏng do tiếp xúc với dung dịch H₂SO₄ đặc, biện pháp sơ cứu đầu tiên và quan trọng nhất là",
-                        1,
-                        [
-                              "bôi ngay kem đánh răng lên vết bỏng.",
-                              "rửa ngay lập tức vết bỏng dưới vòi nước sạch chảy nhẹ trong ít nhất 15–20 phút.",
-                              "băng chặt vết bỏng bằng băng gạc khô.",
-                              "dùng dung dịch NaOH đặc để trung hòa acid trên da."
-                        ],
-                        "Rửa nhanh dưới vòi nước sạch chảy nhẹ 15–20 phút để loại bỏ và pha loãng acid ngay lập tức."
-                  ],
-                  [
-                        "I.19",
-                        "Thuốc thử thường dùng để nhận biết ion sulfate (SO₄²⁻) trong dung dịch là",
-                        1,
-                        [
-                              "dung dịch NaCl.",
-                              "dung dịch BaCl₂.",
-                              "dung dịch HCl.",
-                              "giấy quỳ tím."
-                        ],
-                        "Ion Ba²⁺ tác dụng với SO₄²⁻ tạo kết tủa trắng BaSO₄ không tan trong acid mạnh."
-                  ],
-                  [
-                        "I.20",
-                        "Kim loại nào sau đây tác dụng được với dung dịch H₂SO₄ đặc nóng nhưng không tác dụng với dung dịch H₂SO₄ loãng?",
-                        2,
-                        [
-                              "Mg.",
-                              "Zn.",
-                              "Cu.",
-                              "Fe."
-                        ],
-                        "Cu đứng sau H nên không phản ứng với H₂SO₄ loãng, nhưng phản ứng được với H₂SO₄ đặc, nóng."
-                  ],
-                  [
-                        "I.21",
-                        "Chất nào sau đây là hợp chất hữu cơ?",
-                        2,
-                        [
-                              "NaHCO₃.",
-                              "CO₂.",
-                              "CH₃Cl.",
-                              "Al₄C₃."
-                        ],
-                        "CH₃Cl là dẫn xuất halogen của hydrocarbon (hợp chất hữu cơ); CO₂, NaHCO₃, Al₄C₃ là hợp chất vô cơ."
-                  ],
-                  [
-                        "I.22",
-                        "Nhóm chức đặc trưng của hợp chất alcohol là",
-                        2,
-                        [
-                              "-CHO.",
-                              "-COOH.",
-                              "-OH (liên kết với nguyên tử carbon no).",
-                              "-COO-."
-                        ],
-                        "Alcohol có nhóm chức -OH liên kết trực tiếp với nguyên tử carbon no."
-                  ],
-                  [
-                        "I.23",
-                        "Quan sát phổ hồng ngoại (IR) của một hợp chất hữu cơ X thấy có một tín hiệu hấp thụ mạnh, tù ở vùng 3350 cm⁻¹ và không có tín hiệu ở vùng 1750 – 1650 cm⁻¹. Chất X có thể chứa nhóm chức nào sau đây?",
-                        2,
-                        [
-                              "Aldehyde (-CHO).",
-                              "Ketone (-CO-).",
-                              "Alcohol (-OH).",
-                              "Ester (-COO-)."
-                        ],
-                        "Tín hiệu tù rộng ở ~3350 cm⁻¹ đặc trưng cho liên kết O-H (alcohol) và không có C=O (1750–1650 cm⁻¹)."
-                  ],
-                  [
-                        "I.24",
-                        "Để tách lấy tinh dầu sả từ hỗn hợp cây sả và nước bằng phương pháp chưng cất lôi cuốn hơi nước, người ta dựa trên sự khác nhau về tính chất vật lí nào của các chất?",
-                        2,
-                        [
-                              "Khối lượng riêng.",
-                              "Độ tan trong nước.",
-                              "Nhiệt độ sôi.",
-                              "Màu sắc."
-                        ],
-                        "Chưng cất dựa trên sự khác nhau về nhiệt độ sôi (và tính bay hơi cùng hơi nước)."
-                  ],
-                  [
-                        "I.25",
-                        "Ngâm củ nghệ với ethanol nóng, sau đó lọc bỏ bã, cô cạn dung dịch để thu lấy curcumin. Quá trình ngâm nghệ với ethanol thuộc phương pháp tách biệt và tinh chế nào?",
-                        1,
-                        [
-                              "Chưng cất.",
-                              "Chiết lỏng – rắn.",
-                              "Kết tinh.",
-                              "Sắc kí cột."
-                        ],
-                        "Dùng dung môi lỏng (ethanol) để hòa tan chất hữu cơ (curcumin) ra khỏi nguyên liệu rắn (củ nghệ) là chiết lỏng – rắn."
-                  ],
-                  [
-                        "I.26",
-                        "Công thức phân tử nào sau đây có công thức đơn giản nhất là CH₂O?",
-                        1,
-                        [
-                              "C₂H₄O.",
-                              "C₃H₆O₃.",
-                              "C₂H₆O₂.",
-                              "C₄H₈O₂."
-                        ],
-                        "C₃H₆O₃ có tỉ lệ C:H:O = 3:6:3 = 1:2:1 → công thức đơn giản nhất là CH₂O."
-                  ],
-                  [
-                        "I.27",
-                        "Trên phổ khối lượng (MS) của hợp chất hữu cơ Y có công thức đơn giản nhất là CH₂, người ta xác định được peak ion phân tử [M⁺] có giá trị m/z = 56. Công thức phân tử của Y là",
-                        2,
-                        [
-                              "C₂H₄.",
-                              "C₃H₆.",
-                              "C₄H₈.",
-                              "C₅H₁₀."
-                        ],
-                        "(CH₂)n = 14n = 56 → n = 4 → C₄H₈."
-                  ],
-                  [
-                        "I.28",
-                        "Cặp chất nào sau đây thuộc cùng một dãy đồng đẳng?",
-                        1,
-                        [
-                              "CH₄ và C₂H₄.",
-                              "CH₃OH và C₂H₅OH.",
-                              "CH₃COOH và HCOOCH₃.",
-                              "C₂H₅OH và CH₃-O-CH₃."
-                        ],
-                        "CH₃OH và C₂H₅OH có cấu tạo hóa học tương tự nhau và hơn kém nhau 1 nhóm -CH₂-."
-                  ],
-                  [
-                        "I.29",
-                        "Hai hợp chất CH₃-CH₂-OH và CH₃-O-CH₃ có cùng công thức phân tử C₂H₆O nhưng có tính chất hóa học khác nhau. Chúng được gọi là các",
-                        2,
-                        [
-                              "chất đồng đẳng của nhau.",
-                              "chất đồng vị của nhau.",
-                              "chất đồng phân của nhau.",
-                              "dạng thù hình của nhau."
-                        ],
-                        "Cùng công thức phân tử nhưng khác công thức cấu tạo gọi là đồng phân."
-                  ],
-                  [
-                        "I.30",
-                        "Công thức cấu tạo thu gọn của hợp chất CH₃-CH(CH₃)-CH₂-CH₃ ứng với công thức phân tử nào sau đây?",
-                        2,
-                        [
-                              "C₄H₁₀.",
-                              "C₅H₁₀.",
-                              "C₅H₁₂.",
-                              "C₆H₁₄."
-                        ],
-                        "Đếm tổng số nguyên tử: 5 C và 12 H → C₅H₁₂."
-                  ],
-                  [
-                        "I.31",
-                        "Trộn 100 mL dung dịch HCl 0,1 M với 100 mL dung dịch NaOH 0,1 M. Giá trị pH của dung dịch thu được sau phản ứng là",
-                        1,
-                        [
-                              "1.",
-                              "7.",
-                              "13.",
-                              "2."
-                        ],
-                        "nH⁺ = nOH⁻ = 0,01 mol → phản ứng trung hòa vừa đủ tạo NaCl, môi trường trung tính → pH = 7."
-                  ],
-                  [
-                        "I.32",
-                        "Cho cân bằng: 2NO₂(g, nâu đỏ) ⇌ N₂O₄(g, không màu) có ΔrH°298 < 0. Khi ngâm bình chứa hỗn hợp khí này vào cốc nước đá, hiện tượng quan sát được là",
-                        0,
-                        [
-                              "màu nâu đỏ của hỗn hợp khí nhạt dần.",
-                              "màu nâu đỏ của hỗn hợp khí đậm lên.",
-                              "không có sự thay đổi màu sắc.",
-                              "xuất hiện kết tủa màu trắng."
-                        ],
-                        "Phản ứng thuận tỏa nhiệt (ΔH < 0). Giảm nhiệt độ (ngâm nước đá) làm cân bằng chuyển dịch theo chiều thuận tạo N₂O₄ không màu → màu nâu đỏ nhạt dần."
-                  ],
-                  [
-                        "I.33",
-                        "Hòa tan hoàn toàn 6,4 gam đồng (Cu) bằng dung dịch HNO₃ đặc, dư, đun nóng, thu được V lít khí NO₂ (sản phẩm khử duy nhất, ở đkc). Giá trị của V là",
-                        1,
-                        [
-                              "2,479.",
-                              "4,958.",
-                              "1,2395.",
-                              "7,437."
-                        ],
-                        "nCu = 6,4/64 = 0,1 mol. Bảo toàn e: nNO₂ = 2.nCu = 0,2 mol → V = 0,2 × 24,79 = 4,958 L."
-                  ],
-                  [
-                        "I.34",
-                        "Hợp chất hữu cơ X có phần trăm khối lượng các nguyên tố như sau: 40% C, 6,67% H và 53,33% O. Công thức đơn giản nhất của X là",
-                        0,
-                        [
-                              "CH₂O.",
-                              "CHO.",
-                              "C₂H₄O.",
-                              "CH₄O."
-                        ],
-                        "C:H:O = 40/12 : 6,67/1 : 53,33/16 = 3,33 : 6,67 : 3,33 = 1 : 2 : 1 → CH₂O."
-                  ],
-                  [
-                        "I.35",
-                        "Trong công nghiệp sản xuất sulfuric acid theo phương pháp tiếp xúc, giai đoạn oxi hóa SO₂ thành SO₃ sử dụng chất xúc tác là",
-                        1,
-                        [
-                              "bột sắt (Fe).",
-                              "vanadium(V) oxide (V₂O₅).",
-                              "platinum (Pt).",
-                              "manganese dioxide (MnO₂)."
-                        ],
-                        "Trong công nghiệp (phương pháp tiếp xúc), người ta dùng xúc tác V₂O₅ ở khoảng 450°C."
-                  ],
-                  [
-                        "I.36",
-                        "Thí nghiệm nào sau đây chứng tỏ tính háo nước của dung dịch H₂SO₄ đặc?",
-                        1,
-                        [
-                              "Nhỏ H₂SO₄ đặc vào dung dịch BaCl₂ thấy xuất hiện kết tủa trắng.",
-                              "Nhỏ H₂SO₄ đặc vào đường saccharose (C₁₂H₂₂O₁₁) thấy đường hóa đen và sủi bọt khí đẩy khối than dâng lên.",
-                              "Cho lá đồng vào ống nghiệm chứa H₂SO₄ đặc và đun nóng thấy có khí mùi hắc thoát ra.",
-                              "Nhúng giấy quỳ tím vào dung dịch H₂SO₄ thấy quỳ tím hóa đỏ."
-                        ],
-                        "H₂SO₄ đặc chiếm nước của đường saccharose tạo carbon (khối than đen), một phần C bị oxi hóa tạo CO₂, SO₂ đẩy bọt than dâng lên."
-                  ]
+        exam1: {
+          label: "Đề ôn tập Hóa 11",
+          subtitle: "Trường THPT Lào Cai • Chương 1–3 • 36 câu Phần I + 8 câu Phần II (Đ/S) + 10 câu Phần III (TLN) + 5 câu Phần IV Tự luận",
+          p1: [
+            [
+              "I.1",
+              "Đặc điểm nào sau đây là của phản ứng thuận nghịch?",
+              1,
+              [
+                "Phản ứng chỉ xảy ra theo một chiều từ chất tham gia tạo thành sản phẩm.",
+                "Trong cùng điều kiện, phản ứng xảy ra đồng thời theo hai chiều ngược nhau.",
+                "Tại thời điểm cân bằng, phản ứng dừng lại hoàn toàn.",
+                "Hiệu suất của phản ứng thuận nghịch luôn đạt 100%."
+              ],
+              "Phản ứng thuận nghịch xảy ra đồng thời theo hai chiều thuận và nghịch trong cùng điều kiện."
             ],
-            "p2": [
-                  [
-                        "II.1",
-                        "Cho cân bằng hóa học trong bình kín: CO(g) + H₂O(g) ⇌ CO₂(g) + H₂(g)   ΔrH°298 = -41 kJ",
-                        [
-                              [
-                                    "Phản ứng thuận là phản ứng tỏa nhiệt.",
-                                    true,
-                                    "Vì ΔrH°298 = -41 kJ < 0."
-                              ],
-                              [
-                                    "Khi tăng nhiệt độ của hệ, cân bằng chuyển dịch theo chiều thuận.",
-                                    false,
-                                    "Tăng nhiệt độ làm cân bằng chuyển dịch theo chiều thu nhiệt (chiều nghịch)."
-                              ],
-                              [
-                                    "Khi tăng áp suất chung của hệ bằng cách nén pit-tông, cân bằng không bị chuyển dịch.",
-                                    true,
-                                    "Số mol khí 2 vế bằng nhau (2 = 2) nên thay đổi áp suất không làm chuyển dịch cân bằng."
-                              ],
-                              [
-                                    "Nếu thêm vào hệ một lượng khí CO₂, cân bằng sẽ chuyển dịch theo chiều nghịch.",
-                                    true,
-                                    "Thêm sản phẩm (CO₂) làm cân bằng chuyển dịch theo chiều nghịch để giảm nồng độ CO₂."
-                              ]
-                        ]
-                  ],
-                  [
-                        "II.2",
-                        "Xét các dung dịch nước có cùng nồng độ 0,1 M của các chất sau ở 25°C: HCl, CH₃COOH, NaOH, NaCl.",
-                        [
-                              [
-                                    "Dung dịch HCl có giá trị pH = 1.",
-                                    true,
-                                    "HCl là acid mạnh: [H⁺] = 0,1 M → pH = 1."
-                              ],
-                              [
-                                    "Giá trị pH của dung dịch CH₃COOH nhỏ hơn giá trị pH của dung dịch HCl.",
-                                    false,
-                                    "CH₃COOH là acid yếu nên [H⁺] < 0,1 M → pH > 1 (lớn hơn HCl)."
-                              ],
-                              [
-                                    "Dung dịch NaOH có nồng độ ion [OH⁻] = 0,1 M và giá trị pH = 13.",
-                                    true,
-                                    "NaOH là base mạnh: [OH⁻] = 0,1 M → pOH = 1 → pH = 13."
-                              ],
-                              [
-                                    "Dung dịch NaCl có môi trường trung tính nên không dẫn được điện.",
-                                    false,
-                                    "NaCl là chất điện li mạnh, phân li thành Na⁺ và Cl⁻ nên dẫn điện tốt."
-                              ]
-                        ]
-                  ],
-                  [
-                        "II.3",
-                        "Trong quy trình sản xuất ammonia (NH₃) trong công nghiệp (quy trình Haber – Bosch), phản ứng diễn ra như sau: N₂(g) + 3H₂(g) ⇌ 2NH₃(g)   ΔrH°298 = -91,8 kJ",
-                        [
-                              [
-                                    "Ở điều kiện phản ứng (khoảng 400 – 450°C, 200 bar, xúc tác Fe), nguyên tố nitrogen thể hiện tính oxi hóa.",
-                                    true,
-                                    "Số oxi hóa N giảm từ 0 xuống -3."
-                              ],
-                              [
-                                    "Việc sử dụng chất xúc tác bột sắt giúp tăng hiệu suất chuyển hóa N₂ và H₂ thành NH₃ tại trạng thái cân bằng.",
-                                    false,
-                                    "Chất xúc tác chỉ làm tăng tốc độ phản ứng, không làm chuyển dịch cân bằng hay tăng hiệu suất."
-                              ],
-                              [
-                                    "Do phản ứng thuận tỏa nhiệt nên để cân bằng chuyển dịch theo chiều thuận, người ta hạ nhiệt độ phản ứng xuống thật thấp (khoảng 25°C).",
-                                    false,
-                                    "Hạ nhiệt độ quá thấp làm tốc độ phản ứng quá chậm, không đạt hiệu quả kinh tế."
-                              ],
-                              [
-                                    "Để tách NH₃ ra khỏi hỗn hợp khí sau phản ứng, người ta làm lạnh hỗn hợp để hóa lỏng NH₃ (do NH₃ có nhiệt độ sôi cao hơn N₂ và H₂).",
-                                    true,
-                                    "NH₃ dễ hóa lỏng nhất nên tách ra bằng cách làm lạnh, phần khí N₂ và H₂ dư được tuần hoàn."
-                              ]
-                        ]
-                  ],
-                  [
-                        "II.4",
-                        "Mưa acid là hiện tượng nước mưa có giá trị pH < 5,6, gây ra nhiều tác hại đối với môi trường, công trình xây dựng và sức khỏe con người.",
-                        [
-                              [
-                                    "Hai khí thải chủ yếu gây ra hiện tượng mưa acid là SO₂ và NOx (NO, NO₂).",
-                                    true,
-                                    "SO₂ và NOx bị oxi hóa và hòa tan trong nước mưa tạo H₂SO₄ và HNO₃."
-                              ],
-                              [
-                                    "Nguồn phát thải chính của các khí gây mưa acid đến từ hoạt động đốt cháy nhiên liệu hóa thạch trong công nghiệp, nhiệt điện và giao thông vận tải.",
-                                    true,
-                                    "Đúng theo nguồn phát thải công nghiệp và giao thông."
-                              ],
-                              [
-                                    "Nước mưa acid ăn mòn các công trình kiến trúc bằng đá vôi (thành phần chính là CaCO₃) do phản ứng giữa acid với muối carbonate.",
-                                    true,
-                                    "CaCO₃ + 2H⁺ → Ca²⁺ + CO₂↑ + H₂O."
-                              ],
-                              [
-                                    "Để giảm thiểu mưa acid, các nhà máy cần tăng cường sử dụng than đá có hàm lượng lưu huỳnh cao để tiết kiệm chi phí.",
-                                    false,
-                                    "Cần giảm sử dụng nhiên liệu giàu lưu huỳnh và xử lí khí thải trước khi thải ra môi trường."
-                              ]
-                        ]
-                  ],
-                  [
-                        "II.5",
-                        "Thực hiện thí nghiệm pha loãng dung dịch H₂SO₄ đặc và khảo sát tính chất của nó trong phòng thí nghiệm.",
-                        [
-                              [
-                                    "Khi pha loãng H₂SO₄ đặc, người ta rót từ từ nước cất vào cốc đựng H₂SO₄ đặc và khuấy đều.",
-                                    false,
-                                    "Sai quy tắc an toàn! Phải rót từ từ H₂SO₄ đặc vào nước cất."
-                              ],
-                              [
-                                    "Dung dịch H₂SO₄ đặc hấp thụ mạnh hơi nước nên có thể dùng để làm khô khí NH₃ ẩm.",
-                                    false,
-                                    "H₂SO₄ đặc phản ứng với NH₃ (2NH₃ + H₂SO₄ → (NH₄)₂SO₄) nên không dùng để làm khô NH₃."
-                              ],
-                              [
-                                    "Cho một mẩu đồng (Cu) vào ống nghiệm chứa dung dịch H₂SO₄ đặc và đun nóng nhẹ thấy xuất hiện dung dịch màu xanh lam và khí SO₂ mùi hắc.",
-                                    true,
-                                    "Cu + 2H₂SO₄(đặc) → CuSO₄ (xanh lam) + SO₂↑ (mùi hắc) + 2H₂O."
-                              ],
-                              [
-                                    "Để phân biệt hai dung dịch không màu HCl và H₂SO₄ loãng, có thể dùng dung dịch Ba(NO₃)₂.",
-                                    true,
-                                    "Ba(NO₃)₂ tạo kết tủa trắng BaSO₄ với H₂SO₄, không tạo kết tủa với HCl."
-                              ]
-                        ]
-                  ],
-                  [
-                        "II.6",
-                        "Chất hữu cơ X được dùng làm dung môi phổ biến trong phòng thí nghiệm và trong đời sống (cồn y tế). Bằng phương pháp phân tích nguyên tố, người ta xác định được X chứa 52,17% C, 13,04% H và 34,79% O về khối lượng.",
-                        [
-                              [
-                                    "Công thức đơn giản nhất của X là C₂H₆O.",
-                                    true,
-                                    "C:H:O = 52,17/12 : 13,04/1 : 34,79/16 = 4,35 : 13,04 : 2,17 = 2 : 6 : 1 → C₂H₆O."
-                              ],
-                              [
-                                    "Trên phổ khối lượng (MS) của X có peak ion phân tử [M⁺] ở m/z = 46, suy ra công thức phân tử của X cũng là C₂H₆O.",
-                                    true,
-                                    "M(C₂H₆O) = 2×12 + 6 + 16 = 46."
-                              ],
-                              [
-                                    "Trên phổ hồng ngoại (IR) của X xuất hiện tín hiệu hấp thụ tù, rộng ở khoảng 3350 cm⁻¹, chứng tỏ phân tử X có nhóm chức -OH.",
-                                    true,
-                                    "Tín hiệu O–H (alcohol) đặc trưng ở ~3350 cm⁻¹."
-                              ],
-                              [
-                                    "Chất X không có đồng phân cấu tạo nào khác.",
-                                    false,
-                                    "C₂H₆O có 2 đồng phân cấu tạo: CH₃CH₂OH (ethanol) và CH₃-O-CH₃ (dimethyl ether)."
-                              ]
-                        ]
-                  ],
-                  [
-                        "II.7",
-                        "Tinh dầu tràm có tác dụng kháng khuẩn, giữ ấm cơ thể. Để tách tinh dầu tràm từ lá tràm, người ta cho lá tràm và nước vào bình cầu, đun sôi hỗn hợp. Hơi nước cuốn theo tinh dầu đi qua ống sinh hàn, ngưng tụ thành hỗn hợp lỏng gồm hai lớp tách biệt: lớp tinh dầu nổi lên trên và lớp nước ở phía dưới.",
-                        [
-                              [
-                                    "Giai đoạn đun sôi hỗn hợp lá tràm với nước và ngưng tụ hơi thuộc phương pháp chưng cất lôi cuốn hơi nước.",
-                                    true,
-                                    "Đúng định nghĩa chưng cất lôi cuốn hơi nước."
-                              ],
-                              [
-                                    "Tinh dầu tràm không tan trong nước và có khối lượng riêng nhỏ hơn nước.",
-                                    true,
-                                    "Vì tách lớp riêng biệt và lớp tinh dầu nổi lên trên mặt nước."
-                              ],
-                              [
-                                    "Để tách riêng lớp tinh dầu tràm ra khỏi lớp nước sau khi ngưng tụ, người ta sử dụng phương pháp kết tinh bằng phễu chiết.",
-                                    false,
-                                    "Dùng phễu chiết là phương pháp chiết lỏng – lỏng, không phải kết tinh."
-                              ],
-                              [
-                                    "Việc sử dụng phễu chiết để tách hai chất lỏng không trộn lẫn dựa trên sự khác nhau về nhiệt độ sôi của chúng.",
-                                    false,
-                                    "Chiết lỏng – lỏng dựa trên sự không tan vào nhau và khác nhau về khối lượng riêng."
-                              ]
-                        ]
-                  ],
-                  [
-                        "II.8",
-                        "Cho 4 hợp chất hữu cơ sau: (1) CH₃-CH₂-CH₂-OH;  (2) CH₃-CH(OH)-CH₃;  (3) CH₃-O-CH₂-CH₃;  (4) CH₃-CH₂-OH.",
-                        [
-                              [
-                                    "Cả 4 chất trên đều có cùng công thức phân tử là C₃H₈O.",
-                                    false,
-                                    "Chất (4) là C₂H₆O, chỉ (1), (2), (3) là C₃H₈O."
-                              ],
-                              [
-                                    "Các chất (1), (2), (3) là các đồng phân cấu tạo của nhau.",
-                                    true,
-                                    "Cùng công thức phân tử C₃H₈O nhưng khác cấu tạo."
-                              ],
-                              [
-                                    "Chất (1) và chất (4) thuộc cùng một dãy đồng đẳng.",
-                                    true,
-                                    "Cả hai đều là alcohol no, đơn chức, mạch hở (hơn kém nhau 1 nhóm -CH₂-)."
-                              ],
-                              [
-                                    "Chất (2) và chất (3) thuộc cùng loại nhóm chức.",
-                                    false,
-                                    "(2) là alcohol (-OH), còn (3) là ether (-O-)."
-                              ]
-                        ]
-                  ]
+            [
+              "I.2",
+              "Biểu thức tính hằng số cân bằng KC của phản ứng: 2SO₂(g) + O₂(g) ⇌ 2SO₃(g) là",
+              2,
+              [
+                "KC = [SO₃] / ([SO₂].[O₂]).",
+                "KC = ([SO₂]².[O₂]) / [SO₃]².",
+                "KC = [SO₃]² / ([SO₂]².[O₂]).",
+                "KC = 2[SO₃] / (2[SO₂].[O₂])."
+              ],
+              "Tích nồng độ sản phẩm (mũ hệ số) chia tích nồng độ chất tham gia (mũ hệ số): KC = [SO₃]² / ([SO₂]².[O₂])."
             ],
-            "p3": [
-                  [
-                        "III.1",
-                        "Cho các chất sau: N₂, NH₃, NO, NO₂, HNO₃. Có bao nhiêu chất trong dãy trên mà nguyên tố nitrogen có số oxi hóa dương?",
-                        "Nhập số nguyên",
-                        "3",
-                        "NO (+2), NO₂ (+4), HNO₃ (+5) có số oxi hóa dương (3 chất). N₂ là 0, NH₃ là -3."
-                  ],
-                  [
-                        "III.2",
-                        "Bao nhiêu chất trong dãy sau có khả năng tác dụng với dung dịch H₂SO₄ loãng: Al, S, C, dd NaOH, dd BaCl₂, Cu, CaCO₃?",
-                        "Nhập số nguyên",
-                        "4",
-                        "4 chất tác dụng được: Al, dd NaOH, dd BaCl₂, CaCO₃."
-                  ],
-                  [
-                        "III.3",
-                        "Cho các chất: S, SO₂, H₂SO₄, N₂, NO, HNO₃, NH₃. Trong số chất đã cho, số chất vừa có tính oxi hóa, vừa có tính khử là bao nhiêu?",
-                        "Nhập số nguyên",
-                        "4",
-                        "4 chất có số oxi hóa trung gian: S (0), SO₂ (+4), N₂ (0), NO (+2)."
-                  ],
-                  [
-                        "III.4",
-                        "Hòa tan hoàn toàn 4,8 gam magnesium (Mg) trong dung dịch H₂SO₄ loãng, dư. Tính khối lượng muối MgSO₄ (theo gam) thu được sau phản ứng. (Cho Mg = 24, S = 32, O = 16).",
-                        "Nhập số gam",
-                        "24",
-                        "nMg = 4,8/24 = 0,2 mol → nMgSO₄ = 0,2 mol → mMgSO₄ = 0,2 × 120 = 24 g."
-                  ],
-                  [
-                        "III.5",
-                        "Cho dãy các chất sau: CH₄, CO₂, C₂H₅OH, Na₂CO₃, CH₃COOH, CaC₂, C₆H₆. Có bao nhiêu chất trong dãy thuộc loại hợp chất hữu cơ?",
-                        "Nhập số nguyên",
-                        "4",
-                        "4 hợp chất hữu cơ: CH₄, C₂H₅OH, CH₃COOH, C₆H₆. (CO₂, Na₂CO₃, CaC₂ là chất vô cơ)."
-                  ],
-                  [
-                        "III.6",
-                        "Cho các hợp chất hữu cơ (1)–(8) theo đề gốc. Có bao nhiêu chất là hydrocarbon? (Lưu ý: theo đáp án bạn cung cấp, các chất (1), (3), (5) là hydrocarbon; các chất còn lại là dẫn xuất của hydrocarbon).",
-                        "Nhập số lượng (hoặc 3,5)",
-                        "3",
-                        "Theo bạn cung cấp: có 3 hydrocarbon là (1), (3), (5) (và 5 dẫn xuất của hydrocarbon)."
-                  ],
-                  [
-                        "III.7",
-                        "Hợp chất hữu cơ X có công thức đơn giản nhất là CH₂O. Biết phân tử khối của X được xác định qua phổ khối lượng MS là 60. Tổng số nguyên tử có trong một phân tử X là bao nhiêu? (Cho C = 12, H = 1, O = 16).",
-                        "Nhập số nguyên",
-                        "8",
-                        "(CH₂O)n = 30n = 60 → n = 2 → C₂H₄O₂. Tổng số nguyên tử = 2 + 4 + 2 = 8."
-                  ],
-                  [
-                        "III.8",
-                        "Hợp chất hữu cơ X công thức phân tử là C₄H₁₀. X có bao nhiêu đồng phân cấu tạo?",
-                        "Nhập số nguyên",
-                        "2",
-                        "2 đồng phân: CH₃CH₂CH₂CH₃ (butane) và CH₃CH(CH₃)CH₃ (isobutane)."
-                  ],
-                  [
-                        "III.9",
-                        "Cho các cặp chất (a)–(e) theo đề gốc. Bao nhiêu cặp chất là đồng đẳng của nhau? (Theo đáp án bạn cung cấp: a, b, c).",
-                        "Nhập số nguyên",
-                        "3",
-                        "Theo bạn cung cấp: có 3 cặp chất đồng đẳng là (a), (b), (c)."
-                  ],
-                  [
-                        "III.10",
-                        "Cho các chất sau: CH₃CH₂CH₂CH₃ (1); CH₂=CH−CH₂−CH₃ (2); CH₃−CH=CH−CH₃ (3); CH₂=CH−CH=CH₂ (4); (CH₃)₂CH−CH₂CH₃ (5); CH₂=C(CH₃)−CH₃ (6); CH₂=C(CH₃)CH₂CH₃ (7). Có bao nhiêu chất là đồng phân của nhau?",
-                        "Nhập số nguyên",
-                        "3",
-                        "Nhóm có nhiều đồng phân nhất là C₄H₈ gồm 3 chất: (2), (3), (6)."
-                  ]
+            [
+              "I.3",
+              "Cho cân bằng hóa học: N₂(g) + 3H₂(g) ⇌ 2NH₃(g) có ΔrH°298 = -91,8 kJ. Cân bằng chuyển dịch theo chiều thuận khi",
+              2,
+              [
+                "tăng nhiệt độ của hệ phản ứng.",
+                "giảm áp suất chung của hệ.",
+                "tăng nồng độ khí N₂ và H₂.",
+                "thêm chất xúc tác bột sắt (Fe)."
+              ],
+              "Theo nguyên lí Le Chatelier, tăng nồng độ chất tham gia (N₂, H₂) làm cân bằng chuyển dịch theo chiều thuận."
             ],
-            "essay": [
-                  {
-                        "title": "Câu 1. Hoàn thành phương trình phản ứng giữa các cặp chất:",
-                        "bodyHtml": "<p>a. Na₂CO₃ + H₂SO₄ &nbsp;|&nbsp; b. Fe + H₂SO₄ đặc, nóng &nbsp;|&nbsp; c. FeO + H₂SO₄ loãng &nbsp;|&nbsp; d. H₂SO₄ + Ba(OH)₂</p><p style='margin-top:6px;'>e. SO₂ + O₂ &nbsp;|&nbsp; f. SO₂ + NO₂ &nbsp;|&nbsp; g. SO₂ + H₂S &nbsp;|&nbsp; h. C + H₂SO₄ đặc, nóng</p>",
-                        "guide": [
-                              "a. Na₂CO₃ + H₂SO₄ → Na₂SO₄ + CO₂↑ + H₂O",
-                              "b. 2Fe + 6H₂SO₄(đặc, nóng) → Fe₂(SO₄)₃ + 3SO₂↑ + 6H₂O",
-                              "c. FeO + H₂SO₄(loãng) → FeSO₄ + H₂O",
-                              "d. H₂SO₄ + Ba(OH)₂ → BaSO₄↓ + 2H₂O",
-                              "e. 2SO₂ + O₂ ⇌ 2SO₃ (t°, V₂O₅)",
-                              "f. SO₂ + NO₂ → SO₃ + NO",
-                              "g. SO₂ + 2H₂S → 3S↓ + 2H₂O",
-                              "h. C + 2H₂SO₄(đặc, nóng) → CO₂↑ + 2SO₂↑ + 2H₂O"
-                        ]
-                  },
-                  {
-                        "title": "Câu 2. Viết công thức cấu tạo đầy đủ và thu gọn của tất cả các đồng phân ứng với C₃H₈O. Chỉ rõ nhóm chức.",
-                        "bodyHtml": "<p>Xác định tất cả đồng phân alcohol và ether ứng với công thức phân tử C₃H₈O.</p>",
-                        "guide": [
-                              "Đồng phân 1 (Alcohol, nhóm chức -OH): CH₃–CH₂–CH₂–OH (propan-1-ol).",
-                              "Đồng phân 2 (Alcohol, nhóm chức -OH): CH₃–CH(OH)–CH₃ (propan-2-ol).",
-                              "Đồng phân 3 (Ether, nhóm chức -O-): CH₃–O–CH₂–CH₃ (methoxyethane / ethyl methyl ether)."
-                        ]
-                  },
-                  {
-                        "title": "Câu 3. Viết công thức cấu tạo thu gọn các đồng phân cấu tạo mạch hở của C₄H₈. Cho biết chất nào có đồng phân hình học (cis–trans).",
-                        "bodyHtml": "<p>Liệt kê các alkene mạch hở có công thức phân tử C₄H₈ và kiểm tra điều kiện đồng phân hình học.</p>",
-                        "guide": [
-                              "CH₂=CH–CH₂–CH₃ (but-1-ene) — không có đồng phân cis–trans.",
-                              "CH₃–CH=CH–CH₃ (but-2-ene) — CÓ đồng phân hình học (cis-but-2-ene và trans-but-2-ene).",
-                              "CH₂=C(CH₃)–CH₃ (methylpropene / isobutylene) — không có đồng phân cis–trans."
-                        ]
-                  },
-                  {
-                        "title": "Câu 4. Xác định công thức phân tử của Eugenol.",
-                        "bodyHtml": "<p>Eugenol chứa 73,17% C, 7,32% H và 19,51% O về khối lượng. Phổ MS cho M = 164. (C = 12, H = 1, O = 16).</p>",
-                        "guide": [
-                              "Tính tỉ lệ số mol nguyên tử: nC : nH : nO = 73,17/12 : 7,32/1 : 19,51/16 ≈ 6,0975 : 7,32 : 1,2194 = 5 : 6 : 1.",
-                              "Công thức đơn giản nhất: C₅H₆O (khối lượng đơn vị = 82).",
-                              "Vì M = 164 → n = 164 / 82 = 2 → Công thức phân tử của eugenol là C₁₀H₁₂O₂."
-                        ]
-                  },
-                  {
-                        "title": "Câu 5. Xác định công thức đơn giản nhất và công thức phân tử của Menthol.",
-                        "bodyHtml": "<p>Menthol chứa 76,92% C, 12,82% H và 10,26% O về khối lượng. Phổ MS có peak ion phân tử [M⁺] ở m/z = 156.</p>",
-                        "guide": [
-                              "Tính tỉ lệ số mol nguyên tử: nC : nH : nO = 76,92/12 : 12,82/1 : 10,26/16 ≈ 6,41 : 12,82 : 0,641 = 10 : 20 : 1.",
-                              "Công thức đơn giản nhất: C₁₀H₂₀O (khối lượng đơn vị = 156).",
-                              "Vì M = 156 → n = 156 / 156 = 1 → Công thức phân tử của menthol là C₁₀H₂₀O."
-                        ]
-                  }
+            [
+              "I.4",
+              "Chất nào sau đây thuộc loại chất điện li mạnh?",
+              2,
+              [
+                "CH₃COOH.",
+                "H₂O.",
+                "NaCl.",
+                "HF."
+              ],
+              "NaCl là muối tan nên điện li hoàn toàn trong nước thành Na⁺ và Cl⁻."
+            ],
+            [
+              "I.5",
+              "Theo thuyết Brønsted – Lowry, ion hoặc phân tử nào sau đây đóng vai trò là base khi tan trong nước?",
+              1,
+              [
+                "NH₄⁺.",
+                "CO₃²⁻.",
+                "HCl.",
+                "HSO₄⁻."
+              ],
+              "CO₃²⁻ nhận proton (H⁺) từ nước tạo HCO₃⁻ và OH⁻ nên là base theo Brønsted – Lowry."
+            ],
+            [
+              "I.6",
+              "Một dung dịch có nồng độ ion [H⁺] = 10⁻³ M. Giá trị pH của dung dịch này ở 25°C là",
+              0,
+              [
+                "3.",
+                "11.",
+                "4.",
+                "10."
+              ],
+              "pH = -log[H⁺] = -log(10⁻³) = 3."
+            ],
+            [
+              "I.7",
+              "Dung dịch nào sau đây làm quỳ tím chuyển sang màu xanh?",
+              2,
+              [
+                "H₂SO₄.",
+                "NaNO₃.",
+                "KOH.",
+                "NH₄Cl."
+              ],
+              "KOH là base mạnh nên môi trường kiềm, làm quỳ tím hóa xanh."
+            ],
+            [
+              "I.8",
+              "Trong phép chuẩn độ dung dịch NaOH chưa biết nồng độ bằng dung dịch chuẩn HCl 0,1 M với chất chỉ thị phenolphthalein, tại điểm tương đương dung dịch trong bình tam giác chuyển từ",
+              0,
+              [
+                "không màu sang màu hồng nhạt.",
+                "màu hồng sang không màu.",
+                "màu xanh sang màu đỏ.",
+                "màu vàng sang màu da cam."
+              ],
+              "Theo đáp án bạn chốt: A (không màu sang màu hồng nhạt)."
+            ],
+            [
+              "I.9",
+              "Ở điều kiện thường, đơn chất nitrogen khá trơ về mặt hóa học do nguyên nhân chính nào sau đây?",
+              2,
+              [
+                "Nguyên tử nitrogen có độ âm điện lớn.",
+                "Phân tử N₂ không phân cực.",
+                "Phân tử N₂ chứa liên kết ba bền vững có năng lượng liên kết lớn.",
+                "Nitrogen là chất khí không màu, không mùi."
+              ],
+              "Liên kết ba N≡N có năng lượng liên kết rất lớn (~945 kJ/mol) nên rất khó bị phá vỡ ở nhiệt độ thường."
+            ],
+            [
+              "I.10",
+              "Trong phản ứng: N₂(g) + 3H₂(g) → 2NH₃(g) (t°, xt, p), nguyên tố nitrogen thể hiện",
+              1,
+              [
+                "tính khử.",
+                "tính oxi hóa.",
+                "tính acid.",
+                "tính base."
+              ],
+              "Số oxi hóa của N giảm từ 0 xuống -3 nên N₂ đóng vai trò chất oxi hóa."
+            ],
+            [
+              "I.11",
+              "Khí NH₃ tan rất nhiều trong nước chủ yếu là do",
+              2,
+              [
+                "NH₃ có phân tử khối nhỏ hơn không khí.",
+                "NH₃ phản ứng hoàn toàn với nước tạo kết tủa.",
+                "phân tử NH₃ phân cực và tạo được liên kết hydrogen với phân tử nước.",
+                "NH₃ là chất khí có mùi khai đặc trưng."
+              ],
+              "NH₃ là phân tử phân cực và tạo liên kết hydrogen bền với H₂O."
+            ],
+            [
+              "I.12",
+              "Để nhận biết ion ammonium (NH₄⁺) trong dung dịch phân đạm ammonium nitrate, người ta thường cho dung dịch muối này tác dụng với dung dịch kiềm (như NaOH) và đun nhẹ. Hiện tượng quan sát được là",
+              1,
+              [
+                "xuất hiện kết tủa màu trắng.",
+                "có khí không màu, mùi khai thoát ra làm xanh giấy quỳ tím ẩm.",
+                "dung dịch chuyển sang màu vàng nâu.",
+                "có khí màu nâu đỏ thoát ra."
+              ],
+              "NH₄⁺ + OH⁻ → NH₃↑ + H₂O; khí NH₃ có mùi khai và làm xanh quỳ tím ẩm."
+            ],
+            [
+              "I.13",
+              "Nguyên nhân chính gây ra hiện tượng phú dưỡng ở các ao, hồ nước tù đọng là do",
+              0,
+              [
+                "sự tích tụ quá mức các nguyên tố dinh dưỡng như nitrogen và phosphorus.",
+                "nước hồ bị nhiễm kim loại nặng từ các nhà máy luyện kim.",
+                "lượng khí CO₂ hòa tan trong nước quá thấp.",
+                "nhiệt độ nước hồ giảm mạnh vào mùa đông."
+              ],
+              "Dư thừa hợp chất N và P (từ phân bón, nước thải) làm tảo, rong rêu phát triển bùng nổ gây phú dưỡng."
+            ],
+            [
+              "I.14",
+              "Dung dịch HNO₃ đặc, nguội không phản ứng được với kim loại nào sau đây?",
+              2,
+              [
+                "Cu.",
+                "Ag.",
+                "Fe.",
+                "Zn."
+              ],
+              "Fe, Al, Cr bị thụ động hóa trong HNO₃ đặc, nguội."
+            ],
+            [
+              "I.15",
+              "Khí nào sau đây có màu nâu đỏ, độc và là một trong những tác nhân gây mưa acid?",
+              2,
+              [
+                "N₂O.",
+                "NO.",
+                "NO₂.",
+                "NH₃."
+              ],
+              "NO₂ là khí màu nâu đỏ, độc và góp phần tạo HNO₃ gây mưa acid."
+            ],
+            [
+              "I.16",
+              "Trong các số oxi hóa của lưu huỳnh (-2, 0, +4, +6), đơn chất lưu huỳnh (S) có thể thể hiện",
+              2,
+              [
+                "chỉ tính khử.",
+                "chỉ tính oxi hóa.",
+                "cả tính oxi hóa và tính khử.",
+                "không có tính oxi hóa, không có tính khử."
+              ],
+              "S có số oxi hóa 0 (trung gian giữa -2 và +4/+6) nên vừa có tính oxi hóa vừa có tính khử."
+            ],
+            [
+              "I.17",
+              "Khí SO₂ đóng vai trò là chất khử trong phản ứng hóa học nào sau đây?",
+              2,
+              [
+                "SO₂ + 2NaOH → Na₂SO₃ + H₂O.",
+                "SO₂ + 2H₂S → 3S + 2H₂O.",
+                "SO₂ + Br₂ + 2H₂O → H₂SO₄ + 2HBr.",
+                "SO₂ + CaO → CaSO₃."
+              ],
+              "Trong phản ứng với Br₂, số oxi hóa của S tăng từ +4 lên +6 nên SO₂ là chất khử."
+            ],
+            [
+              "I.18",
+              "Khi bị bỏng do tiếp xúc với dung dịch H₂SO₄ đặc, biện pháp sơ cứu đầu tiên và quan trọng nhất là",
+              1,
+              [
+                "bôi ngay kem đánh răng lên vết bỏng.",
+                "rửa ngay lập tức vết bỏng dưới vòi nước sạch chảy nhẹ trong ít nhất 15–20 phút.",
+                "băng chặt vết bỏng bằng băng gạc khô.",
+                "dùng dung dịch NaOH đặc để trung hòa acid trên da."
+              ],
+              "Rửa nhanh dưới vòi nước sạch chảy nhẹ 15–20 phút để loại bỏ và pha loãng acid ngay lập tức."
+            ],
+            [
+              "I.19",
+              "Thuốc thử thường dùng để nhận biết ion sulfate (SO₄²⁻) trong dung dịch là",
+              1,
+              [
+                "dung dịch NaCl.",
+                "dung dịch BaCl₂.",
+                "dung dịch HCl.",
+                "giấy quỳ tím."
+              ],
+              "Ion Ba²⁺ tác dụng với SO₄²⁻ tạo kết tủa trắng BaSO₄ không tan trong acid mạnh."
+            ],
+            [
+              "I.20",
+              "Kim loại nào sau đây tác dụng được với dung dịch H₂SO₄ đặc nóng nhưng không tác dụng với dung dịch H₂SO₄ loãng?",
+              2,
+              [
+                "Mg.",
+                "Zn.",
+                "Cu.",
+                "Fe."
+              ],
+              "Cu đứng sau H nên không phản ứng với H₂SO₄ loãng, nhưng phản ứng được với H₂SO₄ đặc, nóng."
+            ],
+            [
+              "I.21",
+              "Chất nào sau đây là hợp chất hữu cơ?",
+              2,
+              [
+                "NaHCO₃.",
+                "CO₂.",
+                "CH₃Cl.",
+                "Al₄C₃."
+              ],
+              "CH₃Cl là dẫn xuất halogen của hydrocarbon (hợp chất hữu cơ); CO₂, NaHCO₃, Al₄C₃ là hợp chất vô cơ."
+            ],
+            [
+              "I.22",
+              "Nhóm chức đặc trưng của hợp chất alcohol là",
+              2,
+              [
+                "-CHO.",
+                "-COOH.",
+                "-OH (liên kết với nguyên tử carbon no).",
+                "-COO-."
+              ],
+              "Alcohol có nhóm chức -OH liên kết trực tiếp với nguyên tử carbon no."
+            ],
+            [
+              "I.23",
+              "Quan sát phổ hồng ngoại (IR) của một hợp chất hữu cơ X thấy có một tín hiệu hấp thụ mạnh, tù ở vùng 3350 cm⁻¹ và không có tín hiệu ở vùng 1750 – 1650 cm⁻¹. Chất X có thể chứa nhóm chức nào sau đây?",
+              2,
+              [
+                "Aldehyde (-CHO).",
+                "Ketone (-CO-).",
+                "Alcohol (-OH).",
+                "Ester (-COO-)."
+              ],
+              "Tín hiệu tù rộng ở ~3350 cm⁻¹ đặc trưng cho liên kết O-H (alcohol) và không có C=O (1750–1650 cm⁻¹)."
+            ],
+            [
+              "I.24",
+              "Để tách lấy tinh dầu sả từ hỗn hợp cây sả và nước bằng phương pháp chưng cất lôi cuốn hơi nước, người ta dựa trên sự khác nhau về tính chất vật lí nào của các chất?",
+              2,
+              [
+                "Khối lượng riêng.",
+                "Độ tan trong nước.",
+                "Nhiệt độ sôi.",
+                "Màu sắc."
+              ],
+              "Chưng cất dựa trên sự khác nhau về nhiệt độ sôi (và tính bay hơi cùng hơi nước)."
+            ],
+            [
+              "I.25",
+              "Ngâm củ nghệ với ethanol nóng, sau đó lọc bỏ bã, cô cạn dung dịch để thu lấy curcumin. Quá trình ngâm nghệ với ethanol thuộc phương pháp tách biệt và tinh chế nào?",
+              1,
+              [
+                "Chưng cất.",
+                "Chiết lỏng – rắn.",
+                "Kết tinh.",
+                "Sắc kí cột."
+              ],
+              "Dùng dung môi lỏng (ethanol) để hòa tan chất hữu cơ (curcumin) ra khỏi nguyên liệu rắn (củ nghệ) là chiết lỏng – rắn."
+            ],
+            [
+              "I.26",
+              "Công thức phân tử nào sau đây có công thức đơn giản nhất là CH₂O?",
+              1,
+              [
+                "C₂H₄O.",
+                "C₃H₆O₃.",
+                "C₂H₆O₂.",
+                "C₄H₈O₂."
+              ],
+              "C₃H₆O₃ có tỉ lệ C:H:O = 3:6:3 = 1:2:1 → công thức đơn giản nhất là CH₂O."
+            ],
+            [
+              "I.27",
+              "Trên phổ khối lượng (MS) của hợp chất hữu cơ Y có công thức đơn giản nhất là CH₂, người ta xác định được peak ion phân tử [M⁺] có giá trị m/z = 56. Công thức phân tử của Y là",
+              2,
+              [
+                "C₂H₄.",
+                "C₃H₆.",
+                "C₄H₈.",
+                "C₅H₁₀."
+              ],
+              "(CH₂)n = 14n = 56 → n = 4 → C₄H₈."
+            ],
+            [
+              "I.28",
+              "Cặp chất nào sau đây thuộc cùng một dãy đồng đẳng?",
+              1,
+              [
+                "CH₄ và C₂H₄.",
+                "CH₃OH và C₂H₅OH.",
+                "CH₃COOH và HCOOCH₃.",
+                "C₂H₅OH và CH₃-O-CH₃."
+              ],
+              "CH₃OH và C₂H₅OH có cấu tạo hóa học tương tự nhau và hơn kém nhau 1 nhóm -CH₂-."
+            ],
+            [
+              "I.29",
+              "Hai hợp chất CH₃-CH₂-OH và CH₃-O-CH₃ có cùng công thức phân tử C₂H₆O nhưng có tính chất hóa học khác nhau. Chúng được gọi là các",
+              2,
+              [
+                "chất đồng đẳng của nhau.",
+                "chất đồng vị của nhau.",
+                "chất đồng phân của nhau.",
+                "dạng thù hình của nhau."
+              ],
+              "Cùng công thức phân tử nhưng khác công thức cấu tạo gọi là đồng phân."
+            ],
+            [
+              "I.30",
+              "Công thức cấu tạo thu gọn của hợp chất CH₃-CH(CH₃)-CH₂-CH₃ ứng với công thức phân tử nào sau đây?",
+              2,
+              [
+                "C₄H₁₀.",
+                "C₅H₁₀.",
+                "C₅H₁₂.",
+                "C₆H₁₄."
+              ],
+              "Đếm tổng số nguyên tử: 5 C và 12 H → C₅H₁₂."
+            ],
+            [
+              "I.31",
+              "Trộn 100 mL dung dịch HCl 0,1 M với 100 mL dung dịch NaOH 0,1 M. Giá trị pH của dung dịch thu được sau phản ứng là",
+              1,
+              [
+                "1.",
+                "7.",
+                "13.",
+                "2."
+              ],
+              "nH⁺ = nOH⁻ = 0,01 mol → phản ứng trung hòa vừa đủ tạo NaCl, môi trường trung tính → pH = 7."
+            ],
+            [
+              "I.32",
+              "Cho cân bằng: 2NO₂(g, nâu đỏ) ⇌ N₂O₄(g, không màu) có ΔrH°298 < 0. Khi ngâm bình chứa hỗn hợp khí này vào cốc nước đá, hiện tượng quan sát được là",
+              0,
+              [
+                "màu nâu đỏ của hỗn hợp khí nhạt dần.",
+                "màu nâu đỏ của hỗn hợp khí đậm lên.",
+                "không có sự thay đổi màu sắc.",
+                "xuất hiện kết tủa màu trắng."
+              ],
+              "Phản ứng thuận tỏa nhiệt (ΔH < 0). Giảm nhiệt độ (ngâm nước đá) làm cân bằng chuyển dịch theo chiều thuận tạo N₂O₄ không màu → màu nâu đỏ nhạt dần."
+            ],
+            [
+              "I.33",
+              "Hòa tan hoàn toàn 6,4 gam đồng (Cu) bằng dung dịch HNO₃ đặc, dư, đun nóng, thu được V lít khí NO₂ (sản phẩm khử duy nhất, ở đkc). Giá trị của V là",
+              1,
+              [
+                "2,479.",
+                "4,958.",
+                "1,2395.",
+                "7,437."
+              ],
+              "nCu = 6,4/64 = 0,1 mol. Bảo toàn e: nNO₂ = 2.nCu = 0,2 mol → V = 0,2 × 24,79 = 4,958 L."
+            ],
+            [
+              "I.34",
+              "Hợp chất hữu cơ X có phần trăm khối lượng các nguyên tố như sau: 40% C, 6,67% H và 53,33% O. Công thức đơn giản nhất của X là",
+              0,
+              [
+                "CH₂O.",
+                "CHO.",
+                "C₂H₄O.",
+                "CH₄O."
+              ],
+              "C:H:O = 40/12 : 6,67/1 : 53,33/16 = 3,33 : 6,67 : 3,33 = 1 : 2 : 1 → CH₂O."
+            ],
+            [
+              "I.35",
+              "Trong công nghiệp sản xuất sulfuric acid theo phương pháp tiếp xúc, giai đoạn oxi hóa SO₂ thành SO₃ sử dụng chất xúc tác là",
+              1,
+              [
+                "bột sắt (Fe).",
+                "vanadium(V) oxide (V₂O₅).",
+                "platinum (Pt).",
+                "manganese dioxide (MnO₂)."
+              ],
+              "Trong công nghiệp (phương pháp tiếp xúc), người ta dùng xúc tác V₂O₅ ở khoảng 450°C."
+            ],
+            [
+              "I.36",
+              "Thí nghiệm nào sau đây chứng tỏ tính háo nước của dung dịch H₂SO₄ đặc?",
+              1,
+              [
+                "Nhỏ H₂SO₄ đặc vào dung dịch BaCl₂ thấy xuất hiện kết tủa trắng.",
+                "Nhỏ H₂SO₄ đặc vào đường saccharose (C₁₂H₂₂O₁₁) thấy đường hóa đen và sủi bọt khí đẩy khối than dâng lên.",
+                "Cho lá đồng vào ống nghiệm chứa H₂SO₄ đặc và đun nóng thấy có khí mùi hắc thoát ra.",
+                "Nhúng giấy quỳ tím vào dung dịch H₂SO₄ thấy quỳ tím hóa đỏ."
+              ],
+              "H₂SO₄ đặc chiếm nước của đường saccharose tạo carbon (khối than đen), một phần C bị oxi hóa tạo CO₂, SO₂ đẩy bọt than dâng lên."
             ]
-      },
-      "exam2": {
-            "label": "Đề minh họa 2",
-            "subtitle": "Khung bỏ trống — chờ thêm dữ liệu",
-            "p1": [],
-            "p2": [],
-            "p3": [],
-            "essay": []
-      },
-      "exam3": {
-            "label": "Đề minh họa 3",
-            "subtitle": "Khung bỏ trống — chờ thêm dữ liệu",
-            "p1": [],
-            "p2": [],
-            "p3": [],
-            "essay": []
-      }
-};
+          ],
+          p2: [
+            [
+              "II.1",
+              "Cho cân bằng hóa học trong bình kín: CO(g) + H₂O(g) ⇌ CO₂(g) + H₂(g)   ΔrH°298 = -41 kJ",
+              [
+                ["Phản ứng thuận là phản ứng tỏa nhiệt.", true, "Vì ΔrH°298 = -41 kJ < 0."],
+                ["Khi tăng nhiệt độ của hệ, cân bằng chuyển dịch theo chiều thuận.", false, "Tăng nhiệt độ làm cân bằng chuyển dịch theo chiều thu nhiệt (chiều nghịch)."],
+                ["Khi tăng áp suất chung của hệ bằng cách nén pit-tông, cân bằng không bị chuyển dịch.", true, "Số mol khí 2 vế bằng nhau (2 = 2) nên thay đổi áp suất không làm chuyển dịch cân bằng."],
+                ["Nếu thêm vào hệ một lượng khí CO₂, cân bằng sẽ chuyển dịch theo chiều nghịch.", true, "Thêm sản phẩm (CO₂) làm cân bằng chuyển dịch theo chiều nghịch để giảm nồng độ CO₂."]
+              ]
+            ],
+            [
+              "II.2",
+              "Xét các dung dịch nước có cùng nồng độ 0,1 M của các chất sau ở 25°C: HCl, CH₃COOH, NaOH, NaCl.",
+              [
+                ["Dung dịch HCl có giá trị pH = 1.", true, "HCl là acid mạnh: [H⁺] = 0,1 M → pH = 1."],
+                ["Giá trị pH của dung dịch CH₃COOH nhỏ hơn giá trị pH của dung dịch HCl.", false, "CH₃COOH là acid yếu nên [H⁺] < 0,1 M → pH > 1 (lớn hơn HCl)."],
+                ["Dung dịch NaOH có nồng độ ion [OH⁻] = 0,1 M và giá trị pH = 13.", true, "NaOH là base mạnh: [OH⁻] = 0,1 M → pOH = 1 → pH = 13."],
+                ["Dung dịch NaCl có môi trường trung tính nên không dẫn được điện.", false, "NaCl là chất điện li mạnh, phân li thành Na⁺ và Cl⁻ nên dẫn điện tốt."]
+              ]
+            ],
+            [
+              "II.3",
+              "Trong quy trình sản xuất ammonia (NH₃) trong công nghiệp (quy trình Haber – Bosch), phản ứng diễn ra như sau: N₂(g) + 3H₂(g) ⇌ 2NH₃(g)   ΔrH°298 = -91,8 kJ",
+              [
+                ["Ở điều kiện phản ứng (khoảng 400 – 450°C, 200 bar, xúc tác Fe), nguyên tố nitrogen thể hiện tính oxi hóa.", true, "Số oxi hóa N giảm từ 0 xuống -3."],
+                ["Việc sử dụng chất xúc tác bột sắt giúp tăng hiệu suất chuyển hóa N₂ và H₂ thành NH₃ tại trạng thái cân bằng.", false, "Chất xúc tác chỉ làm tăng tốc độ phản ứng, không làm chuyển dịch cân bằng hay tăng hiệu suất."],
+                ["Do phản ứng thuận tỏa nhiệt nên để cân bằng chuyển dịch theo chiều thuận, người ta hạ nhiệt độ phản ứng xuống thật thấp (khoảng 25°C).", false, "Hạ nhiệt độ quá thấp làm tốc độ phản ứng quá chậm, không đạt hiệu quả kinh tế."],
+                ["Để tách NH₃ ra khỏi hỗn hợp khí sau phản ứng, người ta làm lạnh hỗn hợp để hóa lỏng NH₃ (do NH₃ có nhiệt độ sôi cao hơn N₂ và H₂).", true, "NH₃ dễ hóa lỏng nhất nên tách ra bằng cách làm lạnh, phần khí N₂ và H₂ dư được tuần hoàn."]
+              ]
+            ],
+            [
+              "II.4",
+              "Mưa acid là hiện tượng nước mưa có giá trị pH < 5,6, gây ra nhiều tác hại đối với môi trường, công trình xây dựng và sức khỏe con người.",
+              [
+                ["Hai khí thải chủ yếu gây ra hiện tượng mưa acid là SO₂ và NOx (NO, NO₂).", true, "SO₂ và NOx bị oxi hóa và hòa tan trong nước mưa tạo H₂SO₄ và HNO₃."],
+                ["Nguồn phát thải chính của các khí gây mưa acid đến từ hoạt động đốt cháy nhiên liệu hóa thạch trong công nghiệp, nhiệt điện và giao thông vận tải.", true, "Đúng theo nguồn phát thải công nghiệp và giao thông."],
+                ["Nước mưa acid ăn mòn các công trình kiến trúc bằng đá vôi (thành phần chính là CaCO₃) do phản ứng giữa acid với muối carbonate.", true, "CaCO₃ + 2H⁺ → Ca²⁺ + CO₂↑ + H₂O."],
+                ["Để giảm thiểu mưa acid, các nhà máy cần tăng cường sử dụng than đá có hàm lượng lưu huỳnh cao để tiết kiệm chi phí.", false, "Cần giảm sử dụng nhiên liệu giàu lưu huỳnh và xử lí khí thải trước khi thải ra môi trường."]
+              ]
+            ],
+            [
+              "II.5",
+              "Thực hiện thí nghiệm pha loãng dung dịch H₂SO₄ đặc và khảo sát tính chất của nó trong phòng thí nghiệm.",
+              [
+                ["Khi pha loãng H₂SO₄ đặc, người ta rót từ từ nước cất vào cốc đựng H₂SO₄ đặc và khuấy đều.", false, "Sai quy tắc an toàn! Phải rót từ từ H₂SO₄ đặc vào nước cất."],
+                ["Dung dịch H₂SO₄ đặc hấp thụ mạnh hơi nước nên có thể dùng để làm khô khí NH₃ ẩm.", false, "H₂SO₄ đặc phản ứng với NH₃ (2NH₃ + H₂SO₄ → (NH₄)₂SO₄) nên không dùng để làm khô NH₃."],
+                ["Cho một mẩu đồng (Cu) vào ống nghiệm chứa dung dịch H₂SO₄ đặc và đun nóng nhẹ thấy xuất hiện dung dịch màu xanh lam và khí SO₂ mùi hắc.", true, "Cu + 2H₂SO₄(đặc) → CuSO₄ (xanh lam) + SO₂↑ (mùi hắc) + 2H₂O."],
+                ["Để phân biệt hai dung dịch không màu HCl và H₂SO₄ loãng, có thể dùng dung dịch Ba(NO₃)₂.", true, "Ba(NO₃)₂ tạo kết tủa trắng BaSO₄ với H₂SO₄, không tạo kết tủa với HCl."]
+              ]
+            ],
+            [
+              "II.6",
+              "Chất hữu cơ X được dùng làm dung môi phổ biến trong phòng thí nghiệm và trong đời sống (cồn y tế). Bằng phương pháp phân tích nguyên tố, người ta xác định được X chứa 52,17% C, 13,04% H và 34,79% O về khối lượng.",
+              [
+                ["Công thức đơn giản nhất của X là C₂H₆O.", true, "C:H:O = 52,17/12 : 13,04/1 : 34,79/16 = 4,35 : 13,04 : 2,17 = 2 : 6 : 1 → C₂H₆O."],
+                ["Trên phổ khối lượng (MS) của X có peak ion phân tử [M⁺] ở m/z = 46, suy ra công thức phân tử của X cũng là C₂H₆O.", true, "M(C₂H₆O) = 2×12 + 6 + 16 = 46."],
+                ["Trên phổ hồng ngoại (IR) của X xuất hiện tín hiệu hấp thụ tù, rộng ở khoảng 3350 cm⁻¹, chứng tỏ phân tử X có nhóm chức -OH.", true, "Tín hiệu O–H (alcohol) đặc trưng ở ~3350 cm⁻¹."],
+                ["Chất X không có đồng phân cấu tạo nào khác.", false, "C₂H₆O có 2 đồng phân cấu tạo: CH₃CH₂OH (ethanol) và CH₃-O-CH₃ (dimethyl ether)."]
+              ]
+            ],
+            [
+              "II.7",
+              "Tinh dầu tràm có tác dụng kháng khuẩn, giữ ấm cơ thể. Để tách tinh dầu tràm từ lá tràm, người ta cho lá tràm và nước vào bình cầu, đun sôi hỗn hợp. Hơi nước cuốn theo tinh dầu đi qua ống sinh hàn, ngưng tụ thành hỗn hợp lỏng gồm hai lớp tách biệt: lớp tinh dầu nổi lên trên và lớp nước ở phía dưới.",
+              [
+                ["Giai đoạn đun sôi hỗn hợp lá tràm với nước và ngưng tụ hơi thuộc phương pháp chưng cất lôi cuốn hơi nước.", true, "Đúng định nghĩa chưng cất lôi cuốn hơi nước."],
+                ["Tinh dầu tràm không tan trong nước và có khối lượng riêng nhỏ hơn nước.", true, "Vì tách lớp riêng biệt và lớp tinh dầu nổi lên trên mặt nước."],
+                ["Để tách riêng lớp tinh dầu tràm ra khỏi lớp nước sau khi ngưng tụ, người ta sử dụng phương pháp kết tinh bằng phễu chiết.", false, "Dùng phễu chiết là phương pháp chiết lỏng – lỏng, không phải kết tinh."],
+                ["Việc sử dụng phễu chiết để tách hai chất lỏng không trộn lẫn dựa trên sự khác nhau về nhiệt độ sôi của chúng.", false, "Chiết lỏng – lỏng dựa trên sự không tan vào nhau và khác nhau về khối lượng riêng."]
+              ]
+            ],
+            [
+              "II.8",
+              "Cho 4 hợp chất hữu cơ sau: (1) CH₃-CH₂-CH₂-OH;  (2) CH₃-CH(OH)-CH₃;  (3) CH₃-O-CH₂-CH₃;  (4) CH₃-CH₂-OH.",
+              [
+                ["Cả 4 chất trên đều có cùng công thức phân tử là C₃H₈O.", false, "Chất (4) là C₂H₆O, chỉ (1), (2), (3) là C₃H₈O."],
+                ["Các chất (1), (2), (3) là các đồng phân cấu tạo của nhau.", true, "Cùng công thức phân tử C₃H₈O nhưng khác cấu tạo."],
+                ["Chất (1) và chất (4) thuộc cùng một dãy đồng đẳng.", true, "Cả hai đều là alcohol no, đơn chức, mạch hở (hơn kém nhau 1 nhóm -CH₂-)."],
+                ["Chất (2) và chất (3) thuộc cùng loại nhóm chức.", false, "(2) là alcohol (-OH), còn (3) là ether (-O-)."]
+              ]
+            ]
+          ],
+          p3: [
+            ["III.1", "Cho các chất sau: N₂, NH₃, NO, NO₂, HNO₃. Có bao nhiêu chất trong dãy trên mà nguyên tố nitrogen có số oxi hóa dương?", "Nhập số nguyên", "3", "NO (+2), NO₂ (+4), HNO₃ (+5) có số oxi hóa dương (3 chất). N₂ là 0, NH₃ là -3."],
+            ["III.2", "Bao nhiêu chất trong dãy sau có khả năng tác dụng với dung dịch H₂SO₄ loãng: Al, S, C, dd NaOH, dd BaCl₂, Cu, CaCO₃?", "Nhập số nguyên", "4", "4 chất tác dụng được: Al, dd NaOH, dd BaCl₂, CaCO₃."],
+            ["III.3", "Cho các chất: S, SO₂, H₂SO₄, N₂, NO, HNO₃, NH₃. Trong số chất đã cho, số chất vừa có tính oxi hóa, vừa có tính khử là bao nhiêu?", "Nhập số nguyên", "4", "4 chất có số oxi hóa trung gian: S (0), SO₂ (+4), N₂ (0), NO (+2)."],
+            ["III.4", "Hòa tan hoàn toàn 4,8 gam magnesium (Mg) trong dung dịch H₂SO₄ loãng, dư. Tính khối lượng muối MgSO₄ (theo gam) thu được sau phản ứng. (Cho Mg = 24, S = 32, O = 16).", "Nhập số gam", "24", "nMg = 4,8/24 = 0,2 mol → nMgSO₄ = 0,2 mol → mMgSO₄ = 0,2 × 120 = 24 g."],
+            ["III.5", "Cho dãy các chất sau: CH₄, CO₂, C₂H₅OH, Na₂CO₃, CH₃COOH, CaC₂, C₆H₆. Có bao nhiêu chất trong dãy thuộc loại hợp chất hữu cơ?", "Nhập số nguyên", "4", "4 hợp chất hữu cơ: CH₄, C₂H₅OH, CH₃COOH, C₆H₆. (CO₂, Na₂CO₃, CaC₂ là chất vô cơ)."],
+            ["III.6", "Cho các hợp chất hữu cơ sau:\n(1) CH₄;  (2) CH₃OH;  (3) CH₂=CH₂;  (4) CH₂OH–CHOH–CH₂OH;\n(5) CH≡CH;  (6) CH₃CH=O;  (7) CH₃COOH;  (8) HOOC[CH₂]₄COOH.\nCó bao nhiêu chất là hydrocarbon?", "Nhập số nguyên", "3", "Có 3 hydrocarbon là (1) CH₄, (3) CH₂=CH₂, (5) CH≡CH (chỉ chứa C và H). 5 chất còn lại (2), (4), (6), (7), (8) là dẫn xuất của hydrocarbon."],
+            ["III.7", "Hợp chất hữu cơ X có công thức đơn giản nhất là CH₂O. Biết phân tử khối của X được xác định qua phổ khối lượng MS là 60. Tổng số nguyên tử có trong một phân tử X là bao nhiêu? (Cho C = 12, H = 1, O = 16).", "Nhập số nguyên", "8", "(CH₂O)n = 30n = 60 → n = 2 → C₂H₄O₂. Tổng số nguyên tử = 2 + 4 + 2 = 8."],
+            ["III.8", "Hợp chất hữu cơ X công thức phân tử là C₄H₁₀. X có bao nhiêu đồng phân cấu tạo?", "Nhập số nguyên", "2", "2 đồng phân: CH₃CH₂CH₂CH₃ (butane) và CH₃CH(CH₃)CH₃ (isobutane)."],
+            ["III.9", "Cho các cặp chất sau:\n(a) CH≡CH và CH₂=C=CH₂;\n(b) CH≡CH và CH₃CH₂C≡CH;\n(c) CH₃CH₂OH và (CH₃)₂CHCH₂OH;\n(d) C₆H₅OH và C₆H₄(OH)₂;\n(e) HCH=O và CH₃COCH₃.\nBao nhiêu cặp chất là đồng đẳng của nhau?", "Nhập số nguyên", "3", "Theo đáp án bạn cung cấp: 3 cặp là (a), (b), (c). (Ghi chú: (b) và (c) là đồng đẳng chuẩn; còn cặp (a) cùng công thức chung CnH2n-2 và hơn kém 1 nhóm CH₂ nhưng khác loại liên kết: alkyne và alkadiene)."],
+            ["III.10", "Cho các chất sau: CH₃CH₂CH₂CH₃ (1); CH₂=CH−CH₂−CH₃ (2); CH₃−CH=CH−CH₃ (3); CH₂=CH−CH=CH₂ (4); (CH₃)₂CH−CH₂CH₃ (5); CH₂=C(CH₃)−CH₃ (6); CH₂=C(CH₃)CH₂CH₃ (7). Có bao nhiêu chất là đồng phân của nhau?", "Nhập số nguyên", "3", "Nhóm có nhiều đồng phân nhất là C₄H₈ gồm 3 chất: (2), (3), (6)."]
+          ],
+          essay: [
+            {
+              qId: 1,
+              title: "Câu 1. Hoàn thành phương trình phản ứng giữa các cặp chất:",
+              subItems: [
+                { label: "Na₂CO₃ + H₂SO₄", guide: "Na₂CO₃ + H₂SO₄ → Na₂SO₄ + CO₂↑ + H₂O" },
+                { label: "Fe + H₂SO₄ đặc, nóng", guide: "2Fe + 6H₂SO₄(đặc, nóng) → Fe₂(SO₄)₃ + 3SO₂↑ + 6H₂O" },
+                { label: "FeO + H₂SO₄ loãng", guide: "FeO + H₂SO₄(loãng) → FeSO₄ + H₂O" },
+                { label: "H₂SO₄ + Ba(OH)₂", guide: "H₂SO₄ + Ba(OH)₂ → BaSO₄↓ + 2H₂O" },
+                { label: "SO₂ + O₂", guide: "2SO₂ + O₂ ⇌ 2SO₃ (t°, V₂O₅)" },
+                { label: "SO₂ + NO₂", guide: "SO₂ + NO₂ → SO₃ + NO" },
+                { label: "SO₂ + H₂S", guide: "SO₂ + 2H₂S → 3S↓ + 2H₂O" },
+                { label: "C + H₂SO₄ đặc, nóng", guide: "C + 2H₂SO₄(đặc, nóng) → CO₂↑ + 2SO₂↑ + 2H₂O" }
+              ]
+            },
+            {
+              qId: 2,
+              title: "Câu 2. Viết công thức cấu tạo đầy đủ và thu gọn của tất cả các đồng phân ứng với C₃H₈O. Chỉ rõ nhóm chức.",
+              bodyHtml: "<p>Viết công thức cấu tạo đầy đủ và công thức cấu tạo thu gọn của tất cả các đồng phân ứng với công thức phân tử C₃H₈O. Chỉ rõ loại nhóm chức có trong từng đồng phân.</p>",
+              guide: [
+                "<strong>Đồng phân 1 (Alcohol, nhóm chức -OH):</strong> Thu gọn: <code>CH₃–CH₂–CH₂–OH</code> (propan-1-ol). Công thức cấu tạo đầy đủ:<pre class=\"struct-pre\">    H   H   H\n    |   |   |\nH – C – C – C – O – H\n    |   |   |\n    H   H   H</pre>",
+                "<strong>Đồng phân 2 (Alcohol, nhóm chức -OH):</strong> Thu gọn: <code>CH₃–CH(OH)–CH₃</code> (propan-2-ol). Công thức cấu tạo đầy đủ:<pre class=\"struct-pre\">    H   O–H H\n    |   |   |\nH – C – C – C – H\n    |   |   |\n    H   H   H</pre>",
+                "<strong>Đồng phân 3 (Ether, nhóm chức -O-):</strong> Thu gọn: <code>CH₃–O–CH₂–CH₃</code> (methoxyethane). Công thức cấu tạo đầy đủ:<pre class=\"struct-pre\">    H       H   H\n    |       |   |\nH – C – O – C – C – H\n    |       |   |\n    H       H   H</pre>"
+              ]
+            },
+            {
+              qId: 3,
+              title: "Câu 3. Viết công thức cấu tạo thu gọn các đồng phân cấu tạo mạch hở của C₄H₈. Cho biết chất nào có đồng phân hình học (cis–trans).",
+              bodyHtml: "<p>Viết công thức cấu tạo thu gọn của tất cả các đồng phân cấu tạo mạch hở ứng với công thức phân tử C₄H₈. Cho biết chất nào có đồng phân hình học (cis–trans).</p>",
+              guide: [
+                "CH₂=CH–CH₂–CH₃ (but-1-ene) — không có đồng phân cis–trans.",
+                "CH₃–CH=CH–CH₃ (but-2-ene) — CÓ đồng phân hình học (cis-but-2-ene và trans-but-2-ene).",
+                "CH₂=C(CH₃)–CH₃ (methylpropene / isobutylene) — không có đồng phân cis–trans."
+              ]
+            },
+            {
+              qId: 4,
+              title: "Câu 4. Xác định công thức phân tử của Eugenol.",
+              bodyHtml: "<p>Eugenol là thành phần chính trong tinh dầu đinh hương hoặc tinh dầu hương nhu. Eugenol chứa 73,17% C, 7,32% H và 19,51% O về khối lượng. Phổ MS cho phân tử khối bằng 164. Xác định công thức phân tử của eugenol. (C = 12, H = 1, O = 16).</p>",
+              guide: [
+                "Tính tỉ lệ số mol nguyên tử: nC : nH : nO = 73,17/12 : 7,32/1 : 19,51/16 ≈ 6,0975 : 7,32 : 1,2194 = 5 : 6 : 1.",
+                "Công thức đơn giản nhất: C₅H₆O (khối lượng đơn vị = 82).",
+                "Vì M = 164 → n = 164 / 82 = 2 → Công thức phân tử của eugenol là C₁₀H₁₂O₂."
+              ]
+            },
+            {
+              qId: 5,
+              title: "Câu 5. Xác định công thức đơn giản nhất và công thức phân tử của Menthol.",
+              bodyHtml: "<p>Menthol chứa 76,92% C, 12,82% H và 10,26% O về khối lượng. Trên phổ khối lượng (MS) của menthol xuất hiện peak ion phân tử [M⁺] có giá trị m/z = 156. Xác định công thức đơn giản nhất và công thức phân tử của menthol.</p>",
+              guide: [
+                "Tính tỉ lệ số mol nguyên tử: nC : nH : nO = 76,92/12 : 12,82/1 : 10,26/16 ≈ 6,41 : 12,82 : 0,641 = 10 : 20 : 1.",
+                "Công thức đơn giản nhất: C₁₀H₂₀O (khối lượng đơn vị = 156).",
+                "Vì M = 156 → n = 156 / 156 = 1 → Công thức phân tử của menthol là C₁₀H₂₀O."
+              ]
+            }
+          ]
+        },
+        exam2: {
+          label: "Đề minh họa 2",
+          subtitle: "Khung bỏ trống — chờ thêm dữ liệu",
+          p1: [],
+          p2: [],
+          p3: [],
+          essay: []
+        },
+        exam3: {
+          label: "Đề minh họa 3",
+          subtitle: "Khung bỏ trống — chờ thêm dữ liệu",
+          p1: [],
+          p2: [],
+          p3: [],
+          essay: []
+        }
+      };
 
       var LETTERS = ["A", "B", "C", "D"];
       var TF_LETTERS = ["a", "b", "c", "d"];
+      var SUB_LETTERS = ["a", "b", "c", "d", "e", "f", "g", "h"];
+      var FIXED_MODEL = "gemini-3.5-flash-lite";
+      var KEY_STORAGE = "hoa11_tl_gemini_key";
+      var MAX_IMGS = 6;
+
       var currentExamKey = "exam1";
       var activeQuestions = [];
+      var currentEssays = [];
       var isSubmitted = false;
       var showExplains = true;
+      var allEssaysExpanded = false;
       var currentFilter = "all";
       var timerSeconds = 0;
       var timerInterval = null;
+      var images = [];
+      var controller = null;
+      var reqSeq = 0;
 
       var examTabsEl = document.getElementById("examTabs");
       var examSlotNote = document.getElementById("examSlotNote");
@@ -1536,20 +1528,25 @@
       var emptyExamTitle = document.getElementById("emptyExamTitle");
       var emptyCodeHint = document.getElementById("emptyCodeHint");
       var quizSection = document.getElementById("quizSection");
-      var essayDivider = document.getElementById("essayDivider");
+      var modeBanner = document.getElementById("modeBanner");
+      var essayDividerText = document.getElementById("essayDividerText");
+      var btnToggleAllEssayGuides = document.getElementById("btnToggleAllEssayGuides");
       var essayListContainer = document.getElementById("essayListContainer");
       var graderTitle = document.getElementById("graderTitle");
       var resultExamLabel = document.getElementById("resultExamLabel");
 
       var partSelect = document.getElementById("partSelect");
       var shuffleQuestionsChk = document.getElementById("shuffleQuestions");
+      var shuffleQuestionsWrap = document.getElementById("shuffleQuestionsWrap");
       var shuffleOptionsChk = document.getElementById("shuffleOptions");
+      var btnQuickMock = document.getElementById("btnQuickMock");
       var btnApplyRestart = document.getElementById("btnApplyRestart");
       var btnRestartSide = document.getElementById("btnRestartSide");
       var btnSubmit = document.getElementById("btnSubmit");
       var btnScrollUnanswered = document.getElementById("btnScrollUnanswered");
       var btnToggleExplains = document.getElementById("btnToggleExplains");
       var questionsContainer = document.getElementById("questionsContainer");
+      var sidebarBox = document.getElementById("sidebarBox");
       var navGrid = document.getElementById("navGrid");
       var legendBox = document.getElementById("legendBox");
       var answeredCountText = document.getElementById("answeredCountText");
@@ -1563,6 +1560,31 @@
       var statSkip = document.getElementById("statSkip");
       var partBreakdown = document.getElementById("partBreakdown");
 
+      var mobileDockStatus = document.getElementById("mobileDockStatus");
+      var btnMobileDockNav = document.getElementById("btnMobileDockNav");
+      var btnMobileDockAction = document.getElementById("btnMobileDockAction");
+
+      var apiKeyInput = document.getElementById("apiKeyInput");
+      var imgInput = document.getElementById("imgInput");
+      var galleryGrid = document.getElementById("galleryGrid");
+      var imgCount = document.getElementById("imgCount");
+      var extraNote = document.getElementById("extraNote");
+      var statusText = document.getElementById("statusText");
+      var errorBox = document.getElementById("errorBox");
+      var resultBox = document.getElementById("resultBox");
+      var btnCancel = document.getElementById("btnCancel");
+      var btnGradeEssay = document.getElementById("btnAskTutor");
+      var quickChips = document.getElementById("quickPromptChips");
+
+      function safeGetStorage(k) {
+        try { return localStorage.getItem(k) || ""; } catch (e) { return ""; }
+      }
+      function safeSetStorage(k, v) {
+        try { localStorage.setItem(k, v); return true; } catch (e) { return false; }
+      }
+      function safeRemoveStorage(k) {
+        try { localStorage.removeItem(k); } catch (e) {}
+      }
 
       function escapeHtml(s) {
         return String(s || "")
@@ -1582,9 +1604,43 @@
 
         var lines = protectedText.replace(/\r\n/g, "\n").split("\n");
         var out = [];
-        var inUl = false, inOl = false, inCode = false, codeBuf = [];
+        var inUl = false, inOl = false, inCode = false, codeBuf = [], tableBuf = [];
+
+        function inlineMd(str) {
+          var s = escapeHtml(str);
+          s = s.replace(/`([^`]+)`/g, "<code style=\"background:#f1f5f9;padding:1px 5px;border-radius:4px;\">$1</code>");
+          s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+          s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+          return s;
+        }
+
+        function flushTable() {
+          if (!tableBuf.length) return;
+          var rows = tableBuf.map(function (r) {
+            return r.replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) { return c.trim(); });
+          });
+          var htmlT = "<table>";
+          var hasSep = rows.length > 1 && rows[1].every(function (c) { return /^:?-{2,}:?$/.test(c); });
+          if (hasSep) {
+            htmlT += "<thead><tr>" + rows[0].map(function (c) { return "<th>" + inlineMd(c) + "</th>"; }).join("") + "</tr></thead><tbody>";
+            for (var r = 2; r < rows.length; r++) {
+              htmlT += "<tr>" + rows[r].map(function (c) { return "<td>" + inlineMd(c) + "</td>"; }).join("") + "</tr>";
+            }
+            htmlT += "</tbody>";
+          } else {
+            htmlT += "<tbody>";
+            rows.forEach(function (row) {
+              htmlT += "<tr>" + row.map(function (c) { return "<td>" + inlineMd(c) + "</td>"; }).join("") + "</tr>";
+            });
+            htmlT += "</tbody>";
+          }
+          htmlT += "</table>";
+          out.push(htmlT);
+          tableBuf = [];
+        }
 
         function closeLists() {
+          flushTable();
           if (inUl) { out.push("</ul>"); inUl = false; }
           if (inOl) { out.push("</ol>"); inOl = false; }
         }
@@ -1604,6 +1660,14 @@
 
           var trimmed = line.trim();
           if (!trimmed) { closeLists(); continue; }
+
+          if (/^\|.*\|$/.test(trimmed)) {
+            if (inUl) { out.push("</ul>"); inUl = false; }
+            if (inOl) { out.push("</ol>"); inOl = false; }
+            tableBuf.push(trimmed);
+            continue;
+          }
+          flushTable();
 
           var hMatch = trimmed.match(/^(#{1,4})\s+(.*)$/);
           if (hMatch) {
@@ -1637,14 +1701,6 @@
           out.push("<pre style=\"background:#0f172a;color:#e2e8f0;padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:0.84rem;\"><code>" + escapeHtml(codeBuf.join("\n")) + "</code></pre>");
         }
 
-        function inlineMd(str) {
-          var s = escapeHtml(str);
-          s = s.replace(/`([^`]+)`/g, "<code style=\"background:#f1f5f9;padding:1px 5px;border-radius:4px;\">$1</code>");
-          s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-          s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
-          return s;
-        }
-
         var htmlStr = out.join("\n");
         return htmlStr.replace(/@@MATH_(\d+)@@/g, function (_, idx) {
           return escapeHtml(mathBlocks[Number(idx)] || "");
@@ -1670,6 +1726,31 @@
         return !ex || (!ex.p1.length && !ex.p2.length && !ex.p3.length && !ex.essay.length);
       }
 
+      function countDoneQuestions() {
+        var done = 0;
+        activeQuestions.forEach(function (q) { if (isQuestionDone(q) === "full") done++; });
+        return done;
+      }
+
+      function formatDuration(sec) {
+        var m = Math.floor(sec / 60), s = sec % 60;
+        return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+      }
+
+      function updateMobileDock() {
+        if (!mobileDockStatus || !btnMobileDockAction) return;
+        var tot = activeQuestions.length;
+        var done = countDoneQuestions();
+        mobileDockStatus.textContent = formatDuration(timerSeconds) + " • " + done + "/" + tot;
+        if (isSubmitted) {
+          btnMobileDockAction.textContent = "📊 Kết quả";
+          btnMobileDockAction.className = "btn btn-primary";
+        } else {
+          btnMobileDockAction.textContent = "✔ Nộp bài";
+          btnMobileDockAction.className = "btn btn-success";
+        }
+      }
+
       function startTimer() {
         if (timerInterval !== null) clearInterval(timerInterval);
         timerSeconds = 0;
@@ -1678,27 +1759,115 @@
       }
       function stopTimer() { if (timerInterval !== null) { clearInterval(timerInterval); timerInterval = null; } }
       function updateTimerUI() {
-        var m = Math.floor(timerSeconds / 60), s = timerSeconds % 60;
-        timerDisplay.textContent = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+        timerDisplay.textContent = formatDuration(timerSeconds);
+        updateMobileDock();
       }
-      function normalizeShortAnswer(val) { return String(val || "").trim().replace(/\s+/g, "").replace(/\./g, ","); }
 
-      function renderEssaySection(ex, isMock) {
-        essayDivider.textContent = ex.label.toUpperCase() + " — PHẦN IV: TỰ LUẬN (3,0 ĐIỂM)" + (isMock ? " • 3 CÂU NGẪU NHIÊN (CHỈ CÓ HƯỚNG DẪN GIẢI)" : "");
-        graderTitle.textContent = "🧩 Mục con: Hỏi đáp & Chữa bài theo đề (" + ex.label + ")";
+      function normalizeShortAnswer(val) {
+        var s = String(val || "").trim().replace(/\s+/g, "").replace(/\./g, ",").replace(/^\+/, "");
+        if (s.indexOf(",") === 0) s = "0" + s;
+        if (s.indexOf("-,") === 0) s = "-0" + s.slice(1);
+        return s;
+      }
+
+      function updatePartSelectLabels(ex) {
+        var n1 = (ex.p1 || []).length;
+        var n2 = (ex.p2 || []).length;
+        var n3 = (ex.p3 || []).length;
+        var opts = partSelect.options;
+        if (opts[0]) opts[0].textContent = "Tất cả 3 phần trắc nghiệm (" + (n1 + n2 + n3) + " câu)";
+        if (opts[1]) opts[1].textContent = "Phần I: Trắc nghiệm nhiều lựa chọn (" + n1 + " câu)";
+        if (opts[2]) opts[2].textContent = "Phần II: Trắc nghiệm Đúng / Sai (" + n2 + " câu - " + (n2 * 4) + " ý)";
+        if (opts[3]) opts[3].textContent = "Phần III: Câu hỏi Trả lời ngắn (" + n3 + " câu)";
+        if (opts[4]) opts[4].textContent = "🎯 Thi thử ngẫu nhiên (12 TN: 3đ + 2 Đ/S: 2đ + 4 TLN: 2đ + 3 TL: 3đ)";
+      }
+
+      function buildEssayFromItem(item, displayIndex, isMockSubRandom4) {
+        if (Array.isArray(item.subItems) && item.subItems.length > 0) {
+          var chosen = isMockSubRandom4 ? shuffleArray(item.subItems).slice(0, 4) : item.subItems.slice();
+          var rowsHtml = "";
+          for (var i = 0; i < chosen.length; i += 4) {
+            var slice = chosen.slice(i, i + 4);
+            var lineStr = slice.map(function (sub, k) {
+              var ltr = SUB_LETTERS[i + k] || String(i + k + 1);
+              return ltr + ". " + escapeHtml(sub.label);
+            }).join(" &nbsp;|&nbsp; ");
+            rowsHtml += "<p" + (i > 0 ? " style=\"margin-top:6px;\"" : "") + ">" + lineStr + "</p>";
+          }
+          var guides = chosen.map(function (sub, idx) {
+            var ltr = SUB_LETTERS[idx] || String(idx + 1);
+            return ltr + ". " + escapeHtml(sub.guide);
+          });
+          var cleanTitle = String(item.title || "").replace(/^Câu\s*\d+\.?\s*/i, "");
+          return {
+            title: "Câu " + displayIndex + ". " + cleanTitle,
+            originNote: isMockSubRandom4 ? ("Đề gốc: Câu 1 (bốc 4/" + item.subItems.length + " ý)") : "",
+            bodyHtml: rowsHtml,
+            guide: guides
+          };
+        }
+        var cleanT = String(item.title || "").replace(/^Câu\s*\d+\.?\s*/i, "");
+        return {
+          title: "Câu " + displayIndex + ". " + cleanT,
+          originNote: item._originNote || "",
+          bodyHtml: item.bodyHtml || "",
+          guide: (item.guide || []).slice()
+        };
+      }
+
+      function buildMockEssays(ex) {
+        var raw = (ex.essay || []).slice();
+        if (raw.length >= 5) {
+          var q1 = buildEssayFromItem(raw[0], 1, true);
+          var pick2Idx = Math.random() < 0.5 ? 1 : 2;
+          var raw2 = Object.assign({}, raw[pick2Idx], { _originNote: "Đề gốc: Câu " + (pick2Idx + 1) });
+          var q2 = buildEssayFromItem(raw2, 2, false);
+          var pick3Idx = Math.random() < 0.5 ? 3 : 4;
+          var raw3 = Object.assign({}, raw[pick3Idx], { _originNote: "Đề gốc: Câu " + (pick3Idx + 1) });
+          var q3 = buildEssayFromItem(raw3, 3, false);
+          return [q1, q2, q3];
+        }
+        return shuffleArray(raw).slice(0, Math.min(3, raw.length)).map(function (it, idx) {
+          return buildEssayFromItem(it, idx + 1, idx === 0 && Array.isArray(it.subItems));
+        });
+      }
+
+      function buildFullEssays(ex) {
+        return (ex.essay || []).map(function (it, idx) {
+          return buildEssayFromItem(it, idx + 1, false);
+        });
+      }
+
+      function updateEssayToggleAllBtn() {
+        btnToggleAllEssayGuides.textContent = allEssaysExpanded ? "📕 Thu gọn tất cả hướng dẫn" : "📖 Mở tất cả hướng dẫn";
+      }
+
+      function renderEssaySection(exLabel, essayList, isMock) {
+        currentEssays = essayList.slice();
+        allEssaysExpanded = false;
+        updateEssayToggleAllBtn();
+        essayDividerText.textContent = isMock
+          ? (exLabel.toUpperCase() + " — PHẦN IV: TỰ LUẬN (3,0 ĐIỂM) • 3 CÂU NGẪU NHIÊN (C1: 4 Ý • C2: C2/C3 • C3: C4/C5)")
+          : (exLabel.toUpperCase() + " — PHẦN IV: TỰ LUẬN (ĐẦY ĐỦ " + essayList.length + " CÂU HỎI)");
+        graderTitle.textContent = "🧩 Mục con: Hỏi đáp & Chữa bài theo đề (" + exLabel + ")";
         essayListContainer.innerHTML = "";
-        (ex.essay || []).forEach(function (item, idx) {
+
+        essayList.forEach(function (item, idx) {
           var div = document.createElement("div");
           div.className = "essay-item";
           var gId = "eguide-" + currentExamKey + "-" + idx;
           var guideItems = (item.guide || []).map(function (g) { return "<li>" + g + "</li>"; }).join("");
+          var originBadge = item.originNote ? '<span class="q-sub-tag">' + escapeHtml(item.originNote) + '</span>' : '';
           div.innerHTML =
-            '<div class="essay-head"><strong>' + item.title + '</strong>' +
-            '<button type="button" class="btn btn-outline toggle-essay-guide" data-target="' + gId + '">Hướng dẫn giải chi tiết</button></div>' +
+            '<div class="essay-head">' +
+              '<div class="essay-title-wrap"><strong>' + escapeHtml(item.title) + '</strong>' + originBadge + '</div>' +
+              '<button type="button" class="btn btn-outline toggle-essay-guide" data-target="' + gId + '">Hướng dẫn giải chi tiết</button>' +
+            '</div>' +
             item.bodyHtml +
             '<div class="essay-guide" id="' + gId + '"><ol>' + guideItems + '</ol></div>';
           essayListContainer.appendChild(div);
         });
+
         essayListContainer.querySelectorAll(".toggle-essay-guide").forEach(function (btn) {
           btn.addEventListener("click", function () {
             var el = document.getElementById(btn.getAttribute("data-target"));
@@ -1711,17 +1880,29 @@
         typeset(essayListContainer);
       }
 
+      btnToggleAllEssayGuides.addEventListener("click", function () {
+        allEssaysExpanded = !allEssaysExpanded;
+        updateEssayToggleAllBtn();
+        essayListContainer.querySelectorAll(".essay-guide").forEach(function (g) {
+          g.classList.toggle("show", allEssaysExpanded);
+        });
+        essayListContainer.querySelectorAll(".toggle-essay-guide").forEach(function (btn) {
+          btn.textContent = allEssaysExpanded ? "Ẩn hướng dẫn" : "Hướng dẫn giải chi tiết";
+        });
+        if (allEssaysExpanded) typeset(essayListContainer);
+      });
+
       function switchExam(key) {
-        if (typeof controller !== "undefined" && controller) {
+        if (controller) {
           reqSeq += 1;
           controller.abort();
           controller = null;
-          if (typeof btnGradeEssay !== "undefined" && btnGradeEssay) btnGradeEssay.disabled = false;
+          btnGradeEssay.disabled = false;
         }
-        if (typeof clearRes === "function") clearRes();
-        if (typeof hideErr === "function") hideErr();
-        if (typeof btnCancel !== "undefined" && btnCancel) btnCancel.disabled = true;
-        if (typeof statusText !== "undefined" && statusText) statusText.textContent = "";
+        clearRes();
+        hideErr();
+        btnCancel.disabled = true;
+        statusText.textContent = "";
 
         currentExamKey = key;
         var ex = window.EXAM_REGISTRY[key] || { label: key, p1: [], p2: [], p3: [], essay: [] };
@@ -1742,10 +1923,10 @@
           emptyCodeHint.textContent =
             "window.EXAM_REGISTRY." + key + " = {\n" +
             '  label: "' + ex.label + '",\n' +
-            "  p1: [ /* Phần I */ ],\n" +
-            "  p2: [ /* Phần II */ ],\n" +
-            "  p3: [ /* Phần III */ ],\n" +
-            "  essay: [ /* Phần IV */ ]\n" +
+            "  p1: [ /* Phần I: [mã, đề, đápÁnIdx, [A,B,C,D], giảiThích] */ ],\n" +
+            "  p2: [ /* Phần II: [mã, đề, [[ý, đúngSai, giảiThích]x4], diagramHtml?, desc?] */ ],\n" +
+            "  p3: [ /* Phần III: [mã, đề, gợiÝ, đápÁn, giảiThích, diagramHtml?, desc?] */ ],\n" +
+            "  essay: [ /* Phần IV: { qId, title, bodyHtml, guide: [...] } hoặc subItems */ ]\n" +
             "};";
           return;
         }
@@ -1753,7 +1934,7 @@
         emptyExamBox.classList.add("hidden");
         toolbarBox.classList.remove("hidden");
         quizSection.classList.remove("hidden");
-        renderEssaySection(ex);
+        updatePartSelectLabels(ex);
         initQuiz();
       }
 
@@ -1766,64 +1947,138 @@
         btnToggleExplains.textContent = "💡 Ẩn giải thích";
         currentFilter = "all";
         resultCard.classList.remove("show");
-        if (typeof clearRes === "function") clearRes();
-        if (typeof hideErr === "function") hideErr();
-        if (typeof btnCancel !== "undefined" && btnCancel) btnCancel.disabled = true;
+        clearRes();
+        hideErr();
+        btnCancel.disabled = true;
         btnSubmit.classList.remove("hidden");
         btnScrollUnanswered.classList.remove("hidden");
-        document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-filter") === "all"); });
+        document.querySelectorAll(".filter-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-filter") === "all");
+        });
 
-        var part = partSelect.value, doQ = shuffleQuestionsChk.checked, doOpt = shuffleOptionsChk.checked;
+        var part = partSelect.value;
+        var isMock = part === "mock";
+        var doQ = shuffleQuestionsChk.checked;
+        var doOpt = shuffleOptionsChk.checked;
+
+        btnQuickMock.classList.toggle("btn-mock-active", isMock);
+        shuffleQuestionsWrap.classList.toggle("is-muted", isMock);
+        modeBanner.className = "mode-banner" + (isMock ? " mock-mode" : "");
+        if (isMock) {
+          modeBanner.innerHTML =
+            "<span><strong>🎯 Chế độ Thi thử ngẫu nhiên (12 - 2 - 4 - 3):</strong> 12 câu TN (3,0đ) • 2 câu Đ/S (2,0đ) • 4 câu TLN (2,0đ) • 3 câu Tự luận (3,0đ: <em>Câu 1 bốc 4/8 ý; Câu 2 bốc C2/C3; Câu 3 bốc C4/C5</em>).</span>" +
+            "<span>Nhấn <em>Tạo đề mới / Làm lại</em> để sinh bộ đề khác.</span>";
+        } else {
+          modeBanner.innerHTML =
+            "<span><strong>📚 Chế độ Ôn tập đầy đủ:</strong> Gồm trọn " + (ex.p1 || []).length + " câu Phần I, " + (ex.p2 || []).length + " câu Phần II, " + (ex.p3 || []).length + " câu Phần III và " + (ex.essay || []).length + " câu Phần IV Tự luận.</span>";
+        }
+
         activeQuestions = [];
 
-        if (part === "mock") {
-          var l1m = shuffleArray(ex.p1).slice(0, 12);
+        if (isMock) {
+          var l1m = shuffleArray(ex.p1).slice(0, Math.min(12, ex.p1.length));
           l1m.forEach(function (item, idx) {
             var opts = item[3].map(function (t, i) { return { text: t, ok: i === item[2] }; });
             if (doOpt) opts = shuffleArray(opts);
-            activeQuestions.push({ exam: "Bài thi thử", part: 1, partNum: idx + 1, origLabel: "", q: item[1], options: opts, explain: item[4], userChoice: null });
+            activeQuestions.push({
+              exam: "Bài thi thử",
+              part: 1,
+              partNum: idx + 1,
+              origLabel: item[0] || "",
+              q: item[1],
+              options: opts,
+              explain: item[4],
+              userChoice: null
+            });
           });
-          var l2m = shuffleArray(ex.p2).slice(0, 2);
+
+          var l2m = shuffleArray(ex.p2).slice(0, Math.min(2, ex.p2.length));
           l2m.forEach(function (item, idx) {
             var stmts = item[2].map(function (tr) { return { text: tr[0], isTrue: tr[1], explain: tr[2], userVal: null }; });
             if (doOpt) stmts = shuffleArray(stmts);
-            activeQuestions.push({ exam: "Bài thi thử", part: 2, partNum: idx + 1, origLabel: "", q: item[1], statements: stmts });
+            activeQuestions.push({
+              exam: "Bài thi thử",
+              part: 2,
+              partNum: idx + 1,
+              origLabel: item[0] || "",
+              q: item[1],
+              statements: stmts,
+              diagramHtml: item[3] || "",
+              diagramDesc: item[4] || ""
+            });
           });
-          var l3m = shuffleArray(ex.p3).slice(0, 4);
+
+          var l3m = shuffleArray(ex.p3).slice(0, Math.min(4, ex.p3.length));
           l3m.forEach(function (item, idx) {
-            activeQuestions.push({ exam: "Bài thi thử", part: 3, partNum: idx + 1, origLabel: "", q: item[1], hint: item[2], answer: item[3], detail: item[4], diagramHtml: item[5] || "", userText: "" });
+            activeQuestions.push({
+              exam: "Bài thi thử",
+              part: 3,
+              partNum: idx + 1,
+              origLabel: item[0] || "",
+              q: item[1],
+              hint: item[2],
+              answer: item[3],
+              detail: item[4],
+              diagramHtml: item[5] || "",
+              diagramDesc: item[6] || "",
+              userText: ""
+            });
           });
-          var mockEssays = shuffleArray(ex.essay || []).slice(0, 3).map(function (e, idx) {
-            var cleanTitle = String(e.title || "").replace(/^Câu\s*\d+\.?\s*/i, "");
-            return {
-              title: "Câu " + (idx + 1) + ". " + cleanTitle,
-              bodyHtml: e.bodyHtml,
-              guide: e.guide
-            };
-          });
-          renderEssaySection({ label: "Bài thi thử", essay: mockEssays }, true);
+
+          renderEssaySection("Bài thi thử", buildMockEssays(ex), true);
         } else {
-          renderEssaySection(ex, false);
+          renderEssaySection(ex.label, buildFullEssays(ex), false);
+
           if (part === "all" || part === "1") {
             var l1 = doQ ? shuffleArray(ex.p1) : ex.p1.slice();
-            l1.forEach(function (item) {
+            l1.forEach(function (item, idx) {
               var opts = item[3].map(function (t, i) { return { text: t, ok: i === item[2] }; });
               if (doOpt) opts = shuffleArray(opts);
-              activeQuestions.push({ exam: ex.label, part: 1, origLabel: item[0], q: item[1], options: opts, explain: item[4], userChoice: null });
+              activeQuestions.push({
+                exam: ex.label,
+                part: 1,
+                partNum: idx + 1,
+                origLabel: item[0],
+                q: item[1],
+                options: opts,
+                explain: item[4],
+                userChoice: null
+              });
             });
           }
           if (part === "all" || part === "2") {
             var l2 = doQ ? shuffleArray(ex.p2) : ex.p2.slice();
-            l2.forEach(function (item) {
+            l2.forEach(function (item, idx) {
               var stmts = item[2].map(function (tr) { return { text: tr[0], isTrue: tr[1], explain: tr[2], userVal: null }; });
               if (doOpt) stmts = shuffleArray(stmts);
-              activeQuestions.push({ exam: ex.label, part: 2, origLabel: item[0], q: item[1], statements: stmts });
+              activeQuestions.push({
+                exam: ex.label,
+                part: 2,
+                partNum: idx + 1,
+                origLabel: item[0],
+                q: item[1],
+                statements: stmts,
+                diagramHtml: item[3] || "",
+                diagramDesc: item[4] || ""
+              });
             });
           }
           if (part === "all" || part === "3") {
             var l3 = doQ ? shuffleArray(ex.p3) : ex.p3.slice();
-            l3.forEach(function (item) {
-              activeQuestions.push({ exam: ex.label, part: 3, origLabel: item[0], q: item[1], hint: item[2], answer: item[3], detail: item[4], diagramHtml: item[5] || "", userText: "" });
+            l3.forEach(function (item, idx) {
+              activeQuestions.push({
+                exam: ex.label,
+                part: 3,
+                partNum: idx + 1,
+                origLabel: item[0],
+                q: item[1],
+                hint: item[2],
+                answer: item[3],
+                detail: item[4],
+                diagramHtml: item[5] || "",
+                diagramDesc: item[6] || "",
+                userText: ""
+              });
             });
           }
         }
@@ -1840,7 +2095,7 @@
         if (q.part === 1) return q.userChoice !== null ? "full" : "none";
         if (q.part === 2) {
           var c = 0; q.statements.forEach(function (s) { if (s.userVal !== null) c++; });
-          return c === 0 ? "none" : (c === 4 ? "full" : "partial");
+          return c === 0 ? "none" : (c === q.statements.length ? "full" : "partial");
         }
         return normalizeShortAnswer(q.userText).length > 0 ? "full" : "none";
       }
@@ -1858,7 +2113,7 @@
           q.statements.forEach(function (s) { if (s.userVal !== null) { ans++; if (s.userVal === s.isTrue) cor++; } });
           if (ans === 0) return { status: "skip", score: 0, max: 1, correctCount: 0 };
           var map = [0, 0.1, 0.25, 0.5, 1.0];
-          return { status: cor === 4 ? "correct" : "wrong", score: map[cor], max: 1, correctCount: cor };
+          return { status: cor === q.statements.length ? "correct" : "wrong", score: map[cor] || 0, max: 1, correctCount: cor };
         }
         var w3 = isMock ? 0.5 : 1;
         var u = normalizeShortAnswer(q.userText);
@@ -1870,13 +2125,19 @@
       function renderQuestions() {
         questionsContainer.innerHTML = "";
         var lastPart = 0, visibleCount = 0;
+        var isMockMode = partSelect.value === "mock";
 
         activeQuestions.forEach(function (qObj) {
           if (qObj.part !== lastPart && currentFilter === "all") {
             lastPart = qObj.part;
             var div = document.createElement("div");
             div.className = "section-divider";
-            div.textContent = qObj.exam + " • " + (qObj.part === 1 ? "PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN" : (qObj.part === 2 ? "PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI" : "PHẦN III: TRẢ LỜI NGẮN"));
+            var secTitle = qObj.part === 1
+              ? (isMockMode ? "PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN (12 CÂU • 3,0 ĐIỂM)" : "PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN")
+              : (qObj.part === 2
+                ? (isMockMode ? "PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI (2 CÂU • 2,0 ĐIỂM)" : "PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI")
+                : (isMockMode ? "PHẦN III: TRẢ LỜI NGẮN (4 CÂU • 2,0 ĐIỂM)" : "PHẦN III: TRẢ LỜI NGẮN"));
+            div.textContent = qObj.exam + " • " + secTitle;
             questionsContainer.appendChild(div);
           }
 
@@ -1887,17 +2148,26 @@
           var visible = true, statusHtml = "";
 
           if (isSubmitted) {
-            if (ev.status === "skip") { card.classList.add("state-skip"); statusHtml = '<span class="q-status status-skip">Chưa trả lời</span>'; if (currentFilter !== "all" && currentFilter !== "skip") visible = false; }
-            else if (ev.status === "correct") { card.classList.add("state-correct"); statusHtml = '<span class="q-status status-correct">✓ Đúng</span>'; if (currentFilter !== "all" && currentFilter !== "correct") visible = false; }
-            else { card.classList.add("state-wrong"); statusHtml = '<span class="q-status status-wrong">✗ Sai</span>'; if (currentFilter !== "all" && currentFilter !== "wrong") visible = false; }
+            if (ev.status === "skip") {
+              card.classList.add("state-skip");
+              statusHtml = '<span class="q-status status-skip">Chưa trả lời</span>';
+              if (currentFilter !== "all" && currentFilter !== "skip") visible = false;
+            } else if (ev.status === "correct") {
+              card.classList.add("state-correct");
+              statusHtml = '<span class="q-status status-correct">✓ Đúng</span>';
+              if (currentFilter !== "all" && currentFilter !== "correct") visible = false;
+            } else {
+              card.classList.add("state-wrong");
+              statusHtml = '<span class="q-status status-wrong">✗ Sai' + (qObj.part === 2 ? ' (' + ev.correctCount + '/' + qObj.statements.length + ' ý)' : '') + '</span>';
+              if (currentFilter !== "all" && currentFilter !== "wrong") visible = false;
+            }
           }
           if (!visible) card.classList.add("hidden"); else visibleCount++;
 
           var meta = document.createElement("div");
           meta.className = "q-meta";
-          var isMockMode = partSelect.value === "mock";
           var badgeLabel = isMockMode
-            ? ('Bài thi thử • Câu ' + (qObj.partNum || qObj.displayNum))
+            ? ('Bài thi thử • Câu ' + (qObj.partNum || qObj.displayNum) + (qObj.origLabel ? ' (' + qObj.origLabel + ')' : ''))
             : (qObj.exam + ' • Câu ' + qObj.displayNum + (qObj.origLabel ? ' (' + qObj.origLabel + ')' : ''));
           meta.innerHTML = '<span class="q-badge">' + badgeLabel + '</span>' + statusHtml;
           card.appendChild(meta);
@@ -1931,7 +2201,7 @@
               });
               lbl.appendChild(r);
               var lSp = document.createElement("span"); lSp.className = "option-letter"; lSp.textContent = LETTERS[oIdx] + ".";
-              var tSp = document.createElement("span"); tSp.textContent = opt.text;
+              var tSp = document.createElement("span"); tSp.className = "option-text"; tSp.textContent = opt.text;
               lbl.appendChild(lSp); lbl.appendChild(tSp);
               if (tag) { var tagSp = document.createElement("span"); tagSp.className = "option-tag"; tagSp.textContent = tag; lbl.appendChild(tagSp); }
               list.appendChild(lbl);
@@ -1939,10 +2209,15 @@
             card.appendChild(list);
             if (isSubmitted && showExplains && qObj.explain) {
               var exp = document.createElement("div"); exp.className = "explain-box";
-              exp.innerHTML = "<strong>💡 Giải thích:</strong> " + qObj.explain;
+              exp.innerHTML = "<strong>💡 Giải thích:</strong> " + escapeHtml(qObj.explain);
               card.appendChild(exp);
             }
           } else if (qObj.part === 2) {
+            if (qObj.diagramHtml) {
+              var dWrap2 = document.createElement("div");
+              dWrap2.innerHTML = qObj.diagramHtml;
+              if (dWrap2.firstElementChild) card.appendChild(dWrap2.firstElementChild);
+            }
             var tfList = document.createElement("div"); tfList.className = "tf-list";
             qObj.statements.forEach(function (st, sIdx) {
               var row = document.createElement("div"); row.className = "tf-row";
@@ -1970,17 +2245,20 @@
             if (qObj.diagramHtml) {
               var dWrap = document.createElement("div");
               dWrap.innerHTML = qObj.diagramHtml;
-              card.appendChild(dWrap.firstChild);
+              if (dWrap.firstElementChild) card.appendChild(dWrap.firstElementChild);
             }
             var sb = document.createElement("div"); sb.className = "short-box";
-            var inp = document.createElement("input"); inp.type = "text"; inp.maxLength = 6; inp.className = "short-input"; inp.value = qObj.userText; inp.disabled = isSubmitted;
+            var inp = document.createElement("input");
+            inp.type = "text"; inp.maxLength = 10; inp.placeholder = "Nhập đáp số";
+            inp.className = "short-input"; inp.value = qObj.userText; inp.disabled = isSubmitted;
             if (isSubmitted) inp.classList.add(ev.status === "correct" ? "in-ok" : "in-err");
             inp.addEventListener("input", function () { qObj.userText = inp.value; updateNavButton(qObj.idx); updateProgress(); });
+            inp.addEventListener("keydown", function (evKey) { if (evKey.key === "Enter") { evKey.preventDefault(); inp.blur(); } });
             var hSp = document.createElement("span"); hSp.className = "short-hint"; hSp.textContent = qObj.hint;
             sb.appendChild(inp); sb.appendChild(hSp); card.appendChild(sb);
             if (isSubmitted) {
               var ab = document.createElement("div"); ab.className = "short-answer-box";
-              ab.innerHTML = "<strong>Đáp án chuẩn:</strong> " + qObj.answer + (showExplains ? " • 💡 " + qObj.detail : "");
+              ab.innerHTML = "<strong>Đáp án chuẩn:</strong> " + escapeHtml(qObj.answer) + (showExplains && qObj.detail ? " • 💡 " + escapeHtml(qObj.detail) : "");
               card.appendChild(ab);
             }
           }
@@ -2008,7 +2286,11 @@
           btn.addEventListener("click", function () {
             var el = document.getElementById("q-card-" + q.idx);
             if (el && el.classList.contains("hidden")) { setFilter("all"); el = document.getElementById("q-card-" + q.idx); }
-            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+            if (el) {
+              el.scrollIntoView({ behavior: "smooth", block: "start" });
+              el.classList.add("flash-focus");
+              setTimeout(function () { el.classList.remove("flash-focus"); }, 900);
+            }
           });
           navGrid.appendChild(btn); updateNavButton(q.idx);
         });
@@ -2022,11 +2304,11 @@
       }
 
       function updateProgress() {
-        var tot = activeQuestions.length, done = 0;
-        activeQuestions.forEach(function (q) { if (isQuestionDone(q) === "full") done++; });
+        var tot = activeQuestions.length, done = countDoneQuestions();
         var pct = tot > 0 ? Math.round((done / tot) * 100) : 0;
         answeredCountText.textContent = "Đã làm: " + done + " / " + tot;
         percentText.textContent = pct + "%"; progressBar.style.width = pct + "%";
+        updateMobileDock();
       }
 
       function updateLegend() {
@@ -2047,16 +2329,18 @@
         var notFull = 0; activeQuestions.forEach(function (q) { if (isQuestionDone(q) !== "full") notFull++; });
         if (notFull > 0 && !window.confirm("Bạn còn " + notFull + " câu chưa hoàn thành đủ. Vẫn nộp bài chứ?")) return;
         isSubmitted = true; stopTimer();
-        var totalPts = 0, maxPts = 0, fullOk = 0, hasWrong = 0, skipped = 0, p1Ok = 0, p1Tot = 0, p2Ok = 0, p2Tot = 0, p3Ok = 0, p3Tot = 0;
+        var totalPts = 0, maxPts = 0, fullOk = 0, hasWrong = 0, skipped = 0;
+        var p1Ok = 0, p1Tot = 0, p1Pts = 0, p2Ok = 0, p2Tot = 0, p2Pts = 0, p3Ok = 0, p3Tot = 0, p3Pts = 0;
         activeQuestions.forEach(function (q) {
           var ev = evaluateQuestion(q); totalPts += ev.score; maxPts += ev.max;
           if (ev.status === "correct") fullOk++; else if (ev.status === "wrong") hasWrong++; else skipped++;
-          if (q.part === 1) { p1Tot++; if (ev.status === "correct") p1Ok++; }
-          else if (q.part === 2) { p2Tot += 4; p2Ok += ev.correctCount; }
-          else { p3Tot++; if (ev.status === "correct") p3Ok++; }
+          if (q.part === 1) { p1Tot++; p1Pts += ev.score; if (ev.status === "correct") p1Ok++; }
+          else if (q.part === 2) { p2Tot += q.statements.length; p2Pts += ev.score; p2Ok += ev.correctCount; }
+          else { p3Tot++; p3Pts += ev.score; if (ev.status === "correct") p3Ok++; }
         });
-        if (partSelect.value === "mock") {
-          scoreText.textContent = totalPts.toFixed(2) + " / 7.00 điểm (TN+Đ/S+TLN) • Tự luận: 3,0đ";
+        var isMock = partSelect.value === "mock";
+        if (isMock) {
+          scoreText.textContent = totalPts.toFixed(2) + " / 7.00 điểm (TN+Đ/S+TLN) • Tự luận: 3,00đ";
         } else {
           scoreText.textContent = (maxPts > 0 ? ((totalPts / maxPts) * 10).toFixed(2) : "0.00") + " / 10 điểm";
         }
@@ -2064,14 +2348,16 @@
         statWrong.textContent = "Có lỗi sai: " + hasWrong;
         statSkip.textContent = "Bỏ trống: " + skipped;
         var info = [];
-        if (p1Tot) info.push("Phần I: " + p1Ok + "/" + p1Tot + " câu");
-        if (p2Tot) info.push("Phần II: " + p2Ok + "/" + p2Tot + " ý");
-        if (p3Tot) info.push("Phần III: " + p3Ok + "/" + p3Tot + " câu");
-        partBreakdown.textContent = window.EXAM_REGISTRY[currentExamKey].label + " • Chi tiết: " + info.join(" • ");
+        if (p1Tot) info.push("Phần I: " + p1Ok + "/" + p1Tot + " câu" + (isMock ? " (" + p1Pts.toFixed(2) + "/3,00đ)" : ""));
+        if (p2Tot) info.push("Phần II: " + p2Ok + "/" + p2Tot + " ý" + (isMock ? " (" + p2Pts.toFixed(2) + "/2,00đ)" : ""));
+        if (p3Tot) info.push("Phần III: " + p3Ok + "/" + p3Tot + " câu" + (isMock ? " (" + p3Pts.toFixed(2) + "/2,00đ)" : ""));
+        info.push("Thời gian: " + formatDuration(timerSeconds));
+        partBreakdown.textContent = (isMock ? "Bài thi thử (12-2-4-3)" : window.EXAM_REGISTRY[currentExamKey].label) + " • " + info.join(" • ");
         resultCard.classList.add("show"); btnSubmit.classList.add("hidden"); btnScrollUnanswered.classList.add("hidden");
         renderQuestions();
         for (var j = 0; j < activeQuestions.length; j++) updateNavButton(j);
         updateLegend();
+        updateMobileDock();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
@@ -2079,52 +2365,63 @@
         for (var i = 0; i < activeQuestions.length; i++) {
           if (isQuestionDone(activeQuestions[i]) !== "full") {
             var el = document.getElementById("q-card-" + i);
-            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); return;
+            if (el) {
+              if (el.classList.contains("hidden")) { setFilter("all"); el = document.getElementById("q-card-" + i); }
+              el.scrollIntoView({ behavior: "smooth", block: "center" });
+              el.classList.add("flash-focus");
+              setTimeout((function (target) { return function () { target.classList.remove("flash-focus"); }; })(el), 900);
+            }
+            return;
           }
         }
         alert("Bạn đã hoàn thành tất cả các câu hỏi.");
+      });
+
+      btnMobileDockNav.addEventListener("click", function () {
+        if (sidebarBox) sidebarBox.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      btnMobileDockAction.addEventListener("click", function () {
+        if (!isSubmitted) btnSubmit.click();
+        else window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
       examTabsEl.querySelectorAll(".exam-tab").forEach(function (tab) {
         tab.addEventListener("click", function () { switchExam(tab.getAttribute("data-exam")); });
       });
       document.querySelectorAll(".filter-btn").forEach(function (b) { b.addEventListener("click", function () { setFilter(b.getAttribute("data-filter")); }); });
-      var btnQuickMock = document.getElementById("btnQuickMock");
-      if (btnQuickMock) {
-        btnQuickMock.addEventListener("click", function () {
-          partSelect.value = "mock";
-          initQuiz();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-      }
+      btnQuickMock.addEventListener("click", function () {
+        partSelect.value = "mock";
+        initQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
       btnApplyRestart.addEventListener("click", initQuiz);
       partSelect.addEventListener("change", initQuiz);
       btnRestartSide.addEventListener("click", function () { if (!isSubmitted && !window.confirm("Làm lại từ đầu?")) return; initQuiz(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
-      var FIXED_MODEL = "gemini-3.5-flash-lite", KEY_STORAGE = "hoa11_tl_gemini_key", MAX_IMGS = 6;
-      var apiKeyInput = document.getElementById("apiKeyInput"), imgInput = document.getElementById("imgInput"), galleryGrid = document.getElementById("galleryGrid"),
-          imgCount = document.getElementById("imgCount"), extraNote = document.getElementById("extraNote"), statusText = document.getElementById("statusText"),
-          errorBox = document.getElementById("errorBox"), resultBox = document.getElementById("resultBox"), btnCancel = document.getElementById("btnCancel"), btnGradeEssay = document.getElementById("btnAskTutor");
-      var images = [], controller = null, reqSeq = 0;
-
-      var quickChips = document.getElementById("quickPromptChips");
       if (quickChips) {
         quickChips.addEventListener("click", function (e) {
           var chip = e.target.closest(".quick-chip");
           if (!chip) return;
-          var promptText = chip.getAttribute("data-prompt") || "";
-          extraNote.value = promptText;
+          extraNote.value = chip.getAttribute("data-prompt") || "";
           extraNote.focus();
-          quickChips.querySelectorAll(".quick-chip").forEach(function (c) {
-            c.classList.toggle("active", c === chip);
-          });
+          quickChips.querySelectorAll(".quick-chip").forEach(function (c) { c.classList.toggle("active", c === chip); });
           statusText.textContent = "Đã điền gợi ý vào ô yêu cầu.";
         });
       }
 
-      apiKeyInput.value = localStorage.getItem(KEY_STORAGE) || "";
-      document.getElementById("btnSaveKey").addEventListener("click", function () { var v = apiKeyInput.value.trim(); if (!v) return showErr("Vui lòng nhập API Key."); localStorage.setItem(KEY_STORAGE, v); hideErr(); statusText.textContent = "Đã lưu key tạm."; });
-      document.getElementById("btnClearKey").addEventListener("click", function () { localStorage.removeItem(KEY_STORAGE); apiKeyInput.value = ""; statusText.textContent = "Đã xóa key."; });
+      apiKeyInput.value = safeGetStorage(KEY_STORAGE);
+      document.getElementById("btnSaveKey").addEventListener("click", function () {
+        var v = apiKeyInput.value.trim();
+        if (!v) return showErr("Vui lòng nhập API Key.");
+        var saved = safeSetStorage(KEY_STORAGE, v);
+        hideErr();
+        statusText.textContent = saved ? "Đã lưu key tạm." : "Trình duyệt chặn lưu localStorage; key vẫn dùng cho phiên hiện tại.";
+      });
+      document.getElementById("btnClearKey").addEventListener("click", function () {
+        safeRemoveStorage(KEY_STORAGE);
+        apiKeyInput.value = "";
+        statusText.textContent = "Đã xóa key.";
+      });
       function showErr(m) { errorBox.textContent = m; errorBox.classList.add("show"); }
       function hideErr() { errorBox.textContent = ""; errorBox.classList.remove("show"); }
 
@@ -2132,7 +2429,7 @@
         galleryGrid.innerHTML = ""; imgCount.textContent = images.length + " / " + MAX_IMGS + " ảnh";
         images.forEach(function (im, i) {
           var c = document.createElement("div"); c.className = "thumb-card";
-          c.innerHTML = '<img class="thumb-img" src="' + im.dataUrl + '" /><div class="thumb-meta"><span>Ảnh ' + (i + 1) + '</span><button type="button" class="thumb-del" data-i="' + i + '">✕</button></div>';
+          c.innerHTML = '<img class="thumb-img" src="' + im.dataUrl + '" alt="Ảnh bài làm ' + (i + 1) + '" /><div class="thumb-meta"><span>Ảnh ' + (i + 1) + '</span><button type="button" class="thumb-del" data-i="' + i + '">✕</button></div>';
           galleryGrid.appendChild(c);
         });
       }
@@ -2140,8 +2437,10 @@
       document.getElementById("btnClearImgs").addEventListener("click", function () { images = []; imgInput.value = ""; renderGallery(); });
 
       imgInput.addEventListener("change", function (e) {
-        Array.prototype.slice.call(e.target.files || []).forEach(function (file) {
-          if (images.length >= MAX_IMGS) return;
+        var files = Array.prototype.slice.call(e.target.files || []);
+        var remain = MAX_IMGS - images.length;
+        if (files.length > remain) statusText.textContent = "Chỉ nhận tối đa " + MAX_IMGS + " ảnh.";
+        files.slice(0, Math.max(0, remain)).forEach(function (file) {
           var r = new FileReader();
           r.onload = function (ev) {
             var img = new Image();
@@ -2149,7 +2448,11 @@
               if (images.length >= MAX_IMGS) return;
               var maxS = 2048, w = img.width, h = img.height;
               if (w > maxS || h > maxS) { var k = Math.min(maxS / w, maxS / h); w = Math.round(w * k); h = Math.round(h * k); }
-              var cv = document.createElement("canvas"); cv.width = w; cv.height = h; cv.getContext("2d").drawImage(img, 0, 0, w, h);
+              var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+              var ctx = cv.getContext("2d");
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
               var url = cv.toDataURL("image/jpeg", 0.9);
               images.push({ mimeType: "image/jpeg", base64: url.split(",")[1], dataUrl: url }); renderGallery();
             };
@@ -2179,15 +2482,17 @@
       btnCancel.addEventListener("click", cancelOrClearResult);
 
       btnGradeEssay.addEventListener("click", function () {
-        var key = apiKeyInput.value.trim() || localStorage.getItem(KEY_STORAGE) || "";
+        var key = apiKeyInput.value.trim() || safeGetStorage(KEY_STORAGE);
         if (!key) return showErr("Bạn chưa nhập API Key.");
         var noteVal = extraNote.value.trim();
         if (!images.length && !noteVal) return showErr("Vui lòng nhập yêu cầu chữa bài hoặc chọn ít nhất 1 ảnh bài làm.");
         hideErr(); clearRes(); reqSeq += 1; var mySeq = reqSeq; controller = new AbortController();
-        btnGradeEssay.disabled = true; btnCancel.disabled = false; statusText.textContent = images.length ? "Đang chấm bài & chữa theo yêu cầu..." : "Đang chữa bài theo yêu cầu...";
+        btnGradeEssay.disabled = true; btnCancel.disabled = false;
+        statusText.textContent = images.length ? "Đang chấm bài & chữa theo yêu cầu..." : "Đang chữa bài theo yêu cầu...";
 
         var exObj = window.EXAM_REGISTRY[currentExamKey] || { label: currentExamKey };
-        var exLabel = exObj.label || currentExamKey;
+        var isMock = partSelect.value === "mock";
+        var exLabel = (isMock ? "Bài thi thử (" + exObj.label + ")" : exObj.label) || currentExamKey;
         var noteLower = noteVal.toLowerCase();
         var hasImages = images.length > 0;
         var hasExplicitPart =
@@ -2195,71 +2500,107 @@
 
         var needP1 = /phần\s*(i|1)\b|trắc nghiệm|\bi\.\d+/i.test(noteLower);
         var needP2 = /phần\s*(ii|2)\b|đúng.*sai|\bii\.\d+/i.test(noteLower);
-        var needP3 = /phần\s*(iii|3)\b|trả lời ngắn|câu\s*4\s*trả lời|\biii\.\d+/i.test(noteLower);
-        var needP4 = /phần\s*(iv|4)\b|tự luận|câu\s*[1-3]\s*(tự luận|tl)|\biv\.\d+/i.test(noteLower);
+        var needP3 = /phần\s*(iii|3)\b|trả lời ngắn|\btln\b|câu\s*\d+\s*trả lời|\biii\.\d+/i.test(noteLower);
+        var needP4 = /phần\s*(iv|4)\b|tự luận|\btl\b|câu\s*[1-5]\s*(tự luận|tl)|\biv\.\d+/i.test(noteLower);
 
-        // Nếu không nhắc rõ phần nào và không có ảnh: đính kèm gọn để model vẫn có ngữ cảnh tối thiểu;
-        // nếu có nhắc phần cụ thể: chỉ đính kèm đúng các phần được nhắc (hoặc có ảnh thì kèm tóm tắt đề).
-        if (!hasExplicitPart && !hasImages) {
-          needP3 = true;
-          needP4 = true;
-        } else if (hasImages && !hasExplicitPart) {
-          needP1 = true;
-          needP2 = true;
-          needP3 = true;
-          needP4 = true;
+        if (!hasExplicitPart) {
+          if (hasImages) { needP1 = needP2 = needP3 = needP4 = true; }
+          else { needP3 = true; needP4 = true; }
+        } else if (!needP1 && !needP2 && !needP3 && !needP4) {
+          needP1 = needP2 = needP3 = needP4 = true;
         }
 
         var TF_LABELS = ["a", "b", "c", "d"];
         var OPT_LABELS = ["A", "B", "C", "D"];
-        var ctxObj = { exam: exLabel, strict_verbatim: true };
+        var ctxObj = {
+          exam: exLabel,
+          che_do_dang_mo: isMock ? "Thi thử (12 TN - 2 Đ/S - 4 TLN - 3 TL)" : "Đầy đủ",
+          strict_verbatim: true
+        };
+
         if (needP1) {
-          ctxObj.phan_I_trac_nghiem = (exObj.p1 || []).map(function (q) {
-            return {
-              ma: q[0],
-              de: q[1],
-              lua_chon: (q[3] || []).map(function (opt, idx) { return (OPT_LABELS[idx] || idx) + ". " + opt; }),
-              dap_an_dung: OPT_LABELS[q[2]] || q[2],
-              giai_thich: q[4] || ""
-            };
-          });
-        }
-        if (needP2) {
-          ctxObj.phan_II_dung_sai = (exObj.p2 || []).map(function (q) {
-            return {
-              ma: q[0],
-              de: q[1],
-              menh_de: (q[2] || []).map(function (st, idx) {
+          var p1Src = isMock ? activeQuestions.filter(function (q) { return q.part === 1; }) : null;
+          ctxObj.phan_I_trac_nghiem = p1Src
+            ? p1Src.map(function (q) {
+                var ansIdx = 0;
+                q.options.forEach(function (o, idx) { if (o.ok) ansIdx = idx; });
                 return {
-                  y: TF_LABELS[idx] || String(idx + 1),
-                  noi_dung: st[0],
-                  dap_an: st[1] ? "Đúng" : "Sai",
-                  giai_thich: st[2] || ""
+                  cau_hien_thi: q.partNum,
+                  ma_goc: q.origLabel,
+                  de: q.q,
+                  lua_chon: q.options.map(function (o, idx) { return OPT_LABELS[idx] + ". " + o.text; }),
+                  dap_an_dung: OPT_LABELS[ansIdx],
+                  giai_thich: q.explain || ""
                 };
               })
+            : (exObj.p1 || []).map(function (q) {
+                return {
+                  ma: q[0],
+                  de: q[1],
+                  lua_chon: (q[3] || []).map(function (opt, idx) { return (OPT_LABELS[idx] || idx) + ". " + opt; }),
+                  dap_an_dung: OPT_LABELS[q[2]] || q[2],
+                  giai_thich: q[4] || ""
+                };
+              });
+        }
+        if (needP2) {
+          var p2Src = isMock ? activeQuestions.filter(function (q) { return q.part === 2; }) : null;
+          ctxObj.phan_II_dung_sai = p2Src
+            ? p2Src.map(function (q) {
+                return {
+                  cau_hien_thi: q.partNum,
+                  ma_goc: q.origLabel,
+                  de: q.q,
+                  mo_ta_hinh: q.diagramDesc || "",
+                  menh_de: q.statements.map(function (st, idx) {
+                    return { y: TF_LABELS[idx], noi_dung: st.text, dap_an: st.isTrue ? "Đúng" : "Sai", giai_thich: st.explain || "" };
+                  })
+                };
+              })
+            : (exObj.p2 || []).map(function (q) {
+                return {
+                  ma: q[0],
+                  de: q[1],
+                  mo_ta_hinh: q[4] || "",
+                  menh_de: (q[2] || []).map(function (st, idx) {
+                    return { y: TF_LABELS[idx] || String(idx + 1), noi_dung: st[0], dap_an: st[1] ? "Đúng" : "Sai", giai_thich: st[2] || "" };
+                  })
+                };
+              });
+        }
+        if (needP3) {
+          var p3Src = isMock ? activeQuestions.filter(function (q) { return q.part === 3; }) : null;
+          ctxObj.phan_III_tra_loi_ngan = p3Src
+            ? p3Src.map(function (q) {
+                return { cau_hien_thi: q.partNum, ma_goc: q.origLabel, de: q.q, mo_ta_hinh: q.diagramDesc || "", dap_an: q.answer, giai_thich: q.detail || "" };
+              })
+            : (exObj.p3 || []).map(function (q) {
+                return { ma: q[0], de: q[1], mo_ta_hinh: q[6] || "", dap_an: q[3], giai_thich: q[4] || "" };
+              });
+        }
+        if (needP4) {
+          var essList = currentEssays.length ? currentEssays : buildFullEssays(exObj);
+          ctxObj.phan_IV_tu_luan = essList.map(function (e, i) {
+            return {
+              cau_hien_thi: i + 1,
+              tieu_de: e.title,
+              ghi_chu: e.originNote || "",
+              noi_dung: (e.bodyHtml || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
             };
           });
         }
-        if (needP3) {
-          ctxObj.phan_III_tra_loi_ngan = (exObj.p3 || []).map(function (q) {
-            return { ma: q[0], de: q[1], dap_an: q[3], giai_thich: q[4] || "" };
-          });
-        }
-        if (needP4) {
-          ctxObj.phan_IV_tu_luan = (exObj.essay || []).map(function (e, i) {
-            return { cau: i + 1, tieu_de: e.title, noi_dung: (e.bodyHtml || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() };
-          });
-        }
+
         var examContext = JSON.stringify(ctxObj);
         var instruction =
           "Bạn là giáo viên Hóa học 11. Hãy hỗ trợ học sinh với " + exLabel + ". " +
           "QUY TẮC BẮT BUỘC: Giữ NGUYÊN VĂN đề bài, các phương án A/B/C/D và từng mệnh đề a/b/c/d trong Dữ liệu đề tham chiếu; KHÔNG tự ý viết lại, đổi thứ tự, thêm ý mới hay tự sửa đáp án Đúng/Sai của đề. " +
-          (images.length
+          (hasImages
             ? "Có đính kèm ảnh bài làm: hãy chấm trung thực các chỗ mờ/gạch xóa, không tự ý sửa đề, đồng thời đáp ứng yêu cầu bên dưới. "
-            : "Học sinh không gửi ảnh bài làm; hãy chữa/hướng dẫn trực tiếp các câu hỏi được yêu cầu trong đề (gồm cả Phần I, II, III và IV nếu được nhắc tới). ") +
+            : "Học sinh không gửi ảnh bài làm; hãy chữa/hướng dẫn trực tiếp các câu hỏi được yêu cầu trong đề đang hiển thị. ") +
           "Trình bày từng bước rõ ràng, dễ hiểu (có thể nêu hướng dẫn cách làm trước khi chốt đáp số nếu phù hợp)." +
           (noteVal ? "\nYêu cầu của học sinh: " + noteVal : "") +
           "\nDữ liệu đề tham chiếu: " + examContext;
+
         var parts = [{ text: instruction }]
           .concat(images.map(function (im) { return { inline_data: { mime_type: im.mimeType, data: im.base64 } }; }));
 
@@ -2275,8 +2616,19 @@
             resultBox.innerHTML = renderMarkdownSafe(rawOut);
             resultBox.classList.add("show"); typeset(resultBox); statusText.textContent = "Đã chấm xong."; btnCancel.disabled = false;
           })
-          .catch(function (err) { if (mySeq !== reqSeq) return; if (err.name !== "AbortError") showErr("Lỗi API: " + err.message); })
-          .finally(function () { if (mySeq !== reqSeq) return; controller = null; btnGradeEssay.disabled = false; btnCancel.disabled = !resultBox.classList.contains("show") && !resultBox.innerHTML.trim(); });
+          .catch(function (err) {
+            if (mySeq !== reqSeq) return;
+            if (err.name !== "AbortError") {
+              showErr("Lỗi API: " + err.message);
+              statusText.textContent = "Yêu cầu thất bại.";
+            }
+          })
+          .finally(function () {
+            if (mySeq !== reqSeq) return;
+            controller = null;
+            btnGradeEssay.disabled = false;
+            btnCancel.disabled = !resultBox.classList.contains("show") && !errorBox.classList.contains("show");
+          });
       });
 
       switchExam("exam1");
