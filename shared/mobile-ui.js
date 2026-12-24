@@ -19,6 +19,10 @@
     // Trang không có bảng điều hướng câu hỏi: không can thiệp.
     if (!layout || !sidebar) return;
 
+        // Trang đã có hệ thống điều hướng điện thoại riêng
+    // thì không khởi tạo thêm giao diện trùng lặp.
+    if (document.querySelector("#btnMobileDockNav")) return;
+
     document.body.classList.add("shared-mobile-ui");
 
     let backdrop = document.querySelector(".shared-mobile-backdrop");
