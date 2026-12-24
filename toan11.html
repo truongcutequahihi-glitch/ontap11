@@ -39,6 +39,7 @@
       --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: clip; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
@@ -52,9 +53,25 @@
       padding: 18px 16px;
     }
     .header-inner { max-width: 1220px; margin: 0 auto; }
-    .header h1 { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+    .header h1 { font-size: 1.28rem; font-weight: 700; margin-bottom: 4px; }
     .header p { font-size: 0.88rem; opacity: 0.92; }
     .container { max-width: 1220px; margin: 16px auto 0; padding: 0 16px; }
+    .container, .quiz-layout, .quiz-layout > *, .toolbar, .toolbar-group, .section-divider, .q-card, .essay-card, .essay-item, .sub-grader-box {
+      max-width: 100%;
+      min-width: 0;
+    }
+    .section-divider, .q-title, .q-meta, .essay-head, .essay-item, .essay-guide {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 4px 0;
+    }
 
     /* Thanh chọn Đề minh họa 1 / 2 / 3 */
     .exam-switcher {
@@ -139,17 +156,20 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
+      text-decoration: none;
     }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
     .btn-success { background: var(--success); color: #fff; }
-    .btn-success:hover { background: #15803d; }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { background: #f8fafc; }
+    .btn-outline:hover:not(:disabled) { background: #f8fafc; }
     .quick-chip.active { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary); font-weight: 700; }
     .btn-danger-outline { background: #fff; color: var(--danger); border: 1px solid #fecaca; }
-    .btn-danger-outline:hover { background: var(--danger-soft); }
+    .btn-danger-outline:hover:not(:disabled) { background: var(--danger-soft); }
 
     .empty-exam-box {
       background: var(--card);
@@ -182,10 +202,6 @@
       gap: 18px;
       align-items: start;
     }
-    @media (max-width: 920px) {
-      .quiz-layout { grid-template-columns: 1fr; }
-      .sidebar { order: -1; position: static !important; }
-    }
     .sidebar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -194,6 +210,7 @@
       box-shadow: var(--shadow);
       position: sticky;
       top: 16px;
+      scroll-margin-top: 14px;
     }
     .sidebar-header {
       display: flex;
@@ -284,7 +301,7 @@
       gap: 12px;
       margin-bottom: 12px;
     }
-    .score-big { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .score-big { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
     .stats-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .stat-pill { padding: 5px 11px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; }
     .stat-correct { background: var(--success-soft); color: var(--success); }
@@ -319,6 +336,11 @@
       border-radius: 10px;
       font-weight: 700;
       border-left: 5px solid var(--primary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
     .q-card {
       background: var(--card);
@@ -327,7 +349,9 @@
       padding: 16px 18px;
       box-shadow: var(--shadow);
       scroll-margin-top: 18px;
+      transition: box-shadow 0.25s;
     }
+    .q-card.flash-focus { box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.35); }
     .q-card.state-correct { border-left: 5px solid var(--success); }
     .q-card.state-wrong { border-left: 5px solid var(--danger); }
     .q-card.state-skip { border-left: 5px solid var(--warning); }
@@ -368,9 +392,10 @@
     .option-item.selected { border-color: var(--primary); background: var(--primary-soft); }
     .option-item.opt-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
     .option-item.opt-wrong { border-color: var(--danger); background: var(--danger-soft); }
-    .option-item input { margin-top: 4px; accent-color: var(--primary); }
+    .option-item input { margin-top: 4px; accent-color: var(--primary); flex-shrink: 0; }
     .option-item.disabled { cursor: default; }
-    .option-letter { font-weight: 700; min-width: 20px; }
+    .option-letter { font-weight: 700; min-width: 20px; flex-shrink: 0; }
+    .option-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
     .option-tag { margin-left: auto; font-size: 0.78rem; font-weight: 700; white-space: nowrap; padding-left: 8px; }
 
     .explain-box {
@@ -397,7 +422,7 @@
     }
     .tf-row.tf-ok { border-color: var(--success); background: var(--success-soft); }
     .tf-row.tf-err { border-color: var(--danger); background: var(--danger-soft); }
-    .tf-text { flex: 1; font-size: 0.94rem; }
+    .tf-text { flex: 1; min-width: 0; font-size: 0.94rem; overflow-wrap: anywhere; }
     .tf-text strong { color: var(--primary); margin-right: 4px; }
     .tf-btns { display: flex; gap: 6px; flex-shrink: 0; }
     .tf-btn {
@@ -417,10 +442,6 @@
     .tf-feedback.ok { color: var(--success); }
     .tf-feedback.err { color: var(--danger); }
     .tf-explain { font-size: 0.84rem; color: #1e3a8a; margin-top: 3px; }
-    @media (max-width: 600px) {
-      .tf-row { flex-direction: column; align-items: stretch; }
-      .tf-btns { justify-content: flex-end; }
-    }
 
     .short-box { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
     .short-input {
@@ -428,7 +449,7 @@
       padding: 10px 12px;
       font-size: 1.08rem;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
       text-align: center;
       border: 2px solid var(--border);
       border-radius: 9px;
@@ -455,6 +476,7 @@
       padding: 18px;
       box-shadow: var(--shadow);
       margin-top: 18px;
+      scroll-margin-top: 18px;
     }
     .essay-item {
       border: 1px solid var(--border);
@@ -535,6 +557,18 @@
       overflow-x: auto;
     }
     .result-box.show { display: block; }
+    .result-box table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      font-size: 0.88rem;
+    }
+    .result-box th, .result-box td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+    }
+    .result-box th { background: #f8fafc; font-weight: 700; }
     .error-box {
       display: none;
       margin-top: 10px;
@@ -555,26 +589,106 @@
       background: var(--blue-soft);
       color: var(--blue);
     }
-    @media (max-width: 640px) {
-      .key-row { grid-template-columns: 1fr; }
-    }
     .diagram-box {
       margin: 10px 0 12px;
-      padding: 10px;
+      padding: 10px 12px;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 10px;
-      display: inline-flex;
+      display: flex;
+      width: 100%;
+      max-width: 390px;
       flex-direction: column;
       align-items: center;
       gap: 6px;
     }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
     .diagram-caption {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
       text-align: center;
     }
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.08);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mobile-dock-info {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .mobile-dock-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mobile-dock-btns .btn {
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      min-height: 36px;
+    }
     .hidden { display: none !important; }
+
+    @media (max-width: 920px) {
+      body { padding-bottom: 86px; }
+      .quiz-layout { grid-template-columns: 1fr; }
+      .sidebar { order: -1; position: static !important; }
+      .nav-grid { max-height: 190px !important; }
+      .mobile-dock { display: flex; }
+    }
+    @media (max-width: 768px) {
+      .header { padding: 14px; }
+      .header h1 { font-size: 1.08rem; line-height: 1.35; }
+      .header p { font-size: 0.82rem; }
+      .container { padding: 0 12px; }
+      .exam-tabs { width: 100%; }
+      .exam-tab { flex: 1 1 auto; text-align: center; padding: 8px 10px; font-size: 0.84rem; }
+      .toolbar-group { width: 100%; }
+      select.part-select, .input, .textarea, .short-input { font-size: 16px; }
+      select.part-select { width: 100%; }
+      .btn { min-height: 40px; }
+      .q-card, .essay-card { padding: 14px; }
+      .score-big { font-size: 1.35rem; }
+    }
+    @media (max-width: 640px) {
+      .key-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .tf-row { flex-direction: column; align-items: stretch; }
+      .tf-btns { justify-content: flex-end; }
+      .tf-btn { min-height: 38px; padding: 8px 14px; }
+      .option-item { flex-wrap: wrap; }
+      .option-tag {
+        flex-basis: 100%;
+        margin-left: 0;
+        padding-left: 28px;
+        margin-top: 2px;
+        white-space: normal;
+      }
+    }
+    @media (max-width: 420px) {
+      .nav-grid { grid-template-columns: repeat(4, 1fr); }
+      .nav-item { height: 38px; font-size: 0.82rem; }
+      .short-input { width: 100%; max-width: 210px; }
+    }
   </style>
 </head>
 <body>
@@ -599,7 +713,7 @@
     <div class="toolbar" id="toolbarBox">
       <div class="toolbar-group">
         <select id="partSelect" class="part-select">
-          <option value="all">Tất cả 3 phần trắc nghiệm (18 câu)</option>
+          <option value="all">Tất cả 3 phần trắc nghiệm (18 câu • 7,00đ)</option>
           <option value="1">Phần I: Trắc nghiệm nhiều lựa chọn (12 câu)</option>
           <option value="2">Phần II: Trắc nghiệm Đúng / Sai (2 câu - 8 ý)</option>
           <option value="3">Phần III: Câu hỏi Trả lời ngắn (4 câu)</option>
@@ -620,13 +734,7 @@
     <section class="empty-exam-box hidden" id="emptyExamBox">
       <h2 id="emptyExamTitle">Đề minh họa 2 — Khung bỏ trống</h2>
       <p>Mục này đã được tạo sẵn khung chờ. Khi có đề mới, bạn chỉ cần dán dữ liệu vào đúng slot tương ứng trong <code>window.EXAM_REGISTRY</code>.</p>
-      <div class="code-hint" id="emptyCodeHint">window.EXAM_REGISTRY.exam2 = {
-  label: "Đề minh họa 2",
-  p1: [ /* Phần I: [mã, câu hỏi, đáp ánIdx, [A,B,C,D], giải thích] */ ],
-  p2: [ /* Phần II: [mã, câu hỏi, [[ý, đúngSai, giải thích], ...]] */ ],
-  p3: [ /* Phần III: [mã, câu hỏi, gợi ý, đáp án, giải thích] */ ],
-  essay: [ /* Phần IV: { title, bodyHtml, guide: ["..."] } */ ]
-};</div>
+      <div class="code-hint" id="emptyCodeHint"></div>
     </section>
 
     <div id="quizSection">
@@ -634,12 +742,12 @@
         <div class="result-top">
           <div>
             <div style="font-size: 0.82rem; color: var(--muted); font-weight: 700;" id="resultExamLabel">KẾT QUẢ (PHẦN I–III)</div>
-            <div class="score-big" id="scoreText">0.00 / 10 điểm</div>
+            <div class="score-big" id="scoreText">0.00 / 7.00 điểm</div>
           </div>
           <div class="stats-row">
             <span class="stat-pill stat-correct" id="statCorrect">Đúng hoàn toàn: 0</span>
             <span class="stat-pill stat-wrong" id="statWrong">Có lỗi sai: 0</span>
-            <span class="stat-pill stat-skip" id="statSkip">Chưa làm: 0</span>
+            <span class="stat-pill stat-skip" id="statSkip">Bỏ trống: 0</span>
           </div>
         </div>
         <div class="part-breakdown" id="partBreakdown"></div>
@@ -656,7 +764,7 @@
 
       <div class="quiz-layout">
         <div id="questionsContainer" class="questions-list"></div>
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebarBox">
           <div class="sidebar-header">
             <strong>Danh sách câu hỏi</strong>
             <span class="timer-badge" id="timerDisplay">00:00</span>
@@ -673,6 +781,7 @@
           <div class="sidebar-actions">
             <button class="btn btn-success" id="btnSubmit" type="button">✔ Nộp bài &amp; Chấm điểm</button>
             <button class="btn btn-outline" id="btnScrollUnanswered" type="button">↓ Đến câu chưa làm</button>
+            <a class="btn btn-outline" href="#phan-iv-tu-luan">📝 Xuống Phần IV Tự luận</a>
             <button class="btn btn-danger-outline" id="btnRestartSide" type="button">↻ Làm lại bài</button>
           </div>
         </aside>
@@ -680,8 +789,9 @@
 
       <!-- PHẦN IV: TỰ LUẬN -->
       <section class="essay-card" id="phan-iv-tu-luan">
-        <div class="section-divider" style="margin-bottom:14px;" id="essayDivider">
-          ĐỀ MINH HỌA 1 — PHẦN IV: TỰ LUẬN (3,0 ĐIỂM)
+        <div class="section-divider" style="margin-bottom:14px;">
+          <span id="essayDividerText">ĐỀ MINH HỌA 1 — PHẦN IV: TỰ LUẬN (3,0 ĐIỂM)</span>
+          <button type="button" class="btn btn-outline" id="btnToggleAllEssayGuides" style="padding:5px 11px;font-size:0.8rem;">📖 Mở tất cả hướng dẫn</button>
         </div>
         <div id="essayListContainer"></div>
 
@@ -719,6 +829,14 @@
           <div class="result-box" id="resultBox"></div>
         </div>
       </section>
+
+      <div class="mobile-dock" id="mobileDock">
+        <span class="mobile-dock-info" id="mobileDockStatus">00:00 • 0/18</span>
+        <div class="mobile-dock-btns">
+          <button type="button" class="btn btn-outline" id="btnMobileDockNav">Bảng câu</button>
+          <button type="button" class="btn btn-success" id="btnMobileDockAction">✔ Nộp bài</button>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -746,7 +864,7 @@
               "$x = \\frac{3\\pi}{4} + k2\\pi$ hoặc $x = \\frac{-3\\pi}{4} + k2\\pi$",
               "$x = \\frac{5\\pi}{4} + k2\\pi$ hoặc $x = \\frac{-5\\pi}{4} + k2\\pi$",
               "$x = \\frac{\\pi}{4} + k2\\pi$ hoặc $x = \\frac{-\\pi}{4} + k2\\pi$"
-            ], "$\\cos x = -\\frac{\\sqrt{2}}{2} = \\cos\\left(\\pm \\frac{3\\pi}{4}\\right)$."],
+            ], "$\\cos x = -\\frac{\\sqrt{2}}{2} = \\cos\\left(\\pm \\frac{3\\pi}{4}\\right)$ nên $x = \\pm\\frac{3\\pi}{4} + k2\\pi$."],
             ["I.4", "Cho dãy số $(u_n)$ bởi $u_n = 3 + 4n^2$, $n \\in \\mathbb{N}^*$. Khi đó $u_5$ bằng:", 0, [
               "$103$", "$23$", "$503$", "$-97$"
             ], "$u_5 = 3 + 4 \\cdot 5^2 = 3 + 100 = 103$."],
@@ -758,76 +876,76 @@
             ], "Độ dài nhóm $= 2 - 0 = 2$."],
             ["I.7", "Bảng chiều cao lớp 11A: $[145;150):7, [150;155):14, [155;160):10, [160;165):10, [165;170):9$. Mốt của mẫu số liệu là:", 2, [
               "$M_o = 14$", "$M_o \\approx 146,8$", "$M_o \\approx 153,18$", "$M_o \\approx 151,7$"
-            ], "Nhóm mốt $[150;155)$ có tần số lớn nhất là $14$."],
+            ], "Nhóm mốt $[150;155)$ có tần số lớn nhất $14$: $M_o = 150 + \\frac{14-7}{(14-7)+(14-10)}\\cdot 5 = 150 + \\frac{35}{11} \\approx 153,18$."],
             ["I.8", "Cho hình chóp $S.ABCD$, đáy $ABCD$ là hình bình hành tâm $O$. Giao tuyến của $(SAC)$ và $(SAD)$ là:", 2, [
               "$SO$", "$SD$", "$SA$", "$SB$"
-            ], "Hai mặt phẳng có điểm chung $S$ và nằm trên các cạnh/mặt chứa $SA$."],
+            ], "Hai mặt phẳng $(SAC)$ và $(SAD)$ có hai điểm chung phân biệt là $S$ và $A$ nên giao tuyến là $SA$."],
             ["I.9", "Cho tứ diện $ABCD$. Gọi $I, J$ là trọng tâm $\\triangle ABC, \\triangle ABD$. Đường thẳng $IJ$ song song với:", 1, [
               "$AC$", "$CD$", "$CM$", "$DB$"
-            ], "Theo định lý Thales trong $\\triangle SCD$, $IJ \\parallel CD$."],
+            ], "Gọi $M$ là trung điểm của $AB$. Trong $\\triangle MCD$ có $\\frac{MI}{MC} = \\frac{MJ}{MD} = \\frac{1}{3}$ nên theo định lý Thales đảo thì $IJ \\parallel CD$."],
             ["I.10", "Cho hình chóp $S.ABCD$ đáy hình bình hành. Đường thẳng $AD$ song song với mặt phẳng nào?", 2, [
               "$(SAD)$", "$(SCD)$", "$(SBC)$", "$(SAB)$"
-            ], "$AD \\parallel BC$ và $BC \\subset (SBC)$ nên $AD \\parallel (SBC)$."],
+            ], "$AD \\parallel BC$, $BC \\subset (SBC)$ và $AD \\not\\subset (SBC)$ nên $AD \\parallel (SBC)$."],
             ["I.11", "Giới hạn $\\lim_{n \\to +\\infty} \\frac{n^2 - n + 3}{n^3 + 2n}$ bằng:", 1, [
               "$\\frac{1}{3}$", "$0$", "$\\frac{1}{2}$", "$-\\frac{1}{2}$"
-            ], "Bậc tử nhỏ hơn bậc mẫu nên giới hạn bằng $0$."],
+            ], "Bậc tử ($2$) nhỏ hơn bậc mẫu ($3$) nên giới hạn bằng $0$."],
             ["I.12", "Cho $f_1(x)=2x^3-3x+1, f_2(x)=\\frac{3x+1}{x-2}, f_3(x)=\\cos x+3, f_4(x)=\\tan x$. Có bao nhiêu hàm liên tục trên $\\mathbb{R}$?", 1, [
               "$1$", "$2$", "$3$", "$4$"
-            ], "Chỉ có $f_1$ và $f_3$ liên tục trên toàn bộ $\\mathbb{R}$."]
+            ], "Chỉ có $f_1(x)$ (hàm đa thức) và $f_3(x)$ (hàm lượng giác $\\cos x + 3$) liên tục trên toàn bộ $\\mathbb{R}$."]
           ],
           p2: [
             ["II.1", "Bảng số liệu người xem phim: $[10;20):6, [20;30):12, [30;40):16, [40;50):7, [50;60):2$. Mỗi nhận định sau Đúng hay Sai?", [
-              ["Cỡ mẫu của mẫu số liệu trên là $43$.", true, "$6+12+16+7+2 = 43$."],
-              ["Độ tuổi ít xem phim nhất thuộc nhóm $[50;60)$.", true, "Tần số nhỏ nhất là $2$ ở $[50;60)$."],
-              ["Giá trị trung bình của mẫu số liệu trên là $30,35$.", false, "Tính lại giá trị đại diện từng nhóm để đối chiếu."],
-              ["Độ tuổi thích xem phim nhất là $31$ tuổi.", true, "Nhóm mốt $[30;40)$ có tần số cao nhất là $16$."]
+              ["Cỡ mẫu của mẫu số liệu trên là $43$.", true, "$n = 6 + 12 + 16 + 7 + 2 = 43$."],
+              ["Độ tuổi ít xem phim nhất thuộc nhóm $[50;60)$.", true, "Tần số nhỏ nhất là $2$ thuộc nhóm $[50;60)$."],
+              ["Giá trị trung bình của mẫu số liệu trên là $30,35$.", false, "$\\bar{x} = \\frac{15\\cdot 6 + 25\\cdot 12 + 35\\cdot 16 + 45\\cdot 7 + 55\\cdot 2}{43} = \\frac{1375}{43} \\approx 31,98 \\neq 30,35$."],
+              ["Độ tuổi thích xem phim nhất là $31$ tuổi.", false, "Nhóm mốt $[30;40)$ có $M_o = 30 + \\frac{16-12}{(16-12)+(16-7)}\\cdot 10 = 30 + \\frac{40}{13} \\approx 33,08 \\neq 31$ tuổi."]
             ]],
             ["II.2", "Cho hàm số $f(x) = -\\frac{x}{2}$ khi $x \\le 1$ và $f(x) = \\frac{x^2-3x+2}{x^2-1}$ khi $x > 1$. Mỗi nhận định sau Đúng hay Sai?", [
-              ["$f(1) = -\\frac{1}{2}$.", true, "Thay $x=1$ vào nhánh đầu được $-1/2$."],
-              ["$\\lim_{x \\to 1^-} f(x) = \\frac{1}{2}$.", false, "Giới hạn trái bằng $-1/2$."],
-              ["$\\lim_{x \\to 1^+} f(x) = -\\frac{1}{2}$.", true, "Rút gọn $(x-2)/(x+1)$ tại $x \\to 1^+$ được $-1/2$."],
-              ["Hàm số $y = f(x)$ gián đoạn tại $x = 1$.", false, "Giới hạn trái, phải và $f(1)$ đều bằng $-1/2$ nên liên tục."]
+              ["$f(1) = -\\frac{1}{2}$.", true, "Thay $x=1$ vào nhánh $x \\le 1$ được $f(1) = -\\frac{1}{2}$."],
+              ["$\\lim_{x \\to 1^-} f(x) = \\frac{1}{2}$.", false, "Giới hạn trái $\\lim_{x \\to 1^-} \\left(-\\frac{x}{2}\\right) = -\\frac{1}{2} \\neq \\frac{1}{2}$."],
+              ["$\\lim_{x \\to 1^+} f(x) = -\\frac{1}{2}$.", true, "Rút gọn $\\frac{(x-1)(x-2)}{(x-1)(x+1)} = \\frac{x-2}{x+1}$, tại $x \\to 1^+$ được $-\\frac{1}{2}$."],
+              ["Hàm số $y = f(x)$ gián đoạn tại $x = 1$.", false, "Vì $\\lim_{x \\to 1^-} f(x) = \\lim_{x \\to 1^+} f(x) = f(1) = -\\frac{1}{2}$ nên hàm số liên tục tại $x = 1$."]
             ]]
           ],
           p3: [
             ["III.1", "Cho cấp số nhân $(u_n)$ có $u_1 = 5$, $q = -2$. Tìm $u_6$.", "Nhập số nguyên", "-160", "$u_6 = 5 \\cdot (-2)^5 = -160$."],
-            ["III.2", "Có bao nhiêu giá trị nguyên của tham số $m$ để phương trình $\\sin x - m = 1$ có nghiệm?", "Nhập số nguyên", "3", "$-1 \\le m + 1 \\le 1 \\iff -2 \\le m \\le 0$ (3 giá trị)."],
-            ["III.3", "Tính giới hạn $\\lim_{x \\to 0} \\dfrac{4x}{3 - \\sqrt{9 + x}}$ (từ phần viết tay trên ảnh đề).", "Nhập số nguyên", "-24", "Nhân liên hợp mẫu: $\\lim_{x \\to 0} \\dfrac{4x(3 + \\sqrt{9+x})}{-x} = -4(3 + 3) = -24$."],
-            ["III.4", "Cho tam giác đều $ABC$ có cạnh bằng $2$. Nối trung điểm các cạnh liên tiếp đến vô hạn. Tổng diện tích tất cả các tam giác đều (làm tròn đến hàng phần trăm) là:", "Nhập số thập phân", "2,31", "$S_1 = \\sqrt{3}, q = \\frac{1}{4} \\Rightarrow S = \\frac{4\\sqrt{3}}{3} \\approx 2,31$.", "<div class=\"diagram-box\" aria-label=\"H\u00ecnh minh h\u1ecda tam gi\u00e1c \u0111\u1ec1u ABC v\u00e0 c\u00e1c tam gi\u00e1c n\u1ed1i trung \u0111i\u1ec3m\">\n  <svg viewBox=\"0 0 420 365\" width=\"360\" height=\"312\" xmlns=\"http://www.w3.org/2000/svg\">\n    <polygon points=\"210.0,26.0 36.0,326.0 384.0,326.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2.4\" />\n    <polygon points=\"210.0,326.0 297.0,176.0 123.0,176.0\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\" />\n    <polygon points=\"210.0,176.0 166.5,251.0 253.5,251.0\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.8\" />\n    <polygon points=\"210.0,251.0 231.8,213.5 188.2,213.5\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.6\" />\n\n    <text x=\"210.0\" y=\"18.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">A</text>\n    <text x=\"24.0\" y=\"340.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">B</text>\n    <text x=\"396.0\" y=\"340.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">C</text>\n\n    <text x=\"210.0\" y=\"344.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f766e\">A\u2081</text>\n    <text x=\"313.0\" y=\"172.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f766e\">B\u2081</text>\n    <text x=\"107.0\" y=\"172.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f766e\">C\u2081</text>\n\n    <text x=\"210.0\" y=\"169.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">A\u2082</text>\n    <text x=\"152.5\" y=\"262.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">B\u2082</text>\n    <text x=\"267.5\" y=\"262.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">C\u2082</text>\n\n    <text x=\"210.0\" y=\"265.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#b45309\">A\u2083</text>\n    <text x=\"244.8\" y=\"211.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#b45309\">B\u2083</text>\n    <text x=\"175.2\" y=\"211.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#b45309\">C\u2083</text>\n  </svg>\n  <div class=\"diagram-caption\">H\u00ecnh minh h\u1ecda: $\\triangle ABC$ v\u00e0 c\u00e1c tam gi\u00e1c \u0111\u1ec1u n\u1ed1i trung \u0111i\u1ec3m $A_1B_1C_1, A_2B_2C_2, A_3B_3C_3, \\dots$</div>\n</div>"]
+            ["III.2", "Có bao nhiêu giá trị nguyên của tham số $m$ để phương trình $\\sin x - m = 1$ có nghiệm?", "Nhập số nguyên", "3", "$-1 \\le m + 1 \\le 1 \\iff -2 \\le m \\le 0 \\Rightarrow m \\in \\{-2;-1;0\\}$ (3 giá trị)."],
+            ["III.3", "Tính giới hạn $\\lim_{x \\to 0} \\dfrac{4x}{3 - \\sqrt{9 + x}}$.", "Nhập số nguyên", "-24", "Nhân liên hợp mẫu: $\\lim_{x \\to 0} \\dfrac{4x(3 + \\sqrt{9+x})}{-x} = -4(3 + 3) = -24$."],
+            ["III.4", "Cho tam giác đều $ABC$ có cạnh bằng $2$. Nối trung điểm các cạnh liên tiếp đến vô hạn. Tổng diện tích tất cả các tam giác đều (làm tròn đến hàng phần trăm) là:", "Nhập số thập phân", "2,31", "$S_1 = \\sqrt{3}, q = \\frac{1}{4} \\Rightarrow S = \\frac{4\\sqrt{3}}{3} \\approx 2,31$.", "<div class=\"diagram-box\" aria-label=\"Hình minh họa tam giác đều ABC và các tam giác nối trung điểm\">\n  <svg viewBox=\"0 0 420 365\" xmlns=\"http://www.w3.org/2000/svg\">\n    <polygon points=\"210.0,26.0 36.0,326.0 384.0,326.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2.4\" />\n    <polygon points=\"210.0,326.0 297.0,176.0 123.0,176.0\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\" />\n    <polygon points=\"210.0,176.0 166.5,251.0 253.5,251.0\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.8\" />\n    <polygon points=\"210.0,251.0 231.8,213.5 188.2,213.5\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.6\" />\n\n    <text x=\"210.0\" y=\"18.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">A</text>\n    <text x=\"24.0\" y=\"340.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">B</text>\n    <text x=\"396.0\" y=\"340.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">C</text>\n\n    <text x=\"210.0\" y=\"344.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f766e\">A₁</text>\n    <text x=\"313.0\" y=\"172.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f766e\">B₁</text>\n    <text x=\"107.0\" y=\"172.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f766e\">C₁</text>\n\n    <text x=\"210.0\" y=\"169.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">A₂</text>\n    <text x=\"152.5\" y=\"262.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">B₂</text>\n    <text x=\"267.5\" y=\"262.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">C₂</text>\n\n    <text x=\"210.0\" y=\"265.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#b45309\">A₃</text>\n    <text x=\"244.8\" y=\"211.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#b45309\">B₃</text>\n    <text x=\"175.2\" y=\"211.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#b45309\">C₃</text>\n  </svg>\n  <div class=\"diagram-caption\">Hình minh họa: $\\triangle ABC$ và các tam giác đều nối trung điểm $A_1B_1C_1, A_2B_2C_2, A_3B_3C_3, \\dots$</div>\n</div>", "Hình minh họa tam giác đều ABC cạnh 2 và các tam giác đều nối trung điểm liên tiếp A1B1C1, A2B2C2, A3B3C3,..."]
           ],
           essay: [
             {
-                        "title": "Câu 1.",
-                        "bodyHtml": "<p><strong>a.</strong> Tính $\\lim_{x \\to 5} \\dfrac{x^2 - 12x + 35}{25 - 5x}$.</p><p style=\"margin-top:6px;\"><strong>b.</strong> Tìm $m$ để hàm số $f(x) = \\begin{cases} \\dfrac{1 - \\sqrt{2x - 3}}{2 - x} & \\text{khi } x \\neq 2 \\\\ mx + 3 & \\text{khi } x = 2 \\end{cases}$ liên tục tại điểm $x_0 = 2$.</p>",
-                        "guide": [
-                                    "<strong>Câu 1a (Khử dạng vô định $\\frac{0}{0}$):</strong> Thay $x = 5$ thử vào tử và mẫu để kiểm tra dạng $\\frac{0}{0}$. Sau đó phân tích đa thức bậc hai ở tử thành nhân tử có chứa $(x - 5)$ (nhẩm nghiệm hoặc dùng định lý Vi-ét) và đặt nhân tử chung ở mẫu để rút gọn $(x - 5)$. Cuối cùng mới thay $x = 5$ vào biểu thức đã rút gọn.",
-                                    "<strong>Câu 1b (Điều kiện liên tục tại một điểm):</strong> Nhắc lại điều kiện để hàm số liên tục tại $x_0 = 2$: $\\lim_{x \\to 2} f(x) = f(2)$.",
-                                    "<strong>Bước 1 của 1b:</strong> Tính $f(2)$ bằng cách thay $x = 2$ vào nhánh $mx + 3$.",
-                                    "<strong>Bước 2 của 1b:</strong> Xét $\\lim_{x \\to 2} \\dfrac{1 - \\sqrt{2x - 3}}{2 - x}$. Khi thay $x = 2$ thấy dạng $\\frac{0}{0}$ có căn thức ở tử nên nhân cả tử và mẫu với biểu thức liên hợp $(1 + \\sqrt{2x - 3})$, rút gọn nhân tử $(2 - x)$ rồi mới lấy giới hạn.",
-                                    "<strong>Bước 3 của 1b:</strong> Lập phương trình cho kết quả giới hạn bằng $f(2)$ để tìm hướng giải cho $m$."
-                        ]
+              title: "Câu 1.",
+              bodyHtml: "<p><strong>a.</strong> Tính $\\lim_{x \\to 5} \\dfrac{x^2 - 12x + 35}{25 - 5x}$.</p><p style=\"margin-top:6px;\"><strong>b.</strong> Tìm $m$ để hàm số $f(x) = \\begin{cases} \\dfrac{1 - \\sqrt{2x - 3}}{2 - x} & \\text{khi } x \\neq 2 \\\\ mx + 3 & \\text{khi } x = 2 \\end{cases}$ liên tục tại điểm $x_0 = 2$.</p>",
+              guide: [
+                "<strong>Câu 1a (Khử dạng vô định $\\frac{0}{0}$):</strong> Thay $x = 5$ thử vào tử và mẫu để kiểm tra dạng $\\frac{0}{0}$. Sau đó phân tích đa thức bậc hai ở tử thành nhân tử có chứa $(x - 5)$ (nhẩm nghiệm hoặc dùng định lý Vi-ét) và đặt nhân tử chung ở mẫu để rút gọn $(x - 5)$. Cuối cùng mới thay $x = 5$ vào biểu thức đã rút gọn.",
+                "<strong>Câu 1b (Điều kiện liên tục tại một điểm):</strong> Nhắc lại điều kiện để hàm số liên tục tại $x_0 = 2$: $\\lim_{x \\to 2} f(x) = f(2)$.",
+                "<strong>Bước 1 của 1b:</strong> Tính $f(2)$ bằng cách thay $x = 2$ vào nhánh $mx + 3$.",
+                "<strong>Bước 2 của 1b:</strong> Xét $\\lim_{x \\to 2} \\dfrac{1 - \\sqrt{2x - 3}}{2 - x}$. Khi thay $x = 2$ thấy dạng $\\frac{0}{0}$ có căn thức ở tử nên nhân cả tử và mẫu với biểu thức liên hợp $(1 + \\sqrt{2x - 3})$, rút gọn nhân tử $(2 - x)$ rồi mới lấy giới hạn.",
+                "<strong>Bước 3 của 1b:</strong> Lập phương trình cho kết quả giới hạn bằng $f(2)$ để tìm hướng giải cho $m$."
+              ]
             },
             {
-                        "title": "Câu 2. Cho tứ diện $ABCD$. Gọi $I, J$ lần lượt là trung điểm của $AB$ và $AC$.",
-                        "bodyHtml": "<p><strong>a.</strong> Chứng minh rằng: $IJ \\parallel (BCD)$.</p><p style=\"margin-top:6px;\"><strong>b.</strong> Gọi $(\\alpha)$ là mặt phẳng đi qua trọng tâm $G$ của tam giác $ABC$ và song song với $AD$ và $BC$. Xác định giao tuyến của $(\\alpha)$ với các mặt của tứ diện. Hình tạo bởi các giao tuyến đó là hình gì?</p>",
-                        "guide": [
-                                    "<strong>Câu 2a (Đường thẳng song song với mặt phẳng):</strong> Xét tam giác $ABC$, chỉ ra $IJ$ là đường trung bình nên suy ra quan hệ song song giữa $IJ$ và một cạnh nằm trong $(BCD)$. Kiểm tra điều kiện đường thẳng không nằm trong $(BCD)$ rồi kết luận.",
-                                    "<strong>Câu 2b — Bước 1 (Tạo đường song song với $BC$ trong mặt đáy):</strong> Qua trọng tâm $G$ của $\\triangle ABC$, dựng đường thẳng song song với $BC$ cắt $AB, AC$ (hoặc dùng trung tuyến qua $G$ để xác định vị trí tương đối trên $AB, AC$). Đây là giao tuyến của $(\\alpha)$ với $(ABC)$.",
-                                    "<strong>Câu 2b — Bước 2 (Tạo đường song song với $AD$):</strong> Từ các giao điểm vừa tìm trên $AB, AC$, dựng các đường thẳng song song với $AD$ lần lượt cắt $BD, CD$ tại các điểm tương ứng. Các đoạn này là giao tuyến của $(\\alpha)$ với $(ABD)$ và $(ACD)$.",
-                                    "<strong>Câu 2b — Bước 3 (Khép kín thiết diện &amp; nhận dạng hình):</strong> Nối hai điểm vừa tìm được trên $BD$ và $CD$, đối chiếu với tính song song của các cặp cạnh đối diện (dùng định lý Thales đảo) để kết luận thiết diện là hình bình hành hay tứ giác đặc biệt nào."
-                        ]
+              title: "Câu 2. Cho tứ diện $ABCD$. Gọi $I, J$ lần lượt là trung điểm của $AB$ và $AC$.",
+              bodyHtml: "<p><strong>a.</strong> Chứng minh rằng: $IJ \\parallel (BCD)$.</p><p style=\"margin-top:6px;\"><strong>b.</strong> Gọi $(\\alpha)$ là mặt phẳng đi qua trọng tâm $G$ của tam giác $ABC$ và song song với $AD$ và $BC$. Xác định giao tuyến của $(\\alpha)$ với các mặt của tứ diện. Hình tạo bởi các giao tuyến đó là hình gì?</p>",
+              guide: [
+                "<strong>Câu 2a (Đường thẳng song song với mặt phẳng):</strong> Xét tam giác $ABC$, chỉ ra $IJ$ là đường trung bình nên suy ra quan hệ song song giữa $IJ$ và một cạnh nằm trong $(BCD)$. Kiểm tra điều kiện đường thẳng không nằm trong $(BCD)$ rồi kết luận.",
+                "<strong>Câu 2b — Bước 1 (Tạo đường song song với $BC$ trong mặt đáy):</strong> Qua trọng tâm $G$ của $\\triangle ABC$, dựng đường thẳng song song với $BC$ cắt $AB, AC$ (hoặc dùng trung tuyến qua $G$ để xác định vị trí tương đối trên $AB, AC$). Đây là giao tuyến của $(\\alpha)$ với $(ABC)$.",
+                "<strong>Câu 2b — Bước 2 (Tạo đường song song với $AD$):</strong> Từ các giao điểm vừa tìm trên $AB, AC$, dựng các đường thẳng song song với $AD$ lần lượt cắt $BD, CD$ tại các điểm tương ứng. Các đoạn này là giao tuyến của $(\\alpha)$ với $(ABD)$ và $(ACD)$.",
+                "<strong>Câu 2b — Bước 3 (Khép kín thiết diện &amp; nhận dạng hình):</strong> Nối hai điểm vừa tìm được trên $BD$ và $CD$, đối chiếu với tính song song của các cặp cạnh đối diện (dùng định lý Thales đảo) để kết luận thiết diện là hình bình hành hay tứ giác đặc biệt nào."
+              ]
             },
             {
-                        "title": "Câu 3. Cho hình hộp $ABCD.A'B'C'D'$ có $M, N, P$ lần lượt là trung điểm của các cạnh $AD, DC, DD'$.",
-                        "bodyHtml": "<p>Chứng minh rằng $(MNP) \\parallel (ACD')$.</p>",
-                        "guide": [
-                                    "<strong>Nhắc định lý:</strong> Muốn chứng minh hai mặt phẳng song song, cần chỉ ra hai đường thẳng cắt nhau nằm trong mặt phẳng này lần lượt song song với hai đường thẳng cắt nhau nằm trong mặt phẳng kia (đồng thời kiểm tra chúng không trùng nhau).",
-                                    "<strong>Cặp thứ nhất:</strong> Xét tam giác $ADC$ với $M, N$ là trung điểm $AD, DC$ để lập luận mối liên hệ giữa $MN$ và $AC$.",
-                                    "<strong>Cặp thứ hai:</strong> Xét tam giác $DD'C$ (hoặc mặt phẳng $(CDD'C')$) với $N, P$ là trung điểm $DC, DD'$ để lập luận mối liên hệ giữa $NP$ và $CD'$.",
-                                    "<strong>Kết luận:</strong> Chỉ ra $MN$ cắt $NP$ tại $N$ (cùng thuộc $(MNP)$), $AC$ cắt $CD'$ tại $C$ (cùng thuộc $(ACD')$), từ đó suy ra $(MNP) \\parallel (ACD')$."
-                        ]
+              title: "Câu 3. Cho hình hộp $ABCD.A'B'C'D'$ có $M, N, P$ lần lượt là trung điểm của các cạnh $AD, DC, DD'$.",
+              bodyHtml: "<p>Chứng minh rằng $(MNP) \\parallel (ACD')$.</p>",
+              guide: [
+                "<strong>Nhắc định lý:</strong> Muốn chứng minh hai mặt phẳng song song, cần chỉ ra hai đường thẳng cắt nhau nằm trong mặt phẳng này lần lượt song song với hai đường thẳng cắt nhau nằm trong mặt phẳng kia (đồng thời kiểm tra chúng không trùng nhau).",
+                "<strong>Cặp thứ nhất:</strong> Xét tam giác $ADC$ với $M, N$ là trung điểm $AD, DC$ để lập luận mối liên hệ giữa $MN$ và $AC$.",
+                "<strong>Cặp thứ hai:</strong> Xét tam giác $DD'C$ (hoặc mặt phẳng $(CDD'C')$) với $N, P$ là trung điểm $DC, DD'$ để lập luận mối liên hệ giữa $NP$ và $CD'$.",
+                "<strong>Kết luận:</strong> Chỉ ra $MN$ cắt $NP$ tại $N$ (cùng thuộc $(MNP)$), $AC$ cắt $CD'$ tại $C$ (cùng thuộc $(ACD')$), từ đó suy ra $(MNP) \\parallel (ACD')$."
+              ]
             }
-]
+          ]
         },
         // Khung bỏ trống chờ dán code cho Đề minh họa 2 và 3
         exam2: { label: "Đề minh họa 2", subtitle: "Khung bỏ trống — chờ thêm dữ liệu", p1: [], p2: [], p3: [], essay: [] },
@@ -836,13 +954,21 @@
 
       var LETTERS = ["A", "B", "C", "D"];
       var TF_LETTERS = ["a", "b", "c", "d"];
+      var FIXED_MODEL = "gemini-3.5-flash-lite";
+      var KEY_STORAGE = "toan11_tl_gemini_key";
+      var MAX_IMGS = 6;
+
       var currentExamKey = "exam1";
       var activeQuestions = [];
       var isSubmitted = false;
       var showExplains = true;
+      var allEssaysExpanded = false;
       var currentFilter = "all";
       var timerSeconds = 0;
       var timerInterval = null;
+      var images = [];
+      var controller = null;
+      var reqSeq = 0;
 
       var examTabsEl = document.getElementById("examTabs");
       var examSlotNote = document.getElementById("examSlotNote");
@@ -853,7 +979,8 @@
       var emptyExamTitle = document.getElementById("emptyExamTitle");
       var emptyCodeHint = document.getElementById("emptyCodeHint");
       var quizSection = document.getElementById("quizSection");
-      var essayDivider = document.getElementById("essayDivider");
+      var essayDividerText = document.getElementById("essayDividerText");
+      var btnToggleAllEssayGuides = document.getElementById("btnToggleAllEssayGuides");
       var essayListContainer = document.getElementById("essayListContainer");
       var graderTitle = document.getElementById("graderTitle");
       var resultExamLabel = document.getElementById("resultExamLabel");
@@ -867,6 +994,7 @@
       var btnScrollUnanswered = document.getElementById("btnScrollUnanswered");
       var btnToggleExplains = document.getElementById("btnToggleExplains");
       var questionsContainer = document.getElementById("questionsContainer");
+      var sidebarBox = document.getElementById("sidebarBox");
       var navGrid = document.getElementById("navGrid");
       var legendBox = document.getElementById("legendBox");
       var answeredCountText = document.getElementById("answeredCountText");
@@ -880,6 +1008,31 @@
       var statSkip = document.getElementById("statSkip");
       var partBreakdown = document.getElementById("partBreakdown");
 
+      var mobileDockStatus = document.getElementById("mobileDockStatus");
+      var btnMobileDockNav = document.getElementById("btnMobileDockNav");
+      var btnMobileDockAction = document.getElementById("btnMobileDockAction");
+
+      var apiKeyInput = document.getElementById("apiKeyInput");
+      var imgInput = document.getElementById("imgInput");
+      var galleryGrid = document.getElementById("galleryGrid");
+      var imgCount = document.getElementById("imgCount");
+      var extraNote = document.getElementById("extraNote");
+      var statusText = document.getElementById("statusText");
+      var errorBox = document.getElementById("errorBox");
+      var resultBox = document.getElementById("resultBox");
+      var btnCancel = document.getElementById("btnCancel");
+      var btnGradeEssay = document.getElementById("btnAskTutor");
+      var quickChips = document.getElementById("quickPromptChips");
+
+      function safeGetStorage(k) {
+        try { return localStorage.getItem(k) || ""; } catch (e) { return ""; }
+      }
+      function safeSetStorage(k, v) {
+        try { localStorage.setItem(k, v); return true; } catch (e) { return false; }
+      }
+      function safeRemoveStorage(k) {
+        try { localStorage.removeItem(k); } catch (e) {}
+      }
 
       function escapeHtml(s) {
         return String(s || "")
@@ -899,9 +1052,43 @@
 
         var lines = protectedText.replace(/\r\n/g, "\n").split("\n");
         var out = [];
-        var inUl = false, inOl = false, inCode = false, codeBuf = [];
+        var inUl = false, inOl = false, inCode = false, codeBuf = [], tableBuf = [];
+
+        function inlineMd(str) {
+          var s = escapeHtml(str);
+          s = s.replace(/`([^`]+)`/g, "<code style=\"background:#f1f5f9;padding:1px 5px;border-radius:4px;\">$1</code>");
+          s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+          s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+          return s;
+        }
+
+        function flushTable() {
+          if (!tableBuf.length) return;
+          var rows = tableBuf.map(function (r) {
+            return r.replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) { return c.trim(); });
+          });
+          var htmlT = "<table>";
+          var hasSep = rows.length > 1 && rows[1].every(function (c) { return /^:?-{2,}:?$/.test(c); });
+          if (hasSep) {
+            htmlT += "<thead><tr>" + rows[0].map(function (c) { return "<th>" + inlineMd(c) + "</th>"; }).join("") + "</tr></thead><tbody>";
+            for (var r = 2; r < rows.length; r++) {
+              htmlT += "<tr>" + rows[r].map(function (c) { return "<td>" + inlineMd(c) + "</td>"; }).join("") + "</tr>";
+            }
+            htmlT += "</tbody>";
+          } else {
+            htmlT += "<tbody>";
+            rows.forEach(function (row) {
+              htmlT += "<tr>" + row.map(function (c) { return "<td>" + inlineMd(c) + "</td>"; }).join("") + "</tr>";
+            });
+            htmlT += "</tbody>";
+          }
+          htmlT += "</table>";
+          out.push(htmlT);
+          tableBuf = [];
+        }
 
         function closeLists() {
+          flushTable();
           if (inUl) { out.push("</ul>"); inUl = false; }
           if (inOl) { out.push("</ol>"); inOl = false; }
         }
@@ -921,6 +1108,14 @@
 
           var trimmed = line.trim();
           if (!trimmed) { closeLists(); continue; }
+
+          if (/^\|.*\|$/.test(trimmed)) {
+            if (inUl) { out.push("</ul>"); inUl = false; }
+            if (inOl) { out.push("</ol>"); inOl = false; }
+            tableBuf.push(trimmed);
+            continue;
+          }
+          flushTable();
 
           var hMatch = trimmed.match(/^(#{1,4})\s+(.*)$/);
           if (hMatch) {
@@ -954,14 +1149,6 @@
           out.push("<pre style=\"background:#0f172a;color:#e2e8f0;padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:0.84rem;\"><code>" + escapeHtml(codeBuf.join("\n")) + "</code></pre>");
         }
 
-        function inlineMd(str) {
-          var s = escapeHtml(str);
-          s = s.replace(/`([^`]+)`/g, "<code style=\"background:#f1f5f9;padding:1px 5px;border-radius:4px;\">$1</code>");
-          s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-          s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
-          return s;
-        }
-
         var htmlStr = out.join("\n");
         return htmlStr.replace(/@@MATH_(\d+)@@/g, function (_, idx) {
           return escapeHtml(mathBlocks[Number(idx)] || "");
@@ -987,6 +1174,31 @@
         return !ex || (!ex.p1.length && !ex.p2.length && !ex.p3.length && !ex.essay.length);
       }
 
+      function countDoneQuestions() {
+        var done = 0;
+        activeQuestions.forEach(function (q) { if (isQuestionDone(q) === "full") done++; });
+        return done;
+      }
+
+      function formatDuration(sec) {
+        var m = Math.floor(sec / 60), s = sec % 60;
+        return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+      }
+
+      function updateMobileDock() {
+        if (!mobileDockStatus || !btnMobileDockAction) return;
+        var tot = activeQuestions.length;
+        var done = countDoneQuestions();
+        mobileDockStatus.textContent = formatDuration(timerSeconds) + " • " + done + "/" + tot;
+        if (isSubmitted) {
+          btnMobileDockAction.textContent = "📊 Kết quả";
+          btnMobileDockAction.className = "btn btn-primary";
+        } else {
+          btnMobileDockAction.textContent = "✔ Nộp bài";
+          btnMobileDockAction.className = "btn btn-success";
+        }
+      }
+
       function startTimer() {
         if (timerInterval !== null) clearInterval(timerInterval);
         timerSeconds = 0;
@@ -995,13 +1207,37 @@
       }
       function stopTimer() { if (timerInterval !== null) { clearInterval(timerInterval); timerInterval = null; } }
       function updateTimerUI() {
-        var m = Math.floor(timerSeconds / 60), s = timerSeconds % 60;
-        timerDisplay.textContent = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+        timerDisplay.textContent = formatDuration(timerSeconds);
+        updateMobileDock();
       }
-      function normalizeShortAnswer(val) { return String(val || "").trim().replace(/\s+/g, "").replace(/\./g, ","); }
+
+      function normalizeShortAnswer(val) {
+        var s = String(val || "").trim().replace(/\s+/g, "").replace(/\./g, ",").replace(/^\+/, "");
+        if (s.indexOf(",") === 0) s = "0" + s;
+        if (s.indexOf("-,") === 0) s = "-0" + s.slice(1);
+        return s;
+      }
+
+      function updatePartSelectLabels(ex) {
+        var n1 = (ex.p1 || []).length;
+        var n2 = (ex.p2 || []).length;
+        var n3 = (ex.p3 || []).length;
+        var maxAll = 0.25 * n1 + 1.0 * n2 + 0.5 * n3;
+        var opts = partSelect.options;
+        if (opts[0]) opts[0].textContent = "Tất cả 3 phần trắc nghiệm (" + (n1 + n2 + n3) + " câu • " + maxAll.toFixed(2).replace(".", ",") + "đ)";
+        if (opts[1]) opts[1].textContent = "Phần I: Trắc nghiệm nhiều lựa chọn (" + n1 + " câu)";
+        if (opts[2]) opts[2].textContent = "Phần II: Trắc nghiệm Đúng / Sai (" + n2 + " câu - " + (n2 * 4) + " ý)";
+        if (opts[3]) opts[3].textContent = "Phần III: Câu hỏi Trả lời ngắn (" + n3 + " câu)";
+      }
+
+      function updateEssayToggleAllBtn() {
+        btnToggleAllEssayGuides.textContent = allEssaysExpanded ? "📕 Thu gọn tất cả hướng dẫn" : "📖 Mở tất cả hướng dẫn";
+      }
 
       function renderEssaySection(ex) {
-        essayDivider.textContent = ex.label.toUpperCase() + " — PHẦN IV: TỰ LUẬN (3,0 ĐIỂM)";
+        allEssaysExpanded = false;
+        updateEssayToggleAllBtn();
+        essayDividerText.textContent = ex.label.toUpperCase() + " — PHẦN IV: TỰ LUẬN (3,0 ĐIỂM)";
         graderTitle.textContent = "🧩 Mục con: Hỏi đáp & Chữa bài theo đề (" + ex.label + ")";
         essayListContainer.innerHTML = "";
         (ex.essay || []).forEach(function (item, idx) {
@@ -1028,17 +1264,29 @@
         typeset(essayListContainer);
       }
 
+      btnToggleAllEssayGuides.addEventListener("click", function () {
+        allEssaysExpanded = !allEssaysExpanded;
+        updateEssayToggleAllBtn();
+        essayListContainer.querySelectorAll(".essay-guide").forEach(function (g) {
+          g.classList.toggle("show", allEssaysExpanded);
+        });
+        essayListContainer.querySelectorAll(".toggle-essay-guide").forEach(function (btn) {
+          btn.textContent = allEssaysExpanded ? "Ẩn hướng dẫn" : "Hướng dẫn giải chi tiết";
+        });
+        if (allEssaysExpanded) typeset(essayListContainer);
+      });
+
       function switchExam(key) {
-        if (typeof controller !== "undefined" && controller) {
+        if (controller) {
           reqSeq += 1;
           controller.abort();
           controller = null;
-          if (typeof btnGradeEssay !== "undefined" && btnGradeEssay) btnGradeEssay.disabled = false;
+          btnGradeEssay.disabled = false;
         }
-        if (typeof clearRes === "function") clearRes();
-        if (typeof hideErr === "function") hideErr();
-        if (typeof btnCancel !== "undefined" && btnCancel) btnCancel.disabled = true;
-        if (typeof statusText !== "undefined" && statusText) statusText.textContent = "";
+        clearRes();
+        hideErr();
+        btnCancel.disabled = true;
+        statusText.textContent = "";
 
         currentExamKey = key;
         var ex = window.EXAM_REGISTRY[key] || { label: key, p1: [], p2: [], p3: [], essay: [] };
@@ -1059,10 +1307,10 @@
           emptyCodeHint.textContent =
             "window.EXAM_REGISTRY." + key + " = {\n" +
             '  label: "' + ex.label + '",\n' +
-            "  p1: [ /* Phần I */ ],\n" +
-            "  p2: [ /* Phần II */ ],\n" +
-            "  p3: [ /* Phần III */ ],\n" +
-            "  essay: [ /* Phần IV */ ]\n" +
+            "  p1: [ /* Phần I: [mã, câu hỏi, đáp ánIdx, [A,B,C,D], giải thích] */ ],\n" +
+            "  p2: [ /* Phần II: [mã, câu hỏi, [[ý, đúngSai, giải thích], ...], diagramHtml?, diagramDesc?] */ ],\n" +
+            "  p3: [ /* Phần III: [mã, câu hỏi, gợi ý, đáp án, giải thích, diagramHtml?, diagramDesc?] */ ],\n" +
+            "  essay: [ /* Phần IV: { title, bodyHtml, guide: [\"...\"] } */ ]\n" +
             "};";
           return;
         }
@@ -1070,6 +1318,7 @@
         emptyExamBox.classList.add("hidden");
         toolbarBox.classList.remove("hidden");
         quizSection.classList.remove("hidden");
+        updatePartSelectLabels(ex);
         renderEssaySection(ex);
         initQuiz();
       }
@@ -1083,9 +1332,9 @@
         btnToggleExplains.textContent = "💡 Ẩn giải thích";
         currentFilter = "all";
         resultCard.classList.remove("show");
-        if (typeof clearRes === "function") clearRes();
-        if (typeof hideErr === "function") hideErr();
-        if (typeof btnCancel !== "undefined" && btnCancel) btnCancel.disabled = true;
+        clearRes();
+        hideErr();
+        btnCancel.disabled = true;
         btnSubmit.classList.remove("hidden");
         btnScrollUnanswered.classList.remove("hidden");
         document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-filter") === "all"); });
@@ -1106,13 +1355,13 @@
           l2.forEach(function (item) {
             var stmts = item[2].map(function (tr) { return { text: tr[0], isTrue: tr[1], explain: tr[2], userVal: null }; });
             if (doOpt) stmts = shuffleArray(stmts);
-            activeQuestions.push({ exam: ex.label, part: 2, origLabel: item[0], q: item[1], statements: stmts });
+            activeQuestions.push({ exam: ex.label, part: 2, origLabel: item[0], q: item[1], statements: stmts, diagramHtml: item[3] || "", diagramDesc: item[4] || "" });
           });
         }
         if (part === "all" || part === "3") {
           var l3 = doQ ? shuffleArray(ex.p3) : ex.p3.slice();
           l3.forEach(function (item) {
-            activeQuestions.push({ exam: ex.label, part: 3, origLabel: item[0], q: item[1], hint: item[2], answer: item[3], detail: item[4], diagramHtml: item[5] || "", userText: "" });
+            activeQuestions.push({ exam: ex.label, part: 3, origLabel: item[0], q: item[1], hint: item[2], answer: item[3], detail: item[4], diagramHtml: item[5] || "", diagramDesc: item[6] || "", userText: "" });
           });
         }
         activeQuestions.forEach(function (q, i) { q.idx = i; q.displayNum = i + 1; });
@@ -1128,28 +1377,31 @@
         if (q.part === 1) return q.userChoice !== null ? "full" : "none";
         if (q.part === 2) {
           var c = 0; q.statements.forEach(function (s) { if (s.userVal !== null) c++; });
-          return c === 0 ? "none" : (c === 4 ? "full" : "partial");
+          return c === 0 ? "none" : (c === q.statements.length ? "full" : "partial");
         }
         return normalizeShortAnswer(q.userText).length > 0 ? "full" : "none";
       }
 
       function evaluateQuestion(q) {
+        var isAll = partSelect.value === "all";
         if (q.part === 1) {
-          if (q.userChoice === null) return { status: "skip", score: 0, max: 1 };
+          var w1 = isAll ? 0.25 : 1;
+          if (q.userChoice === null) return { status: "skip", score: 0, max: w1 };
           var ok = q.options[q.userChoice].ok;
-          return { status: ok ? "correct" : "wrong", score: ok ? 1 : 0, max: 1 };
+          return { status: ok ? "correct" : "wrong", score: ok ? w1 : 0, max: w1 };
         }
         if (q.part === 2) {
           var ans = 0, cor = 0;
           q.statements.forEach(function (s) { if (s.userVal !== null) { ans++; if (s.userVal === s.isTrue) cor++; } });
           if (ans === 0) return { status: "skip", score: 0, max: 1, correctCount: 0 };
           var map = [0, 0.1, 0.25, 0.5, 1.0];
-          return { status: cor === 4 ? "correct" : "wrong", score: map[cor], max: 1, correctCount: cor };
+          return { status: cor === q.statements.length ? "correct" : "wrong", score: map[cor] || 0, max: 1, correctCount: cor };
         }
+        var w3 = isAll ? 0.5 : 1;
         var u = normalizeShortAnswer(q.userText);
-        if (!u) return { status: "skip", score: 0, max: 1 };
+        if (!u) return { status: "skip", score: 0, max: w3 };
         var ok3 = u === normalizeShortAnswer(q.answer);
-        return { status: ok3 ? "correct" : "wrong", score: ok3 ? 1 : 0, max: 1 };
+        return { status: ok3 ? "correct" : "wrong", score: ok3 ? w3 : 0, max: w3 };
       }
 
       function renderQuestions() {
@@ -1174,7 +1426,7 @@
           if (isSubmitted) {
             if (ev.status === "skip") { card.classList.add("state-skip"); statusHtml = '<span class="q-status status-skip">Chưa trả lời</span>'; if (currentFilter !== "all" && currentFilter !== "skip") visible = false; }
             else if (ev.status === "correct") { card.classList.add("state-correct"); statusHtml = '<span class="q-status status-correct">✓ Đúng</span>'; if (currentFilter !== "all" && currentFilter !== "correct") visible = false; }
-            else { card.classList.add("state-wrong"); statusHtml = '<span class="q-status status-wrong">✗ Sai</span>'; if (currentFilter !== "all" && currentFilter !== "wrong") visible = false; }
+            else { card.classList.add("state-wrong"); statusHtml = '<span class="q-status status-wrong">✗ Sai' + (qObj.part === 2 ? ' (' + ev.correctCount + '/' + qObj.statements.length + ' ý)' : '') + '</span>'; if (currentFilter !== "all" && currentFilter !== "wrong") visible = false; }
           }
           if (!visible) card.classList.add("hidden"); else visibleCount++;
 
@@ -1212,7 +1464,7 @@
               });
               lbl.appendChild(r);
               var lSp = document.createElement("span"); lSp.className = "option-letter"; lSp.textContent = LETTERS[oIdx] + ".";
-              var tSp = document.createElement("span"); tSp.textContent = opt.text;
+              var tSp = document.createElement("span"); tSp.className = "option-text"; tSp.textContent = opt.text;
               lbl.appendChild(lSp); lbl.appendChild(tSp);
               if (tag) { var tagSp = document.createElement("span"); tagSp.className = "option-tag"; tagSp.textContent = tag; lbl.appendChild(tagSp); }
               list.appendChild(lbl);
@@ -1220,10 +1472,15 @@
             card.appendChild(list);
             if (isSubmitted && showExplains && qObj.explain) {
               var exp = document.createElement("div"); exp.className = "explain-box";
-              exp.innerHTML = "<strong>💡 Giải thích:</strong> " + qObj.explain;
+              exp.innerHTML = "<strong>💡 Giải thích:</strong> " + escapeHtml(qObj.explain);
               card.appendChild(exp);
             }
           } else if (qObj.part === 2) {
+            if (qObj.diagramHtml) {
+              var dWrap2 = document.createElement("div");
+              dWrap2.innerHTML = qObj.diagramHtml;
+              if (dWrap2.firstElementChild) card.appendChild(dWrap2.firstElementChild);
+            }
             var tfList = document.createElement("div"); tfList.className = "tf-list";
             qObj.statements.forEach(function (st, sIdx) {
               var row = document.createElement("div"); row.className = "tf-row";
@@ -1251,17 +1508,20 @@
             if (qObj.diagramHtml) {
               var dWrap = document.createElement("div");
               dWrap.innerHTML = qObj.diagramHtml;
-              card.appendChild(dWrap.firstChild);
+              if (dWrap.firstElementChild) card.appendChild(dWrap.firstElementChild);
             }
             var sb = document.createElement("div"); sb.className = "short-box";
-            var inp = document.createElement("input"); inp.type = "text"; inp.maxLength = 6; inp.className = "short-input"; inp.value = qObj.userText; inp.disabled = isSubmitted;
+            var inp = document.createElement("input");
+            inp.type = "text"; inp.maxLength = 12; inp.placeholder = "Nhập đáp số";
+            inp.className = "short-input"; inp.value = qObj.userText; inp.disabled = isSubmitted;
             if (isSubmitted) inp.classList.add(ev.status === "correct" ? "in-ok" : "in-err");
             inp.addEventListener("input", function () { qObj.userText = inp.value; updateNavButton(qObj.idx); updateProgress(); });
+            inp.addEventListener("keydown", function (evKey) { if (evKey.key === "Enter") { evKey.preventDefault(); inp.blur(); } });
             var hSp = document.createElement("span"); hSp.className = "short-hint"; hSp.textContent = qObj.hint;
             sb.appendChild(inp); sb.appendChild(hSp); card.appendChild(sb);
             if (isSubmitted) {
               var ab = document.createElement("div"); ab.className = "short-answer-box";
-              ab.innerHTML = "<strong>Đáp án chuẩn:</strong> " + qObj.answer + (showExplains ? " • 💡 " + qObj.detail : "");
+              ab.innerHTML = "<strong>Đáp án chuẩn:</strong> " + escapeHtml(qObj.answer) + (showExplains && qObj.detail ? " • 💡 " + escapeHtml(qObj.detail) : "");
               card.appendChild(ab);
             }
           }
@@ -1282,7 +1542,11 @@
           btn.addEventListener("click", function () {
             var el = document.getElementById("q-card-" + q.idx);
             if (el && el.classList.contains("hidden")) { setFilter("all"); el = document.getElementById("q-card-" + q.idx); }
-            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+            if (el) {
+              el.scrollIntoView({ behavior: "smooth", block: "start" });
+              el.classList.add("flash-focus");
+              setTimeout(function () { el.classList.remove("flash-focus"); }, 900);
+            }
           });
           navGrid.appendChild(btn); updateNavButton(q.idx);
         });
@@ -1296,11 +1560,11 @@
       }
 
       function updateProgress() {
-        var tot = activeQuestions.length, done = 0;
-        activeQuestions.forEach(function (q) { if (isQuestionDone(q) === "full") done++; });
+        var tot = activeQuestions.length, done = countDoneQuestions();
         var pct = tot > 0 ? Math.round((done / tot) * 100) : 0;
         answeredCountText.textContent = "Đã làm: " + done + " / " + tot;
         percentText.textContent = pct + "%"; progressBar.style.width = pct + "%";
+        updateMobileDock();
       }
 
       function updateLegend() {
@@ -1321,27 +1585,37 @@
         var notFull = 0; activeQuestions.forEach(function (q) { if (isQuestionDone(q) !== "full") notFull++; });
         if (notFull > 0 && !window.confirm("Bạn còn " + notFull + " câu chưa hoàn thành đủ. Vẫn nộp bài chứ?")) return;
         isSubmitted = true; stopTimer();
-        var totalPts = 0, maxPts = 0, fullOk = 0, hasWrong = 0, skipped = 0, p1Ok = 0, p1Tot = 0, p2Ok = 0, p2Tot = 0, p3Ok = 0, p3Tot = 0;
+        var totalPts = 0, maxPts = 0, fullOk = 0, hasWrong = 0, skipped = 0;
+        var p1Ok = 0, p1Tot = 0, p1Pts = 0, p1Max = 0;
+        var p2Ok = 0, p2Tot = 0, p2Pts = 0, p2Max = 0;
+        var p3Ok = 0, p3Tot = 0, p3Pts = 0, p3Max = 0;
         activeQuestions.forEach(function (q) {
           var ev = evaluateQuestion(q); totalPts += ev.score; maxPts += ev.max;
           if (ev.status === "correct") fullOk++; else if (ev.status === "wrong") hasWrong++; else skipped++;
-          if (q.part === 1) { p1Tot++; if (ev.status === "correct") p1Ok++; }
-          else if (q.part === 2) { p2Tot += 4; p2Ok += ev.correctCount; }
-          else { p3Tot++; if (ev.status === "correct") p3Ok++; }
+          if (q.part === 1) { p1Tot++; p1Pts += ev.score; p1Max += ev.max; if (ev.status === "correct") p1Ok++; }
+          else if (q.part === 2) { p2Tot += q.statements.length; p2Pts += ev.score; p2Max += ev.max; p2Ok += ev.correctCount; }
+          else { p3Tot++; p3Pts += ev.score; p3Max += ev.max; if (ev.status === "correct") p3Ok++; }
         });
-        scoreText.textContent = (maxPts > 0 ? ((totalPts / maxPts) * 10).toFixed(2) : "0.00") + " / 10 điểm";
+        var isAll = partSelect.value === "all";
+        if (isAll) {
+          scoreText.textContent = totalPts.toFixed(2) + " / " + maxPts.toFixed(2) + " điểm (Phần I–III)" + (Math.abs(maxPts - 7) < 0.01 ? " • Tự luận: 3,00đ" : "");
+        } else {
+          scoreText.textContent = (maxPts > 0 ? ((totalPts / maxPts) * 10).toFixed(2) : "0.00") + " / 10 điểm";
+        }
         statCorrect.textContent = "Đúng hoàn toàn: " + fullOk;
         statWrong.textContent = "Có lỗi sai: " + hasWrong;
         statSkip.textContent = "Bỏ trống: " + skipped;
         var info = [];
-        if (p1Tot) info.push("Phần I: " + p1Ok + "/" + p1Tot + " câu");
-        if (p2Tot) info.push("Phần II: " + p2Ok + "/" + p2Tot + " ý");
-        if (p3Tot) info.push("Phần III: " + p3Ok + "/" + p3Tot + " câu");
+        if (p1Tot) info.push("Phần I: " + p1Ok + "/" + p1Tot + " câu" + (isAll ? " (" + p1Pts.toFixed(2) + "/" + p1Max.toFixed(2) + "đ)" : ""));
+        if (p2Tot) info.push("Phần II: " + p2Ok + "/" + p2Tot + " ý" + (isAll ? " (" + p2Pts.toFixed(2) + "/" + p2Max.toFixed(2) + "đ)" : ""));
+        if (p3Tot) info.push("Phần III: " + p3Ok + "/" + p3Tot + " câu" + (isAll ? " (" + p3Pts.toFixed(2) + "/" + p3Max.toFixed(2) + "đ)" : ""));
+        info.push("Thời gian: " + formatDuration(timerSeconds));
         partBreakdown.textContent = window.EXAM_REGISTRY[currentExamKey].label + " • Chi tiết: " + info.join(" • ");
         resultCard.classList.add("show"); btnSubmit.classList.add("hidden"); btnScrollUnanswered.classList.add("hidden");
         renderQuestions();
         for (var j = 0; j < activeQuestions.length; j++) updateNavButton(j);
         updateLegend();
+        updateMobileDock();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
@@ -1349,10 +1623,24 @@
         for (var i = 0; i < activeQuestions.length; i++) {
           if (isQuestionDone(activeQuestions[i]) !== "full") {
             var el = document.getElementById("q-card-" + i);
-            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); return;
+            if (el) {
+              if (el.classList.contains("hidden")) { setFilter("all"); el = document.getElementById("q-card-" + i); }
+              el.scrollIntoView({ behavior: "smooth", block: "center" });
+              el.classList.add("flash-focus");
+              setTimeout((function (target) { return function () { target.classList.remove("flash-focus"); }; })(el), 900);
+            }
+            return;
           }
         }
         alert("Bạn đã hoàn thành tất cả các câu hỏi.");
+      });
+
+      btnMobileDockNav.addEventListener("click", function () {
+        if (sidebarBox) sidebarBox.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      btnMobileDockAction.addEventListener("click", function () {
+        if (!isSubmitted) btnSubmit.click();
+        else window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
       examTabsEl.querySelectorAll(".exam-tab").forEach(function (tab) {
@@ -1363,19 +1651,11 @@
       partSelect.addEventListener("change", initQuiz);
       btnRestartSide.addEventListener("click", function () { if (!isSubmitted && !window.confirm("Làm lại từ đầu?")) return; initQuiz(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
-      var FIXED_MODEL = "gemini-3.5-flash-lite", KEY_STORAGE = "toan11_tl_gemini_key", MAX_IMGS = 6;
-      var apiKeyInput = document.getElementById("apiKeyInput"), imgInput = document.getElementById("imgInput"), galleryGrid = document.getElementById("galleryGrid"),
-          imgCount = document.getElementById("imgCount"), extraNote = document.getElementById("extraNote"), statusText = document.getElementById("statusText"),
-          errorBox = document.getElementById("errorBox"), resultBox = document.getElementById("resultBox"), btnCancel = document.getElementById("btnCancel"), btnGradeEssay = document.getElementById("btnAskTutor");
-      var images = [], controller = null, reqSeq = 0;
-
-      var quickChips = document.getElementById("quickPromptChips");
       if (quickChips) {
         quickChips.addEventListener("click", function (e) {
           var chip = e.target.closest(".quick-chip");
           if (!chip) return;
-          var promptText = chip.getAttribute("data-prompt") || "";
-          extraNote.value = promptText;
+          extraNote.value = chip.getAttribute("data-prompt") || "";
           extraNote.focus();
           quickChips.querySelectorAll(".quick-chip").forEach(function (c) {
             c.classList.toggle("active", c === chip);
@@ -1384,9 +1664,19 @@
         });
       }
 
-      apiKeyInput.value = localStorage.getItem(KEY_STORAGE) || "";
-      document.getElementById("btnSaveKey").addEventListener("click", function () { var v = apiKeyInput.value.trim(); if (!v) return showErr("Vui lòng nhập API Key."); localStorage.setItem(KEY_STORAGE, v); hideErr(); statusText.textContent = "Đã lưu key tạm."; });
-      document.getElementById("btnClearKey").addEventListener("click", function () { localStorage.removeItem(KEY_STORAGE); apiKeyInput.value = ""; statusText.textContent = "Đã xóa key."; });
+      apiKeyInput.value = safeGetStorage(KEY_STORAGE);
+      document.getElementById("btnSaveKey").addEventListener("click", function () {
+        var v = apiKeyInput.value.trim();
+        if (!v) return showErr("Vui lòng nhập API Key.");
+        var saved = safeSetStorage(KEY_STORAGE, v);
+        hideErr();
+        statusText.textContent = saved ? "Đã lưu key tạm." : "Trình duyệt chặn lưu localStorage; key vẫn dùng cho phiên hiện tại.";
+      });
+      document.getElementById("btnClearKey").addEventListener("click", function () {
+        safeRemoveStorage(KEY_STORAGE);
+        apiKeyInput.value = "";
+        statusText.textContent = "Đã xóa key.";
+      });
       function showErr(m) { errorBox.textContent = m; errorBox.classList.add("show"); }
       function hideErr() { errorBox.textContent = ""; errorBox.classList.remove("show"); }
 
@@ -1394,7 +1684,7 @@
         galleryGrid.innerHTML = ""; imgCount.textContent = images.length + " / " + MAX_IMGS + " ảnh";
         images.forEach(function (im, i) {
           var c = document.createElement("div"); c.className = "thumb-card";
-          c.innerHTML = '<img class="thumb-img" src="' + im.dataUrl + '" /><div class="thumb-meta"><span>Ảnh ' + (i + 1) + '</span><button type="button" class="thumb-del" data-i="' + i + '">✕</button></div>';
+          c.innerHTML = '<img class="thumb-img" src="' + im.dataUrl + '" alt="Ảnh bài làm ' + (i + 1) + '" /><div class="thumb-meta"><span>Ảnh ' + (i + 1) + '</span><button type="button" class="thumb-del" data-i="' + i + '">✕</button></div>';
           galleryGrid.appendChild(c);
         });
       }
@@ -1402,8 +1692,10 @@
       document.getElementById("btnClearImgs").addEventListener("click", function () { images = []; imgInput.value = ""; renderGallery(); });
 
       imgInput.addEventListener("change", function (e) {
-        Array.prototype.slice.call(e.target.files || []).forEach(function (file) {
-          if (images.length >= MAX_IMGS) return;
+        var files = Array.prototype.slice.call(e.target.files || []);
+        var remain = MAX_IMGS - images.length;
+        if (files.length > remain) statusText.textContent = "Chỉ nhận tối đa " + MAX_IMGS + " ảnh.";
+        files.slice(0, Math.max(0, remain)).forEach(function (file) {
           var r = new FileReader();
           r.onload = function (ev) {
             var img = new Image();
@@ -1411,7 +1703,11 @@
               if (images.length >= MAX_IMGS) return;
               var maxS = 2048, w = img.width, h = img.height;
               if (w > maxS || h > maxS) { var k = Math.min(maxS / w, maxS / h); w = Math.round(w * k); h = Math.round(h * k); }
-              var cv = document.createElement("canvas"); cv.width = w; cv.height = h; cv.getContext("2d").drawImage(img, 0, 0, w, h);
+              var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+              var ctx = cv.getContext("2d");
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
               var url = cv.toDataURL("image/jpeg", 0.9);
               images.push({ mimeType: "image/jpeg", base64: url.split(",")[1], dataUrl: url }); renderGallery();
             };
@@ -1441,7 +1737,7 @@
       btnCancel.addEventListener("click", cancelOrClearResult);
 
       btnGradeEssay.addEventListener("click", function () {
-        var key = apiKeyInput.value.trim() || localStorage.getItem(KEY_STORAGE) || "";
+        var key = apiKeyInput.value.trim() || safeGetStorage(KEY_STORAGE);
         if (!key) return showErr("Bạn chưa nhập API Key.");
         var noteVal = extraNote.value.trim();
         if (!images.length && !noteVal) return showErr("Vui lòng nhập yêu cầu chữa bài hoặc chọn ít nhất 1 ảnh bài làm.");
@@ -1457,19 +1753,14 @@
 
         var needP1 = /phần\s*(i|1)\b|trắc nghiệm|\bi\.\d+/i.test(noteLower);
         var needP2 = /phần\s*(ii|2)\b|đúng.*sai|\bii\.\d+/i.test(noteLower);
-        var needP3 = /phần\s*(iii|3)\b|trả lời ngắn|câu\s*4\s*trả lời|\biii\.\d+/i.test(noteLower);
-        var needP4 = /phần\s*(iv|4)\b|tự luận|câu\s*[1-3]\s*(tự luận|tl)|\biv\.\d+/i.test(noteLower);
+        var needP3 = /phần\s*(iii|3)\b|trả lời ngắn|\btln\b|câu\s*4\s*trả lời|\biii\.\d+/i.test(noteLower);
+        var needP4 = /phần\s*(iv|4)\b|tự luận|\btl\b|câu\s*[1-3]\s*(tự luận|tl)|\biv\.\d+/i.test(noteLower);
 
-        // Nếu không nhắc rõ phần nào và không có ảnh: đính kèm gọn để model vẫn có ngữ cảnh tối thiểu;
-        // nếu có nhắc phần cụ thể: chỉ đính kèm đúng các phần được nhắc (hoặc có ảnh thì kèm tóm tắt đề).
-        if (!hasExplicitPart && !hasImages) {
-          needP3 = true;
-          needP4 = true;
-        } else if (hasImages && !hasExplicitPart) {
-          needP1 = true;
-          needP2 = true;
-          needP3 = true;
-          needP4 = true;
+        if (!hasExplicitPart) {
+          if (hasImages) { needP1 = needP2 = needP3 = needP4 = true; }
+          else { needP3 = true; needP4 = true; }
+        } else if (!needP1 && !needP2 && !needP3 && !needP4) {
+          needP1 = needP2 = needP3 = needP4 = true;
         }
 
         var TF_LABELS = ["a", "b", "c", "d"];
@@ -1491,6 +1782,7 @@
             return {
               ma: q[0],
               de: q[1],
+              mo_ta_hinh: q[4] || "",
               menh_de: (q[2] || []).map(function (st, idx) {
                 return {
                   y: TF_LABELS[idx] || String(idx + 1),
@@ -1504,7 +1796,7 @@
         }
         if (needP3) {
           ctxObj.phan_III_tra_loi_ngan = (exObj.p3 || []).map(function (q) {
-            return { ma: q[0], de: q[1], dap_an: q[3], giai_thich: q[4] || "" };
+            return { ma: q[0], de: q[1], mo_ta_hinh: q[6] || "", dap_an: q[3], giai_thich: q[4] || "" };
           });
         }
         if (needP4) {
@@ -1537,8 +1829,19 @@
             resultBox.innerHTML = renderMarkdownSafe(rawOut);
             resultBox.classList.add("show"); typeset(resultBox); statusText.textContent = "Đã chấm xong."; btnCancel.disabled = false;
           })
-          .catch(function (err) { if (mySeq !== reqSeq) return; if (err.name !== "AbortError") showErr("Lỗi API: " + err.message); })
-          .finally(function () { if (mySeq !== reqSeq) return; controller = null; btnGradeEssay.disabled = false; btnCancel.disabled = !resultBox.classList.contains("show") && !resultBox.innerHTML.trim(); });
+          .catch(function (err) {
+            if (mySeq !== reqSeq) return;
+            if (err.name !== "AbortError") {
+              showErr("Lỗi API: " + err.message);
+              statusText.textContent = "Yêu cầu thất bại.";
+            }
+          })
+          .finally(function () {
+            if (mySeq !== reqSeq) return;
+            controller = null;
+            btnGradeEssay.disabled = false;
+            btnCancel.disabled = !resultBox.classList.contains("show") && !errorBox.classList.contains("show");
+          });
       });
 
       switchExam("exam1");
