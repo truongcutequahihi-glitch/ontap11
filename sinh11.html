@@ -667,11 +667,58 @@
     .hidden { display: none !important; }
 
     @media (max-width: 920px) {
-      body { padding-bottom: 86px; }
+      body { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
       .quiz-layout { grid-template-columns: 1fr; }
-      .sidebar { order: -1; position: static !important; }
-      .nav-grid { max-height: 190px !important; }
-      .mobile-dock { display: flex; }
+      /* On touch-sized screens, keep the question navigator in a bottom sheet,
+         not in the document flow above the questions. */
+      .sidebar {
+        order: 0;
+        position: fixed !important;
+        left: 10px;
+        right: 10px;
+        bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+        top: auto !important;
+        z-index: 60;
+        max-height: min(62dvh, 520px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border-radius: 16px 16px 12px 12px;
+        box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.2);
+        transform: translateY(calc(100% + 30px));
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        transition: transform .22s ease, opacity .22s ease, visibility .22s;
+      }
+      .sidebar.mobile-nav-open {
+        transform: translateY(0);
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .nav-grid { max-height: min(30dvh, 230px) !important; }
+      .mobile-nav-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        background: rgba(15, 23, 42, .32);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity .2s ease, visibility .2s;
+      }
+      .mobile-nav-backdrop.open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+      .mobile-dock {
+        display: flex;
+        min-height: 62px;
+        padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        z-index: 70;
+      }
     }
     @media (max-width: 768px) {
       .header { padding: 14px; }
@@ -852,7 +899,7 @@
         </div>
       </section>
 
-      <div class="mobile-dock" id="mobileDock">
+      <div class="mobile-nav-backdrop" id="mobileNavBackdrop" aria-hidden="true"></div>\n      <div class="mobile-dock" id="mobileDock">
         <span class="mobile-dock-info" id="mobileDockStatus">00:00 • 0/53</span>
         <div class="mobile-dock-btns">
           <button type="button" class="btn btn-outline" id="btnMobileDockNav">Bảng câu</button>
@@ -1355,6 +1402,7 @@
 
       var mobileDockStatus = document.getElementById("mobileDockStatus");
       var btnMobileDockNav = document.getElementById("btnMobileDockNav");
+      var mobileNavBackdrop = document.getElementById("mobileNavBackdrop");
       var btnMobileDockAction = document.getElementById("btnMobileDockAction");
 
       var apiKeyInput = document.getElementById("apiKeyInput");
@@ -2047,6 +2095,7 @@
             if (el && el.classList.contains("hidden")) { setFilter("all"); el = document.getElementById("q-card-" + q.idx); }
             if (el) {
               el.scrollIntoView({ behavior: "smooth", block: "start" });
+              if (window.matchMedia("(max-width: 920px)").matches) setMobileNavOpen(false);
               el.classList.add("flash-focus");
               setTimeout(function () { el.classList.remove("flash-focus"); }, 900);
             }
@@ -2136,8 +2185,32 @@
         alert("Tuyệt vời! Bạn đã hoàn thành tất cả các câu hỏi.");
       });
 
+      function setMobileNavOpen(open) {
+        if (!sidebarBox || !mobileNavBackdrop) return;
+        var mobile = window.matchMedia("(max-width: 920px)").matches;
+        if (!mobile) {
+          sidebarBox.classList.remove("mobile-nav-open");
+          mobileNavBackdrop.classList.remove("open");
+          btnMobileDockNav.setAttribute("aria-expanded", "false");
+          return;
+        }
+        sidebarBox.classList.toggle("mobile-nav-open", !!open);
+        mobileNavBackdrop.classList.toggle("open", !!open);
+        btnMobileDockNav.setAttribute("aria-expanded", open ? "true" : "false");
+        mobileNavBackdrop.setAttribute("aria-hidden", open ? "false" : "true");
+      }
+      btnMobileDockNav.setAttribute("aria-controls", "sidebarBox");
+      btnMobileDockNav.setAttribute("aria-expanded", "false");
       btnMobileDockNav.addEventListener("click", function () {
-        if (sidebarBox) sidebarBox.scrollIntoView({ behavior: "smooth", block: "start" });
+        var isOpen = sidebarBox && sidebarBox.classList.contains("mobile-nav-open");
+        setMobileNavOpen(!isOpen);
+      });
+      mobileNavBackdrop.addEventListener("click", function () { setMobileNavOpen(false); });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") setMobileNavOpen(false);
+      });
+      window.addEventListener("resize", function () {
+        if (!window.matchMedia("(max-width: 920px)").matches) setMobileNavOpen(false);
       });
       btnMobileDockAction.addEventListener("click", function () {
         if (!isSubmitted) btnSubmit.click();
