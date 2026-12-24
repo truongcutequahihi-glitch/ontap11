@@ -1637,7 +1637,9 @@
         alert("Bạn đã hoàn thành tất cả các câu hỏi.");
       });
 
-      btnMobileDockNav.addEventListener("click", function () {
+      btnMobileDockNav.addEventListener("click", function (e) {
+        // Khi có shared mobile UI (drawer/sidebar trượt trên thanh ngang), nhường xử lý cho mobile-ui.js
+        if (document.body.classList.contains("shared-mobile-ui")) return;
         if (sidebarBox) sidebarBox.scrollIntoView({ behavior: "smooth", block: "start" });
       });
       btnMobileDockAction.addEventListener("click", function () {

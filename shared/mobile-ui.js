@@ -19,10 +19,6 @@
     // Trang không có bảng điều hướng câu hỏi: không can thiệp.
     if (!layout || !sidebar) return;
 
-    // Trang đã có hệ thống điều hướng điện thoại riêng (#btnMobileDockNav)
-    // thì không khởi tạo thêm giao diện trùng lặp.
-    if (document.querySelector("#btnMobileDockNav")) return;
-
     document.body.classList.add("shared-mobile-ui");
 
     let backdrop = document.querySelector(".shared-mobile-backdrop");
@@ -34,9 +30,9 @@
     }
 
     let dock = document.querySelector(dockSelector);
-    let navButton = document.querySelector(".shared-mobile-nav-button");
+    let navButton = document.querySelector("#btnMobileDockNav") || document.querySelector(".shared-mobile-nav-button");
 
-    // Nếu trang đã có mobile dock, chỉ bổ sung nút Bảng câu vào thanh ngang.
+    // Nếu trang đã có mobile dock, tái sử dụng #btnMobileDockNav nếu có, hoặc bổ sung nút Bảng câu.
     if (dock) {
       const buttonGroup = dock.querySelector(".mobile-dock-btns") || dock;
       if (!navButton) {
@@ -72,7 +68,10 @@
       sidebar.setAttribute("aria-hidden", isMobile() ? "true" : "false");
     }
 
-    navButton.addEventListener("click", function () {
+    navButton.setAttribute("aria-expanded", "false");
+    navButton.addEventListener("click", function (event) {
+      if (!isMobile()) return;
+      event.preventDefault();
       if (document.body.classList.contains("shared-nav-open")) closeNav();
       else openNav();
     });
