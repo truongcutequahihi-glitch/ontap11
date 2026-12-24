@@ -8,95 +8,270 @@
     :root {
       --bg: #f1f5f9;
       --card: #ffffff;
+      --card-soft: #f8fafc;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
-      --radius: 14px;
-      --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --primary-soft: #eff6ff;
+      --teal: #0f766e;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --hero-bg: radial-gradient(circle at 15% 15%, #1d4ed8 0%, #0f172a 55%, #064e3b 100%);
     }
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-soft: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #263244;
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --success-soft: rgba(22, 163, 74, 0.16);
+      --warning-soft: rgba(217, 119, 6, 0.16);
+      --danger-soft: rgba(220, 38, 38, 0.16);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --hero-bg: radial-gradient(circle at 15% 15%, #1e3a8a 0%, #020617 65%, #042f2e 100%);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: clip; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    /* Giao diện trang chủ */
+    /* HERO DASHBOARD */
     .home-header {
-      background: linear-gradient(135deg, #0f172a, #1e40af);
+      background: var(--hero-bg);
       color: #fff;
-      padding: 26px 16px;
-      text-align: center;
+      padding: 22px 16px 26px;
+      position: relative;
+      overflow: hidden;
     }
-    .home-header h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
-    .home-header p { font-size: 0.94rem; opacity: 0.9; }
+    .home-header::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      right: -90px;
+      top: -120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      backdrop-filter: blur(8px);
+    }
+    .home-header h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+    .home-header p { font-size: 0.92rem; opacity: 0.9; }
+    .hero-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .glass-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(8px);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .glass-btn:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
 
+    /* STATS STRIP */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .stat-tile {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 11px 14px;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-tile.clickable { cursor: pointer; }
+    .stat-tile.clickable:hover { background: rgba(255, 255, 255, 0.18); }
+    .stat-label { font-size: 0.76rem; opacity: 0.84; font-weight: 600; }
+    .stat-val { font-size: 1.18rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .stat-sub { font-size: 0.74rem; opacity: 0.82; }
+
+    /* CONTAINER & ACTION BAR */
     .container {
-      max-width: 1120px;
-      margin: 20px auto 48px;
+      max-width: 1160px;
+      margin: 18px auto 48px;
       padding: 0 16px;
     }
-
-    .action-bar {
+    .control-panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px 16px;
       box-shadow: var(--shadow);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .action-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-    .search-input {
+    .search-wrap {
+      position: relative;
       flex: 1;
       min-width: 220px;
-      padding: 10px 14px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 38px 10px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
       font-size: 0.94rem;
       outline: none;
     }
-    .search-input:focus { border-color: var(--primary); }
+    .search-input:focus { border-color: var(--primary); background: var(--card); }
+    .search-kbd {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.72rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      pointer-events: none;
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .filter-chips::-webkit-scrollbar { display: none; }
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .chip-btn:hover { border-color: var(--primary); }
+    .chip-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 0.9rem;
+      padding: 9px 14px;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      justify-content: center;
+      gap: 6px;
       text-decoration: none;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
+    .btn-teal { background: #0f766e; color: #fff; }
+    .btn-teal:hover { background: #115e59; }
+    .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--card-soft); }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(220, 38, 38, 0.25); }
 
+    /* SUBJECT GRID & CARDS */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
       gap: 16px;
     }
-
     .subject-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 17px 18px 15px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
       cursor: pointer;
       position: relative;
@@ -104,8 +279,8 @@
     }
     .subject-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.11);
-      border-color: #93c5fd;
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
+      border-color: var(--accent, var(--primary));
     }
     .card-accent {
       position: absolute;
@@ -120,43 +295,129 @@
       margin-top: 4px;
     }
     .card-icon {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
-      background: #f1f5f9;
+      font-size: 1.45rem;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
       flex-shrink: 0;
     }
-    .card-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 3px; }
-    .card-desc { font-size: 0.87rem; color: var(--muted); }
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-title { font-size: 1.06rem; font-weight: 700; margin-bottom: 3px; line-height: 1.3; }
+    .card-desc { font-size: 0.85rem; color: var(--muted); }
+    .pin-btn {
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 0.92rem;
+    }
+    .pin-btn.pinned {
+      background: var(--warning-soft);
+      border-color: #fbbf24;
+      color: #d97706;
+    }
+
+    .card-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .card-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.77rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .card-bar-bg {
+      height: 6px;
+      background: var(--card-soft);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .card-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent, var(--primary));
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
     .card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
+      gap: 8px;
     }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .badge {
-      background: #eff6ff;
-      color: #1d4ed8;
-      padding: 4px 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 3px 9px;
       border-radius: 20px;
       font-weight: 700;
     }
-    .start-label { font-weight: 700; color: var(--primary); }
+    .badge-score {
+      background: var(--success-soft);
+      color: var(--success);
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+    .start-label { font-weight: 700; color: var(--primary); white-space: nowrap; }
 
     .status-note {
-      margin-top: 22px;
+      margin-top: 20px;
       text-align: center;
       font-size: 0.86rem;
       color: var(--muted);
     }
+    .drop-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .drop-overlay.show { display: flex; }
+    .drop-box {
+      border: 3px dashed #60a5fa;
+      background: var(--card);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      max-width: 440px;
+      width: 100%;
+    }
 
-    /* Giao diện làm bài */
+    /* PLAYER VIEW */
     .player-view {
       display: none;
       flex-direction: column;
@@ -167,66 +428,255 @@
     .home-view.hidden { display: none; }
 
     .player-bar {
-      height: 52px;
+      height: 54px;
       background: #0f172a;
       color: #fff;
-      padding: 0 14px;
+      padding: 0 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
     .player-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
+      flex: 1;
     }
-    .player-title {
+    .player-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .player-switch {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.85rem;
       font-weight: 700;
-      font-size: 0.94rem;
+      max-width: 240px;
+      min-width: 0;
+      outline: none;
+    }
+    .player-switch option { color: #0f172a; background: #fff; }
+    .player-title-fallback {
+      font-weight: 700;
+      font-size: 0.9rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .btn-back {
-      background: rgba(255, 255, 255, 0.14);
+    .bar-btn {
+      background: rgba(255, 255, 255, 0.13);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-back:hover { background: rgba(255, 255, 255, 0.24); }
-    .btn-newtab {
-      background: #2563eb;
-      color: #fff;
-      text-decoration: none;
-      padding: 6px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 10px;
       border-radius: 8px;
       font-size: 0.82rem;
       font-weight: 600;
+      cursor: pointer;
       white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .bar-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .bar-btn.pomo-running { background: #dc2626; border-color: #f87171; }
+    .bar-btn.primary { background: #2563eb; border-color: #3b82f6; }
+    .bar-btn.primary:hover { background: #1d4ed8; }
+
+    .player-body {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
     }
     .quiz-frame {
       flex: 1;
       width: 100%;
+      height: 100%;
       border: none;
       background: #fff;
     }
 
+    /* SCRATCHPAD & FORMULA DRAWER */
+    .tools-drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 390px;
+      max-width: 100%;
+      background: var(--card);
+      border-left: 1px solid var(--border);
+      box-shadow: -8px 0 28px rgba(15, 23, 42, 0.18);
+      z-index: 30;
+      display: none;
+      flex-direction: column;
+    }
+    .tools-drawer.open { display: flex; }
+    .drawer-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .drawer-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .drawer-tab {
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .drawer-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+    .scratch-area {
+      width: 100%;
+      min-height: 280px;
+      height: calc(100% - 42px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card-soft);
+      color: var(--text);
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      resize: none;
+      outline: none;
+    }
+    .scratch-area:focus { border-color: var(--primary); background: var(--card); }
+    .formula-group {
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .formula-group h4 {
+      color: var(--primary);
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+    }
+    .formula-group ul { margin-left: 17px; }
+    .formula-group li { margin-bottom: 4px; font-size: 0.84rem; }
+
+    /* MODALS */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 660px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .field-label { font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; display: block; }
+    .modal-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      font-size: 0.94rem;
+      outline: none;
+    }
+    .modal-input:focus { border-color: var(--primary); }
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card-soft);
+    }
+    .history-score {
+      font-weight: 800;
+      color: var(--success);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 820px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 640px) {
-      .home-header { padding: 18px 14px; }
-      .home-header h1 { font-size: 1.22rem; }
-      .home-header p { font-size: 0.85rem; }
-      .container { margin-top: 14px; }
+      .home-header { padding: 18px 14px 20px; }
+      .home-header h1 { font-size: 1.24rem; }
+      .home-header p { font-size: 0.84rem; }
+      .container { margin-top: 14px; padding: 0 12px; }
       .grid { grid-template-columns: 1fr; gap: 12px; }
       .subject-card { padding: 15px; }
-      .player-bar { height: 48px; padding: 0 10px; }
+      .search-input, .modal-input, .player-switch, .scratch-area { font-size: 16px; }
+      .search-kbd { display: none; }
+      .player-bar { height: 50px; padding: 0 8px; }
+      .player-switch { max-width: 142px; font-size: 0.82rem; padding: 5px 6px; }
+      .bar-btn { padding: 6px 8px; font-size: 0.78rem; }
+      .hide-xs { display: none; }
     }
   </style>
 </head>
@@ -235,39 +685,257 @@
   <!-- MÀN HÌNH CHỌN MÔN -->
   <div id="homeView" class="home-view">
     <header class="home-header">
-      <h1>ÔN TẬP KIỂM TRA CUỐI HỌC KÌ I — LỚP 11</h1>
-      <p>Chọn môn học bên dưới để bắt đầu làm bài trực tiếp (tự tối ưu cho điện thoại &amp; máy tính)</p>
+      <div class="hero-inner">
+        <div class="hero-top">
+          <div>
+            <div class="hero-kicker">🚀 Học kỳ I • Năm học 2026 – 2027 • Khối 11</div>
+            <h1>CỔNG ÔN TẬP KIỂM TRA CUỐI KÌ I</h1>
+            <p>Theo dõi tiến độ tự động • Nháp &amp; Sổ tay công thức • Đồng bộ AI Chữa bài đa môn</p>
+          </div>
+          <div class="hero-tools">
+            <button type="button" class="glass-btn" id="btnOpenSettings">⚙️ Cài đặt &amp; Key AI</button>
+            <button type="button" class="glass-btn" id="btnOpenStats">📊 Lịch sử điểm</button>
+            <button type="button" class="glass-btn" id="btnToggleTheme">🌙 Giao diện tối</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <span class="stat-label">Tiến độ ôn tập</span>
+            <span class="stat-val" id="heroCovered">0 / 10 môn</span>
+            <span class="stat-sub" id="heroSubmittedSub">Chưa có bài nộp</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Điểm TB (hệ 10)</span>
+            <span class="stat-val" id="heroAvgScore">—</span>
+            <span class="stat-sub" id="heroAttemptsSub">0 lượt hoàn thành</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Chuỗi ngày &amp; Thời gian</span>
+            <span class="stat-val" id="heroStreak">🔥 1 ngày</span>
+            <span class="stat-sub" id="heroTimeSub">Tổng thời gian: 0 phút</span>
+          </div>
+          <div class="stat-tile clickable" id="tileCountdown" title="Bấm để đặt ngày thi">
+            <span class="stat-label">Mục tiêu kì thi (bấm để sửa)</span>
+            <span class="stat-val" id="heroCountdown">Đặt ngày thi</span>
+            <span class="stat-sub" id="heroExamDateSub">Nhấn để thiết lập lịch</span>
+          </div>
+        </div>
+      </div>
     </header>
 
     <main class="container">
-      <div class="action-bar">
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          placeholder="🔍 Tìm nhanh tên môn học (VD: Toán, Chấm bài, Hóa, Sinh...)"
-        />
-        <label class="btn btn-primary" for="localFileInput">
-          📂 Mở file đề (.html) từ máy
-        </label>
-        <input type="file" id="localFileInput" accept=".html,.htm" style="display:none" />
+      <div class="control-panel">
+        <div class="action-row">
+          <div class="search-wrap">
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="🔍 Tìm nhanh môn học (VD: Toán, Lý, Hóa, Sinh, Anh...)"
+            />
+            <span class="search-kbd">/</span>
+          </div>
+          <button type="button" class="btn btn-teal" id="btnRandomSubject">🎲 Ôn ngẫu nhiên</button>
+          <label class="btn btn-primary" for="localFileInput">📂 Mở file đề (.html)</label>
+          <input type="file" id="localFileInput" accept=".html,.htm" style="display:none" />
+        </div>
+
+        <div class="filter-chips" id="filterChips">
+          <button type="button" class="chip-btn active" data-cat="all">Tất cả</button>
+          <button type="button" class="chip-btn" data-cat="natural">Khoa học Tự nhiên</button>
+          <button type="button" class="chip-btn" data-cat="social">Ngôn ngữ &amp; Xã hội</button>
+          <button type="button" class="chip-btn" data-cat="other">Tin học &amp; Kỹ năng</button>
+          <button type="button" class="chip-btn" data-cat="todo">Chưa làm</button>
+          <button type="button" class="chip-btn" data-cat="pinned">⭐ Đã ghim</button>
+        </div>
       </div>
 
       <div id="subjectGrid" class="grid"></div>
-      <div id="statusNote" class="status-note"></div>
+      <div id="statusNote" class="status-note">💡 Mẹo: Có thể kéo &amp; thả file đề <code>.html</code> bất kỳ vào trang này để mở ngay.</div>
     </main>
+  </div>
+
+  <!-- KÉO THẢ FILE -->
+  <div id="dropOverlay" class="drop-overlay">
+    <div class="drop-box">
+      <div style="font-size:2.4rem;margin-bottom:8px;">📄</div>
+      <h3 style="margin-bottom:6px;">Thả file đề (.html) vào đây</h3>
+      <p style="font-size:0.9rem;color:var(--muted);">Hệ thống sẽ mở trực tiếp giao diện làm bài ngay lập tức.</p>
+    </div>
   </div>
 
   <!-- MÀN HÌNH LÀM BÀI -->
   <div id="playerView" class="player-view">
     <div class="player-bar">
       <div class="player-left">
-        <button id="btnBackHome" class="btn-back" type="button">← Chọn môn khác</button>
-        <span id="playerTitle" class="player-title">Đang làm bài</span>
+        <button id="btnBackHome" class="bar-btn" type="button">← <span class="hide-xs">Trang chủ</span></button>
+        <select id="playerSwitch" class="player-switch" title="Chuyển nhanh sang môn khác"></select>
+        <span id="playerTitleFallback" class="player-title-fallback" style="display:none;"></span>
       </div>
-      <a id="btnOpenNewTab" class="btn-newtab" href="#" target="_blank" rel="noopener">↗ Toàn trang</a>
+      <div class="player-right">
+        <button id="btnPomo" class="bar-btn" type="button" title="Đồng hồ tập trung 25 phút (Pomodoro)">🍅 <span id="pomoLabel">25:00</span></button>
+        <button id="btnToggleTools" class="bar-btn" type="button">📝 <span class="hide-xs">Nháp &amp; CT</span></button>
+        <button id="btnFullscreen" class="bar-btn hide-xs" type="button" title="Toàn màn hình">⛶</button>
+        <a id="btnOpenNewTab" class="bar-btn primary" href="#" target="_blank" rel="noopener">↗ <span class="hide-xs">Tab mới</span></a>
+      </div>
     </div>
-    <iframe id="quizFrame" class="quiz-frame" title="Bài ôn tập"></iframe>
+
+    <div class="player-body">
+      <iframe id="quizFrame" class="quiz-frame" title="Bài ôn tập"></iframe>
+
+      <!-- NGĂN KÉO NHÁP & SỔ TAY CÔNG THỨC -->
+      <aside id="toolsDrawer" class="tools-drawer" aria-label="Nháp và công thức nhanh">
+        <div class="drawer-head">
+          <strong>📝 Nháp &amp; Công thức nhanh</strong>
+          <button type="button" class="btn btn-outline" id="btnCloseTools" style="padding:4px 10px;font-size:0.8rem;">✖ Đóng</button>
+        </div>
+        <div class="drawer-tabs" id="drawerTabs">
+          <button type="button" class="drawer-tab active" data-tab="scratch">Giấy nháp</button>
+          <button type="button" class="drawer-tab" data-tab="math">Toán 11</button>
+          <button type="button" class="drawer-tab" data-tab="phys">Vật lí 11</button>
+          <button type="button" class="drawer-tab" data-tab="chem">Hóa 11</button>
+        </div>
+        <div class="drawer-body">
+          <div id="tab-scratch" style="height:100%;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-size:0.8rem;color:var(--muted);" id="scratchSubjectLabel">Nháp tự lưu theo môn</span>
+              <button type="button" class="btn btn-danger-soft" id="btnClearScratch" style="padding:4px 9px;font-size:0.78rem;">Xóa nháp</button>
+            </div>
+            <textarea id="scratchTextarea" class="scratch-area" placeholder="Ghi nhanh phép tính, biến đổi, công thức hoặc số liệu tạm..."></textarea>
+          </div>
+
+          <div id="tab-math" class="hidden">
+            <div class="formula-group">
+              <h4>1. Lượng giác</h4>
+              <ul>
+                <li>sin²α + cos²α = 1; 1 + tan²α = 1/cos²α</li>
+                <li>sin 2a = 2sin a·cos a; cos 2a = 2cos²a − 1 = 1 − 2sin²a</li>
+                <li>sin x = sin α ⇔ x = α + k2π hoặc x = π − α + k2π</li>
+                <li>cos x = cos α ⇔ x = ±α + k2π</li>
+              </ul>
+            </div>
+            <div class="formula-group">
+              <h4>2. Dãy số – CSC – CSN</h4>
+              <ul>
+                <li>CSC: u<sub>n</sub> = u<sub>1</sub> + (n − 1)d; S<sub>n</sub> = n(u<sub>1</sub> + u<sub>n</sub>)/2</li>
+                <li>CSN: u<sub>n</sub> = u<sub>1</sub>·q<sup>n−1</sup>; S<sub>n</sub> = u<sub>1</sub>(1 − q<sup>n</sup>)/(1 − q)</li>
+                <li>CSN lùi vô hạn (|q| &lt; 1): S = u<sub>1</sub> / (1 − q)</li>
+              </ul>
+            </div>
+            <div class="formula-group">
+              <h4>3. Thống kê &amp; Giới hạn</h4>
+              <ul>
+                <li>Mốt: M<sub>o</sub> = u<sub>m</sub> + [(n<sub>m</sub> − n<sub>m−1</sub>) / ((n<sub>m</sub> − n<sub>m−1</sub>) + (n<sub>m</sub> − n<sub>m+1</sub>))]·h</li>
+                <li>Liên tục tại x<sub>0</sub> ⇔ lim<sub>x→x0⁻</sub>f(x) = lim<sub>x→x0⁺</sub>f(x) = f(x<sub>0</sub>)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="tab-phys" class="hidden">
+            <div class="formula-group">
+              <h4>1. Dao động điều hòa</h4>
+              <ul>
+                <li>x = A·cos(ωt + φ); L = 2A; T = 2π/ω = 1/f</li>
+                <li>v<sub>max</sub> = ωA; a<sub>max</sub> = ω²A; A² = x² + v²/ω²</li>
+                <li>W = ½kA² = ½mω²A²; W<sub>t</sub> = ½kx²; W<sub>đ</sub> = ½mv²</li>
+              </ul>
+            </div>
+            <div class="formula-group">
+              <h4>2. Sóng cơ &amp; Giao thoa</h4>
+              <ul>
+                <li>v = λ/T = λf; khoảng 2 cực đại/tiểu liên tiếp: λ/2</li>
+                <li>Nguồn cùng pha: cực đại d<sub>2</sub> − d<sub>1</sub> = kλ; cực tiểu (k + 0,5)λ</li>
+                <li>Khe Young: i = λD/a; x<sub>s</sub> = k·i; x<sub>t</sub> = (k + 0,5)i</li>
+              </ul>
+            </div>
+            <div class="formula-group">
+              <h4>3. Sóng dừng</h4>
+              <ul>
+                <li>2 đầu cố định: L = k·(λ/2) (k bụng, k + 1 nút)</li>
+                <li>1 cố định, 1 tự do: L = (2n + 1)(λ/4) (n + 1 bụng &amp; nút)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="tab-chem" class="hidden">
+            <div class="formula-group">
+              <h4>1. Cân bằng &amp; Dung dịch</h4>
+              <ul>
+                <li>K<sub>C</sub> = [C]<sup>c</sup>[D]<sup>d</sup> / ([A]<sup>a</sup>[B]<sup>b</sup>) (bỏ chất rắn)</li>
+                <li>pH = −log[H⁺]; ở 25°C: pH + pOH = 14</li>
+                <li>Tăng T → chiều thu nhiệt (ΔH &gt; 0); tăng p → giảm mol khí</li>
+              </ul>
+            </div>
+            <div class="formula-group">
+              <h4>2. Nitrogen – Sulfur</h4>
+              <ul>
+                <li>n<sub>khí (đkc)</sub> = V / 24,79; Fe, Al, Cr thụ động với HNO₃ đặc nguội</li>
+                <li>H₂SO₄ đặc oxi hóa Cu, Fe, C...; pha loãng: rót từ từ H₂SO₄ vào nước</li>
+              </ul>
+            </div>
+            <div class="formula-group">
+              <h4>3. Đại cương Hữu cơ</h4>
+              <ul>
+                <li>M = n · M<sub>CTĐGN</sub>; MS: peak [M⁺] cho biết M</li>
+                <li>IR nhóm –OH (alcohol): tù rộng ~3300–3500 cm⁻¹</li>
+                <li>Đồng phân: C₄H₁₀ (2); C₃H₈O (3); C₄H₈ mạch hở (3, but-2-ene có cis–trans)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- MODAL CÀI ĐẶT & KEY AI -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>⚙️ Cài đặt hệ thống &amp; Đồng bộ API Key</strong>
+        <button type="button" class="btn btn-outline" data-close-modal="settingsModal" style="padding:4px 10px;">✖</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label class="field-label" for="examDateInput">📅 Ngày bắt đầu kì thi Cuối HK I</label>
+          <input type="date" id="examDateInput" class="modal-input" />
+        </div>
+        <div>
+          <label class="field-label" for="sharedKeyInput">🔑 Gemini API Key dùng chung (tự đồng bộ sang Toán, Lý, Hóa)</label>
+          <input type="password" id="sharedKeyInput" class="modal-input" autocomplete="off" placeholder="Dán Gemini API Key của bạn vào đây" />
+          <p style="font-size:0.78rem;color:var(--muted);margin-top:4px;">Chỉ lưu cục bộ trong <code>localStorage</code> trên trình duyệt máy bạn.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn btn-primary" id="btnSaveSettings">💾 Lưu cài đặt</button>
+          <button type="button" class="btn btn-danger-soft" id="btnWipeKeys">🗑 Xóa hết API Key</button>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--border);" />
+        <div>
+          <label class="field-label">📦 Sao lưu / Khôi phục tiến độ ôn tập</label>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-outline" id="btnExportBackup">⬇ Tải file sao lưu (.json)</button>
+            <label class="btn btn-outline" for="importBackupInput">⬆ Khôi phục từ file</label>
+            <input type="file" id="importBackupInput" accept=".json" style="display:none" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LỊCH SỬ ĐIỂM -->
+  <div id="statsModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>📊 Lịch sử điểm &amp; Tiến độ các môn</strong>
+        <button type="button" class="btn btn-outline" data-close-modal="statsModal" style="padding:4px 10px;">✖</button>
+      </div>
+      <div class="modal-body">
+        <div id="historyList"></div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-danger-soft" id="btnClearStats">🗑 Xóa toàn bộ lịch sử</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="mon_hoc.js"></script>
@@ -275,53 +943,463 @@
   <script>
     (function () {
       var DEFAULT_SUBJECTS = [
-        { name: "Hoạt động trải nghiệm 11", file: "hdtn11.html", desc: "50 câu Trắc nghiệm + 6 câu Tự luận", tag: "HĐTN 11", icon: "🧭", color: "#2563eb" },
-        { name: "Tiếng Anh 11", file: "anh11.html", desc: "100 câu (Ngôn ngữ, Đục lỗ, Đọc hiểu) • Có dịch", tag: "Anh 11", icon: "📘", color: "#1e40af" },
-        { name: "Sinh học 11", file: "sinh11.html", desc: "36 TN + 9 Đúng/Sai + 8 Trả lời ngắn • Có giải thích", tag: "Sinh 11", icon: "🧬", color: "#0f766e" },
-        { name: "Tin học 11", file: "tin11.html", desc: "24 TN + 8 Đúng/Sai + 6 Tự luận", tag: "Tin 11", icon: "💻", color: "#0284c7" },
-        { name: "Hóa học 11", file: "hoa11.html", desc: "36 TN + 8 Đúng/Sai + 8 Trả lời ngắn + 5 Tự luận", tag: "Hóa 11", icon: "⚗️", color: "#7c3aed" },
-        { name: "Lịch sử 11", file: "su11.html", desc: "29 TN + 9 Đúng/Sai (37 ý)", tag: "Sử 11", icon: "📜", color: "#b91c1c" },
-        { name: "Toán học 11", file: "toan11.html", desc: "Đề ôn tập kiểm tra cuối học kì I", tag: "Toán 11", icon: "📐", color: "#059669" },
-        { name: "Toán 11 — Chấm bài ảnh (Demo)", file: "cham-bai-toan11.html", desc: "Chụp/tải ảnh bài làm • MathJax • Yêu cầu giải thích & chấm nhanh", tag: "Demo", icon: "📷", color: "#047857" },
-        { name: "Vật lí 11", file: "ly11.html", desc: "Đề ôn tập kiểm tra cuối học kì I", tag: "Lý 11", icon: "⚡", color: "#d97706" },
-        { name: "Giáo dục địa phương 11", file: "gddp11.html", desc: "Đề ôn tập kiểm tra cuối học kì I", tag: "GDĐP 11", icon: "🏔️", color: "#0d9488" }
+        { name: "Hoạt động trải nghiệm 11", file: "hdtn11.html", desc: "50 câu Trắc nghiệm + 6 câu Tự luận", tag: "HĐTN 11", icon: "🧭", color: "#2563eb", cat: "other" },
+        { name: "Tiếng Anh 11", file: "anh11.html", desc: "100 câu (Ngôn ngữ, Đục lỗ, Đọc hiểu) • Có dịch", tag: "Anh 11", icon: "📘", color: "#1e40af", cat: "social" },
+        { name: "Sinh học 11", file: "sinh11.html", desc: "36 TN + 9 Đúng/Sai + 8 Trả lời ngắn • Có giải thích", tag: "Sinh 11", icon: "🧬", color: "#0f766e", cat: "natural" },
+        { name: "Tin học 11", file: "tin11.html", desc: "24 TN + 8 Đúng/Sai + 6 Tự luận", tag: "Tin 11", icon: "💻", color: "#0284c7", cat: "other" },
+        { name: "Hóa học 11", file: "hoa11.html", desc: "36 TN + 8 Đ/S + 10 TLN + 5 Tự luận • Có Thi thử & AI", tag: "Hóa 11", icon: "⚗️", color: "#7c3aed", cat: "natural" },
+        { name: "Lịch sử 11", file: "su11.html", desc: "29 TN + 9 Đúng/Sai (37 ý)", tag: "Sử 11", icon: "📜", color: "#b91c1c", cat: "social" },
+        { name: "Toán học 11", file: "toan11.html", desc: "12 TN + 2 Đ/S + 4 TLN + 3 Tự luận • Có chấm ảnh AI", tag: "Toán 11", icon: "📐", color: "#059669", cat: "natural" },
+        { name: "Toán 11 — Chấm bài ảnh (Demo)", file: "cham-bai-toan11.html", desc: "Chụp/tải ảnh bài làm • MathJax • Giải thích & chấm nhanh", tag: "Demo", icon: "📷", color: "#047857", cat: "natural" },
+        { name: "Vật lí 11", file: "ly11.html", desc: "35 TN + 8 Đ/S + 8 TLN + 8 Tự luận • Có Thi thử & AI", tag: "Lý 11", icon: "⚡", color: "#d97706", cat: "natural" },
+        { name: "Giáo dục địa phương 11", file: "gddp11.html", desc: "Đề ôn tập kiểm tra cuối học kì I", tag: "GDĐP 11", icon: "🏔️", color: "#0d9488", cat: "other" }
       ];
+
+      var PORTAL_KEY = "k11_portal_state_v2";
+      var THEME_KEY = "k11_portal_theme";
+      var SHARED_AI_KEY = "k11_shared_gemini_key";
+      var SUBJECT_AI_KEYS = ["toan11_tl_gemini_key", "ly11_tl_gemini_key", "hoa11_tl_gemini_key"];
 
       var subjects = (window.DANH_SACH_MON && Array.isArray(window.DANH_SACH_MON))
         ? window.DANH_SACH_MON.slice()
         : DEFAULT_SUBJECTS.slice();
 
+      function safeGet(k, def) {
+        try { var v = localStorage.getItem(k); return v === null ? def : v; } catch (e) { return def; }
+      }
+      function safeSet(k, v) {
+        try { localStorage.setItem(k, v); return true; } catch (e) { return false; }
+      }
+      function safeDel(k) {
+        try { localStorage.removeItem(k); } catch (e) {}
+      }
+
+      function todayStr() {
+        var d = new Date();
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+
+      function loadState() {
+        try {
+          var raw = safeGet(PORTAL_KEY, "");
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            return Object.assign({
+              examDate: "",
+              pinned: {},
+              subjects: {},
+              history: [],
+              totalSeconds: 0,
+              streak: { count: 1, lastDate: todayStr() },
+              scratch: {}
+            }, parsed);
+          }
+        } catch (e) {}
+        return {
+          examDate: "",
+          pinned: {},
+          subjects: {},
+          history: [],
+          totalSeconds: 0,
+          streak: { count: 1, lastDate: todayStr() },
+          scratch: {}
+        };
+      }
+
+      var state = loadState();
+
+      function updateStreak() {
+        var t = todayStr();
+        if (!state.streak || !state.streak.lastDate) {
+          state.streak = { count: 1, lastDate: t };
+          return;
+        }
+        if (state.streak.lastDate === t) return;
+        var prev = new Date(state.streak.lastDate + "T00:00:00");
+        var cur = new Date(t + "T00:00:00");
+        var diffDays = Math.round((cur - prev) / 86400000);
+        if (diffDays === 1) state.streak.count += 1;
+        else if (diffDays > 1) state.streak.count = 1;
+        state.streak.lastDate = t;
+      }
+      updateStreak();
+
+      function saveState() {
+        safeSet(PORTAL_KEY, JSON.stringify(state));
+      }
+      saveState();
+
+      function detectCategory(sub) {
+        if (sub.cat) return sub.cat;
+        var text = (sub.name + " " + sub.file + " " + (sub.tag || "")).toLowerCase();
+        if (/toán|toan|vật lí|ly|hóa|hoa|sinh/.test(text)) return "natural";
+        if (/anh|sử|su|văn|van|địa|dia/.test(text)) return "social";
+        return "other";
+      }
+
       var homeView = document.getElementById("homeView");
       var playerView = document.getElementById("playerView");
       var subjectGrid = document.getElementById("subjectGrid");
       var searchInput = document.getElementById("searchInput");
+      var filterChips = document.getElementById("filterChips");
       var statusNote = document.getElementById("statusNote");
       var localFileInput = document.getElementById("localFileInput");
-      var btnBackHome = document.getElementById("btnBackHome");
-      var playerTitle = document.getElementById("playerTitle");
-      var btnOpenNewTab = document.getElementById("btnOpenNewTab");
-      var quizFrame = document.getElementById("quizFrame");
-      var mobSyncTimer = null;
+      var dropOverlay = document.getElementById("dropOverlay");
 
-      function clearMobTimer() {
-        if (mobSyncTimer !== null) {
-          clearInterval(mobSyncTimer);
-          mobSyncTimer = null;
+      var heroCovered = document.getElementById("heroCovered");
+      var heroSubmittedSub = document.getElementById("heroSubmittedSub");
+      var heroAvgScore = document.getElementById("heroAvgScore");
+      var heroAttemptsSub = document.getElementById("heroAttemptsSub");
+      var heroStreak = document.getElementById("heroStreak");
+      var heroTimeSub = document.getElementById("heroTimeSub");
+      var heroCountdown = document.getElementById("heroCountdown");
+      var heroExamDateSub = document.getElementById("heroExamDateSub");
+      var tileCountdown = document.getElementById("tileCountdown");
+
+      var btnToggleTheme = document.getElementById("btnToggleTheme");
+      var btnRandomSubject = document.getElementById("btnRandomSubject");
+      var btnOpenSettings = document.getElementById("btnOpenSettings");
+      var btnOpenStats = document.getElementById("btnOpenStats");
+
+      var btnBackHome = document.getElementById("btnBackHome");
+      var playerSwitch = document.getElementById("playerSwitch");
+      var playerTitleFallback = document.getElementById("playerTitleFallback");
+      var btnOpenNewTab = document.getElementById("btnOpenNewTab");
+      var btnFullscreen = document.getElementById("btnFullscreen");
+      var quizFrame = document.getElementById("quizFrame");
+
+      var btnToggleTools = document.getElementById("btnToggleTools");
+      var btnCloseTools = document.getElementById("btnCloseTools");
+      var toolsDrawer = document.getElementById("toolsDrawer");
+      var drawerTabs = document.getElementById("drawerTabs");
+      var scratchTextarea = document.getElementById("scratchTextarea");
+      var scratchSubjectLabel = document.getElementById("scratchSubjectLabel");
+      var btnClearScratch = document.getElementById("btnClearScratch");
+
+      var btnPomo = document.getElementById("btnPomo");
+      var pomoLabel = document.getElementById("pomoLabel");
+
+      var settingsModal = document.getElementById("settingsModal");
+      var statsModal = document.getElementById("statsModal");
+      var examDateInput = document.getElementById("examDateInput");
+      var sharedKeyInput = document.getElementById("sharedKeyInput");
+      var btnSaveSettings = document.getElementById("btnSaveSettings");
+      var btnWipeKeys = document.getElementById("btnWipeKeys");
+      var btnExportBackup = document.getElementById("btnExportBackup");
+      var importBackupInput = document.getElementById("importBackupInput");
+      var historyList = document.getElementById("historyList");
+      var btnClearStats = document.getElementById("btnClearStats");
+
+      var activeCategory = "all";
+      var currentSubjectKey = "";
+      var mobSyncTimer = null;
+      var monitorTimer = null;
+      var sessionTimer = null;
+      var frameSubmittedRecorded = false;
+      var pomoSeconds = 25 * 60;
+      var pomoRunning = false;
+      var pomoTimer = null;
+
+      /* THEME */
+      function applyTheme(theme) {
+        var isDark = theme === "dark";
+        document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+        btnToggleTheme.textContent = isDark ? "☀️ Giao diện sáng" : "🌙 Giao diện tối";
+        safeSet(THEME_KEY, isDark ? "dark" : "light");
+      }
+      applyTheme(safeGet(THEME_KEY, "light"));
+      btnToggleTheme.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      /* HERO DASHBOARD */
+      function renderHero() {
+        var totalSub = subjects.length;
+        var covered = 0;
+        var submittedCount = 0;
+        var normScores = [];
+        subjects.forEach(function (sub) {
+          var rec = state.subjects[sub.file];
+          if (rec && (rec.openedCount > 0 || rec.attempts > 0)) covered++;
+          if (rec && rec.attempts > 0) submittedCount++;
+        });
+        state.history.forEach(function (h) {
+          if (typeof h.norm10 === "number") normScores.push(h.norm10);
+        });
+
+        heroCovered.textContent = covered + " / " + totalSub + " môn";
+        heroSubmittedSub.textContent = submittedCount > 0
+          ? ("Đã có điểm " + submittedCount + " môn")
+          : "Mở môn bất kỳ để bắt đầu";
+
+        if (normScores.length > 0) {
+          var sum = normScores.reduce(function (a, b) { return a + b; }, 0);
+          heroAvgScore.textContent = (sum / normScores.length).toFixed(2);
+        } else {
+          heroAvgScore.textContent = "—";
+        }
+        heroAttemptsSub.textContent = state.history.length + " lượt nộp bài";
+
+        heroStreak.textContent = "🔥 " + (state.streak ? state.streak.count : 1) + " ngày";
+        var mins = Math.floor((state.totalSeconds || 0) / 60);
+        heroTimeSub.textContent = "Tổng thời gian ôn: " + (mins >= 60 ? (Math.floor(mins / 60) + "g " + (mins % 60) + "p") : (mins + " phút"));
+
+        if (state.examDate) {
+          var today = new Date(todayStr() + "T00:00:00");
+          var target = new Date(state.examDate + "T00:00:00");
+          var diff = Math.round((target - today) / 86400000);
+          if (diff > 0) {
+            heroCountdown.textContent = "Còn " + diff + " ngày";
+            heroExamDateSub.textContent = "Ngày thi: " + state.examDate;
+          } else if (diff === 0) {
+            heroCountdown.textContent = "Hôm nay thi!";
+            heroExamDateSub.textContent = "Chúc bạn bình tĩnh, tự tin!";
+          } else {
+            heroCountdown.textContent = "Đã qua " + Math.abs(diff) + " ngày";
+            heroExamDateSub.textContent = "Ngày đã đặt: " + state.examDate;
+          }
+        } else {
+          heroCountdown.textContent = "Đặt ngày thi";
+          heroExamDateSub.textContent = "Nhấn để thiết lập lịch";
         }
       }
 
-      // Tự động tối ưu giao diện điện thoại cho mọi bài thi mở trên web
+      /* RENDER SUBJECT GRID */
+      function renderGrid() {
+        var kw = (searchInput.value || "").toLowerCase().trim();
+        subjectGrid.innerHTML = "";
+        var list = subjects.slice().sort(function (a, b) {
+          var pa = state.pinned[a.file] ? 1 : 0;
+          var pb = state.pinned[b.file] ? 1 : 0;
+          return pb - pa;
+        });
+
+        var count = 0;
+        list.forEach(function (sub) {
+          var hay = (sub.name + " " + (sub.desc || "") + " " + (sub.tag || "")).toLowerCase();
+          if (kw && hay.indexOf(kw) === -1) return;
+
+          var cat = detectCategory(sub);
+          var rec = state.subjects[sub.file] || {};
+          if (activeCategory === "pinned" && !state.pinned[sub.file]) return;
+          if (activeCategory === "todo" && (rec.attempts > 0 || rec.openedCount > 0)) return;
+          if ((activeCategory === "natural" || activeCategory === "social" || activeCategory === "other") && cat !== activeCategory) return;
+
+          count++;
+          var card = document.createElement("div");
+          card.className = "subject-card";
+          card.style.setProperty("--accent", sub.color || "#2563eb");
+
+          var accent = document.createElement("div");
+          accent.className = "card-accent";
+          accent.style.background = sub.color || "#2563eb";
+          card.appendChild(accent);
+
+          var top = document.createElement("div");
+          top.className = "card-top";
+
+          var icon = document.createElement("div");
+          icon.className = "card-icon";
+          icon.textContent = sub.icon || "📝";
+
+          var info = document.createElement("div");
+          info.style.flex = "1";
+          info.style.minWidth = "0";
+
+          var titleRow = document.createElement("div");
+          titleRow.className = "card-title-row";
+
+          var title = document.createElement("div");
+          title.className = "card-title";
+          title.textContent = sub.name;
+
+          var pinBtn = document.createElement("button");
+          pinBtn.type = "button";
+          pinBtn.className = "pin-btn" + (state.pinned[sub.file] ? " pinned" : "");
+          pinBtn.title = state.pinned[sub.file] ? "Bỏ ghim" : "Ghim lên đầu";
+          pinBtn.textContent = state.pinned[sub.file] ? "★" : "☆";
+          pinBtn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            if (state.pinned[sub.file]) delete state.pinned[sub.file];
+            else state.pinned[sub.file] = true;
+            saveState();
+            renderGrid();
+          });
+
+          titleRow.appendChild(title);
+          titleRow.appendChild(pinBtn);
+
+          var desc = document.createElement("div");
+          desc.className = "card-desc";
+          desc.textContent = sub.desc || sub.file;
+
+          info.appendChild(titleRow);
+          info.appendChild(desc);
+          top.appendChild(icon);
+          top.appendChild(info);
+          card.appendChild(top);
+
+          var progWrap = document.createElement("div");
+          progWrap.className = "card-progress-wrap";
+          var pct = typeof rec.lastPct === "number" ? rec.lastPct : 0;
+          var leftMeta = rec.attempts > 0
+            ? ("Đã nộp " + rec.attempts + " lần")
+            : (rec.lastAnsweredText ? ("Tiến độ: " + rec.lastAnsweredText) : (rec.openedCount > 0 ? "Đã mở gần đây" : "Chưa bắt đầu"));
+          var rightMeta = rec.bestNorm10 !== undefined
+            ? ("Cao nhất: " + rec.bestNorm10.toFixed(2) + "/10")
+            : (pct > 0 ? (pct + "%") : "");
+          progWrap.innerHTML =
+            '<div class="card-progress-meta"><span>' + leftMeta + '</span><span>' + rightMeta + '</span></div>' +
+            '<div class="card-bar-bg"><div class="card-bar-fill" style="width:' + pct + '%;background:' + (sub.color || "#2563eb") + '"></div></div>';
+          card.appendChild(progWrap);
+
+          var footer = document.createElement("div");
+          footer.className = "card-footer";
+
+          var badgeRow = document.createElement("div");
+          badgeRow.className = "badge-row";
+          var badge = document.createElement("span");
+          badge.className = "badge";
+          badge.textContent = sub.tag || "Ôn tập";
+          badgeRow.appendChild(badge);
+
+          if (rec.lastScoreLabel) {
+            var sBadge = document.createElement("span");
+            sBadge.className = "badge-score";
+            sBadge.textContent = rec.lastScoreLabel;
+            badgeRow.appendChild(sBadge);
+          }
+
+          var start = document.createElement("span");
+          start.className = "start-label";
+          start.textContent = rec.openedCount > 0 ? "Làm tiếp →" : "Mở ngay →";
+
+          footer.appendChild(badgeRow);
+          footer.appendChild(start);
+          card.appendChild(footer);
+
+          card.addEventListener("click", function () {
+            openSubjectFile(sub.name, sub.file);
+          });
+
+          subjectGrid.appendChild(card);
+        });
+
+        if (count === 0) {
+          subjectGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:32px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);">Không tìm thấy môn học phù hợp với bộ lọc hiện tại.</div>';
+        }
+      }
+
+      /* PLAYER SWITCHER DROPDOWN */
+      function populatePlayerSwitch(selectedFile) {
+        playerSwitch.innerHTML = "";
+        subjects.forEach(function (sub) {
+          var opt = document.createElement("option");
+          opt.value = sub.file;
+          opt.textContent = (sub.icon ? sub.icon + " " : "") + sub.name;
+          if (sub.file === selectedFile) opt.selected = true;
+          playerSwitch.appendChild(opt);
+        });
+      }
+
+      function clearFrameTimers() {
+        if (mobSyncTimer !== null) { clearInterval(mobSyncTimer); mobSyncTimer = null; }
+        if (monitorTimer !== null) { clearInterval(monitorTimer); monitorTimer = null; }
+        if (sessionTimer !== null) { clearInterval(sessionTimer); sessionTimer = null; }
+      }
+
+      function syncSharedAiKeyToFrame(doc) {
+        var key = safeGet(SHARED_AI_KEY, "");
+        if (!key || !doc) return;
+        var inp = doc.getElementById("apiKeyInput");
+        if (inp && !inp.value.trim()) {
+          inp.value = key;
+        }
+      }
+
+      function parseScoreFromText(txt) {
+        var m = String(txt || "").match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/);
+        if (!m) return null;
+        var got = parseFloat(m[1].replace(",", "."));
+        var max = parseFloat(m[2].replace(",", "."));
+        if (isNaN(got) || isNaN(max) || max <= 0) return null;
+        return {
+          got: got,
+          max: max,
+          norm10: (got / max) * 10,
+          label: got.toFixed(2) + "/" + max.toFixed(max % 1 === 0 ? 0 : 2) + "đ"
+        };
+      }
+
+      function monitorFrameActivity() {
+        if (monitorTimer !== null) clearInterval(monitorTimer);
+        monitorTimer = setInterval(function () {
+          if (!currentSubjectKey) return;
+          try {
+            var doc = quizFrame.contentDocument || (quizFrame.contentWindow && quizFrame.contentWindow.document);
+            if (!doc || !doc.body) return;
+            if (doc.location && doc.location.href === "about:blank") return;
+
+            syncSharedAiKeyToFrame(doc);
+
+            var rec = state.subjects[currentSubjectKey] || { openedCount: 1, attempts: 0 };
+            var ansEl = doc.getElementById("answeredCountText");
+            if (ansEl) {
+              var m = ansEl.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+              if (m) {
+                var done = Number(m[1]), tot = Number(m[2]);
+                rec.lastAnsweredText = done + "/" + tot;
+                rec.lastPct = tot > 0 ? Math.round((done / tot) * 100) : 0;
+              }
+            }
+
+            var resCard = doc.getElementById("resultCard");
+            var scoreEl = doc.getElementById("scoreText");
+            var isShown = resCard && resCard.classList.contains("show");
+
+            if (!isShown) {
+              frameSubmittedRecorded = false;
+            } else if (!frameSubmittedRecorded && scoreEl) {
+              var parsed = parseScoreFromText(scoreEl.textContent);
+              if (parsed) {
+                frameSubmittedRecorded = true;
+                rec.attempts = (rec.attempts || 0) + 1;
+                rec.lastScoreLabel = parsed.label;
+                rec.lastNorm10 = parsed.norm10;
+                rec.bestNorm10 = rec.bestNorm10 !== undefined ? Math.max(rec.bestNorm10, parsed.norm10) : parsed.norm10;
+                rec.lastPct = 100;
+
+                var subObj = subjects.find(function (s) { return s.file === currentSubjectKey; });
+                state.history.unshift({
+                  name: subObj ? subObj.name : currentSubjectKey,
+                  file: currentSubjectKey,
+                  scoreLabel: parsed.label,
+                  norm10: parsed.norm10,
+                  time: new Date().toLocaleString("vi-VN")
+                });
+                if (state.history.length > 50) state.history.length = 50;
+              }
+            }
+
+            state.subjects[currentSubjectKey] = rec;
+            saveState();
+          } catch (e) {}
+        }, 1200);
+      }
+
+      /* TỐI ƯU MOBILE CHO FILE ĐỀ CŨ (không đụng file đã có #mobileDock) */
       function injectMobileQuizUI() {
-        clearMobTimer();
+        if (mobSyncTimer !== null) { clearInterval(mobSyncTimer); mobSyncTimer = null; }
         try {
           var doc = quizFrame.contentDocument || (quizFrame.contentWindow && quizFrame.contentWindow.document);
           if (!doc || !doc.body || !doc.head) return;
           if (doc.location && doc.location.href === "about:blank") return;
 
+          if (doc.getElementById("mobileDock") || doc.getElementById("mobileBottomBar")) return;
           var sidebar = doc.querySelector(".sidebar");
           var btnSubmit = doc.getElementById("btnSubmit");
           if (!sidebar || !btnSubmit) return;
-          if (doc.getElementById("mobileBottomBar")) return;
 
           var styleEl = doc.createElement("style");
           styleEl.id = "injectedMobStyle";
@@ -425,11 +1503,8 @@
           });
 
           function syncMobBar() {
-            if (quizSec && !quizSec.classList.contains("active")) {
-              bottomBar.style.display = "none";
-            } else {
-              bottomBar.style.display = "";
-            }
+            var isHidden = quizSec && (quizSec.classList.contains("hidden") || (quizFrame.contentWindow && quizFrame.contentWindow.getComputedStyle(quizSec).display === "none"));
+            bottomBar.style.display = isHidden ? "none" : "";
             var a = ansText ? ansText.textContent.replace("Đã làm: ", "") : "";
             var t = timerEl ? timerEl.textContent : "";
             mobInfo.innerHTML = a + (t ? "<br/><span style='color:#64748b;font-weight:600;'>⏱ " + t + "</span>" : "");
@@ -440,121 +1515,347 @@
 
           syncMobBar();
           mobSyncTimer = setInterval(syncMobBar, 800);
-        } catch (err) {
-          // Bỏ qua nếu bị chặn cross-origin hoặc file://
-        }
+        } catch (err) {}
       }
 
-      quizFrame.addEventListener("load", injectMobileQuizUI);
+      quizFrame.addEventListener("load", function () {
+        frameSubmittedRecorded = false;
+        injectMobileQuizUI();
+        monitorFrameActivity();
+      });
 
-      function renderGrid(filterText) {
-        var kw = (filterText || "").toLowerCase().trim();
-        subjectGrid.innerHTML = "";
-        var count = 0;
-
-        subjects.forEach(function (sub) {
-          var hay = (sub.name + " " + (sub.desc || "") + " " + (sub.tag || "")).toLowerCase();
-          if (kw && hay.indexOf(kw) === -1) return;
-          count++;
-
-          var card = document.createElement("div");
-          card.className = "subject-card";
-
-          var accent = document.createElement("div");
-          accent.className = "card-accent";
-          accent.style.background = sub.color || "#2563eb";
-          card.appendChild(accent);
-
-          var top = document.createElement("div");
-          top.className = "card-top";
-
-          var icon = document.createElement("div");
-          icon.className = "card-icon";
-          icon.textContent = sub.icon || "📝";
-
-          var info = document.createElement("div");
-          var title = document.createElement("div");
-          title.className = "card-title";
-          title.textContent = sub.name;
-
-          var desc = document.createElement("div");
-          desc.className = "card-desc";
-          desc.textContent = sub.desc || sub.file;
-
-          info.appendChild(title);
-          info.appendChild(desc);
-          top.appendChild(icon);
-          top.appendChild(info);
-          card.appendChild(top);
-
-          var footer = document.createElement("div");
-          footer.className = "card-footer";
-
-          var badge = document.createElement("span");
-          badge.className = "badge";
-          badge.textContent = sub.tag || "Ôn tập";
-
-          var start = document.createElement("span");
-          start.className = "start-label";
-          start.textContent = "Mở ngay →";
-
-          footer.appendChild(badge);
-          footer.appendChild(start);
-          card.appendChild(footer);
-
-          card.addEventListener("click", function () {
-            openSubjectFile(sub.name, sub.file);
-          });
-
-          subjectGrid.appendChild(card);
-        });
-
-        if (count === 0) {
-          subjectGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:30px;">Không tìm thấy môn học phù hợp.</div>';
-        }
+      function loadScratchFor(key, label) {
+        scratchSubjectLabel.textContent = "Nháp cho: " + label;
+        scratchTextarea.value = (state.scratch && state.scratch[key]) ? state.scratch[key] : "";
       }
 
       function openSubjectFile(title, filePath) {
-        clearMobTimer();
-        playerTitle.textContent = title;
-        btnOpenNewTab.style.display = "inline-block";
+        clearFrameTimers();
+        currentSubjectKey = filePath;
+        frameSubmittedRecorded = false;
+
+        var rec = state.subjects[filePath] || {};
+        rec.openedCount = (rec.openedCount || 0) + 1;
+        state.subjects[filePath] = rec;
+        saveState();
+
+        populatePlayerSwitch(filePath);
+        playerSwitch.style.display = "";
+        playerTitleFallback.style.display = "none";
+        btnOpenNewTab.style.display = "inline-flex";
         btnOpenNewTab.href = filePath;
+        loadScratchFor(filePath, title);
+
         quizFrame.removeAttribute("srcdoc");
         quizFrame.src = filePath;
         homeView.classList.add("hidden");
         playerView.classList.add("active");
+
+        sessionTimer = setInterval(function () {
+          state.totalSeconds = (state.totalSeconds || 0) + 5;
+          saveState();
+        }, 5000);
       }
+
+      function openLocalHtml(fileName, htmlText) {
+        clearFrameTimers();
+        currentSubjectKey = "local:" + fileName;
+        frameSubmittedRecorded = false;
+        playerSwitch.style.display = "none";
+        playerTitleFallback.style.display = "";
+        playerTitleFallback.textContent = fileName;
+        btnOpenNewTab.style.display = "none";
+        loadScratchFor(currentSubjectKey, fileName);
+
+        quizFrame.removeAttribute("src");
+        quizFrame.srcdoc = htmlText;
+        homeView.classList.add("hidden");
+        playerView.classList.add("active");
+      }
+
+      playerSwitch.addEventListener("change", function () {
+        var f = playerSwitch.value;
+        var sub = subjects.find(function (s) { return s.file === f; });
+        if (sub) openSubjectFile(sub.name, sub.file);
+      });
 
       localFileInput.addEventListener("change", function (e) {
         var file = e.target.files && e.target.files[0];
         if (!file) return;
-        clearMobTimer();
         var reader = new FileReader();
-        reader.onload = function (ev) {
-          playerTitle.textContent = file.name;
-          btnOpenNewTab.style.display = "none";
-          quizFrame.removeAttribute("src");
-          quizFrame.srcdoc = ev.target.result;
-          homeView.classList.add("hidden");
-          playerView.classList.add("active");
-        };
+        reader.onload = function (ev) { openLocalHtml(file.name, ev.target.result); };
         reader.readAsText(file, "UTF-8");
         localFileInput.value = "";
       });
 
+      /* DRAG & DROP HTML */
+      var dragDepth = 0;
+      window.addEventListener("dragenter", function (e) {
+        if (homeView.classList.contains("hidden")) return;
+        e.preventDefault();
+        dragDepth++;
+        dropOverlay.classList.add("show");
+      });
+      window.addEventListener("dragleave", function () {
+        if (dragDepth > 0) dragDepth--;
+        if (dragDepth === 0) dropOverlay.classList.remove("show");
+      });
+      window.addEventListener("dragover", function (e) { e.preventDefault(); });
+      window.addEventListener("drop", function (e) {
+        e.preventDefault();
+        dragDepth = 0;
+        dropOverlay.classList.remove("show");
+        if (homeView.classList.contains("hidden")) return;
+        var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file && /\.html?$/i.test(file.name)) {
+          var reader = new FileReader();
+          reader.onload = function (ev) { openLocalHtml(file.name, ev.target.result); };
+          reader.readAsText(file, "UTF-8");
+        }
+      });
+
+      function hasUnsubmittedWorkInFrame() {
+        try {
+          var doc = quizFrame.contentDocument || (quizFrame.contentWindow && quizFrame.contentWindow.document);
+          if (!doc) return false;
+          var resCard = doc.getElementById("resultCard");
+          if (resCard && resCard.classList.contains("show")) return false;
+          var ansEl = doc.getElementById("answeredCountText");
+          if (!ansEl) return false;
+          var m = ansEl.textContent.match(/(\d+)\s*\//);
+          return m ? Number(m[1]) > 0 : false;
+        } catch (e) {
+          return false;
+        }
+      }
+
       btnBackHome.addEventListener("click", function () {
-        if (!window.confirm("Quay lại trang chọn môn? (Các môn không bật tự động lưu sẽ đặt lại bài đang làm)")) return;
-        clearMobTimer();
+        if (hasUnsubmittedWorkInFrame() && !window.confirm("Bạn đang làm dở bài chưa nộp. Quay lại trang chủ nhé?")) return;
+        clearFrameTimers();
+        toolsDrawer.classList.remove("open");
         quizFrame.removeAttribute("srcdoc");
         quizFrame.src = "about:blank";
         playerView.classList.remove("active");
         homeView.classList.remove("hidden");
+        renderHero();
+        renderGrid();
       });
 
-      searchInput.addEventListener("input", function () {
-        renderGrid(searchInput.value);
+      /* SCRATCHPAD & FORMULA DRAWER */
+      btnToggleTools.addEventListener("click", function () { toolsDrawer.classList.toggle("open"); });
+      btnCloseTools.addEventListener("click", function () { toolsDrawer.classList.remove("open"); });
+      drawerTabs.addEventListener("click", function (e) {
+        var btn = e.target.closest(".drawer-tab");
+        if (!btn) return;
+        var t = btn.getAttribute("data-tab");
+        drawerTabs.querySelectorAll(".drawer-tab").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        ["scratch", "math", "phys", "chem"].forEach(function (id) {
+          document.getElementById("tab-" + id).classList.toggle("hidden", id !== t);
+        });
+      });
+      scratchTextarea.addEventListener("input", function () {
+        if (!currentSubjectKey) return;
+        if (!state.scratch) state.scratch = {};
+        state.scratch[currentSubjectKey] = scratchTextarea.value;
+        saveState();
+      });
+      btnClearScratch.addEventListener("click", function () {
+        scratchTextarea.value = "";
+        if (state.scratch && currentSubjectKey) {
+          delete state.scratch[currentSubjectKey];
+          saveState();
+        }
       });
 
+      /* POMODORO TIMER */
+      function renderPomo() {
+        var m = Math.floor(pomoSeconds / 60), s = pomoSeconds % 60;
+        pomoLabel.textContent = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+        btnPomo.classList.toggle("pomo-running", pomoRunning);
+      }
+      function playSoftBeep() {
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          var ctx = new AC();
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = 660;
+          gain.gain.value = 0.08;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          setTimeout(function () { osc.stop(); ctx.close(); }, 350);
+        } catch (e) {}
+      }
+      btnPomo.addEventListener("click", function () {
+        if (pomoRunning) {
+          clearInterval(pomoTimer);
+          pomoTimer = null;
+          pomoRunning = false;
+          renderPomo();
+        } else {
+          if (pomoSeconds <= 0) pomoSeconds = 25 * 60;
+          pomoRunning = true;
+          renderPomo();
+          pomoTimer = setInterval(function () {
+            pomoSeconds--;
+            if (pomoSeconds <= 0) {
+              clearInterval(pomoTimer);
+              pomoTimer = null;
+              pomoRunning = false;
+              pomoSeconds = 25 * 60;
+              playSoftBeep();
+              alert("🍅 Hết phiên tập trung 25 phút! Hãy nghỉ ngắn 5 phút nhé.");
+            }
+            renderPomo();
+          }, 1000);
+        }
+      });
+
+      /* FULLSCREEN */
+      btnFullscreen.addEventListener("click", function () {
+        try {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+          else document.exitFullscreen();
+        } catch (e) {}
+      });
+
+      /* SEARCH & FILTER */
+      searchInput.addEventListener("input", renderGrid);
+      filterChips.addEventListener("click", function (e) {
+        var c = e.target.closest(".chip-btn");
+        if (!c) return;
+        activeCategory = c.getAttribute("data-cat");
+        filterChips.querySelectorAll(".chip-btn").forEach(function (x) { x.classList.toggle("active", x === c); });
+        renderGrid();
+      });
+
+      btnRandomSubject.addEventListener("click", function () {
+        var todo = subjects.filter(function (s) {
+          var r = state.subjects[s.file];
+          return !r || !r.attempts;
+        });
+        var pool = todo.length > 0 ? todo : subjects;
+        if (!pool.length) return;
+        var pick = pool[Math.floor(Math.random() * pool.length)];
+        openSubjectFile(pick.name, pick.file);
+      });
+
+      /* MODALS */
+      function openModal(id) { document.getElementById(id).classList.add("open"); }
+      function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+      document.querySelectorAll("[data-close-modal]").forEach(function (b) {
+        b.addEventListener("click", function () { closeModal(b.getAttribute("data-close-modal")); });
+      });
+      [settingsModal, statsModal].forEach(function (m) {
+        m.addEventListener("click", function (e) { if (e.target === m) m.classList.remove("open"); });
+      });
+
+      function openSettingsModal() {
+        examDateInput.value = state.examDate || "";
+        sharedKeyInput.value = safeGet(SHARED_AI_KEY, "") || safeGet(SUBJECT_AI_KEYS[0], "");
+        openModal("settingsModal");
+      }
+      btnOpenSettings.addEventListener("click", openSettingsModal);
+      tileCountdown.addEventListener("click", openSettingsModal);
+
+      btnSaveSettings.addEventListener("click", function () {
+        state.examDate = examDateInput.value || "";
+        saveState();
+        var k = sharedKeyInput.value.trim();
+        if (k) {
+          safeSet(SHARED_AI_KEY, k);
+          SUBJECT_AI_KEYS.forEach(function (sk) { safeSet(sk, k); });
+        }
+        renderHero();
+        closeModal("settingsModal");
+        statusNote.textContent = k ? "✅ Đã lưu lịch thi & đồng bộ API Key cho Toán, Lý, Hóa." : "✅ Đã lưu lịch thi.";
+      });
+
+      btnWipeKeys.addEventListener("click", function () {
+        safeDel(SHARED_AI_KEY);
+        SUBJECT_AI_KEYS.forEach(safeDel);
+        sharedKeyInput.value = "";
+        statusNote.textContent = "🗑 Đã xóa toàn bộ API Key đã lưu.";
+      });
+
+      btnExportBackup.addEventListener("click", function () {
+        var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "tien-do-on-thi-11-" + todayStr() + ".json";
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+
+      importBackupInput.addEventListener("change", function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function (ev) {
+          try {
+            var data = JSON.parse(ev.target.result);
+            if (!data || typeof data !== "object" || !data.subjects) throw new Error("Sai định dạng");
+            state = data;
+            saveState();
+            renderHero();
+            renderGrid();
+            closeModal("settingsModal");
+            statusNote.textContent = "✅ Đã khôi phục tiến độ ôn tập thành công.";
+          } catch (err) {
+            alert("File sao lưu không hợp lệ.");
+          }
+        };
+        r.readAsText(f, "UTF-8");
+        importBackupInput.value = "";
+      });
+
+      function renderHistoryModal() {
+        if (!state.history || state.history.length === 0) {
+          historyList.innerHTML = '<div style="text-align:center;color:var(--muted);padding:20px;">Chưa có bài nộp nào được ghi nhận. Khi bạn nộp bài trong một môn, điểm sẽ tự động hiện tại đây!</div>';
+          return;
+        }
+        historyList.innerHTML = state.history.map(function (h) {
+          return '<div class="history-item">' +
+            '<div><div style="font-weight:700;font-size:0.94rem;">' + h.name + '</div>' +
+            '<div style="font-size:0.78rem;color:var(--muted);">' + h.time + '</div></div>' +
+            '<div class="history-score">' + h.scoreLabel + '</div>' +
+            '</div>';
+        }).join("");
+      }
+
+      btnOpenStats.addEventListener("click", function () {
+        renderHistoryModal();
+        openModal("statsModal");
+      });
+      btnClearStats.addEventListener("click", function () {
+        if (!window.confirm("Xóa toàn bộ lịch sử điểm và tiến độ các môn?")) return;
+        state.subjects = {};
+        state.history = [];
+        state.totalSeconds = 0;
+        saveState();
+        renderHistoryModal();
+        renderHero();
+        renderGrid();
+      });
+
+      /* KEYBOARD SHORTCUTS */
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "/" && !homeView.classList.contains("hidden") && document.activeElement !== searchInput && !settingsModal.classList.contains("open") && !statsModal.classList.contains("open")) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === "Escape") {
+          settingsModal.classList.remove("open");
+          statsModal.classList.remove("open");
+          toolsDrawer.classList.remove("open");
+        }
+      });
+
+      /* GITHUB AUTO-DISCOVERY */
       function tryLoadFromGithub() {
         if (!window.GITHUB_REPO) return;
         var apiUrl = "https://api.github.com/repos/" + window.GITHUB_REPO + "/contents/";
@@ -587,14 +1888,16 @@
               }
             });
             if (added > 0) {
-              renderGrid(searchInput.value);
+              renderHero();
+              renderGrid();
               statusNote.textContent = "Đã tự động nhận diện thêm " + added + " đề mới từ GitHub.";
             }
           })
           .catch(function () {});
       }
 
-      renderGrid("");
+      renderHero();
+      renderGrid();
       tryLoadFromGithub();
     })();
   </script>
